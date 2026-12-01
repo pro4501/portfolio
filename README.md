@@ -1,8 +1,8 @@
 # Pratham Brahmbhatt — Cybersecurity Portfolio
 
-Case-file portfolio for Pratham Brahmbhatt, served by GitHub Pages at [pro4501.github.io/portfolio](https://pro4501.github.io/portfolio/). The page keeps a dark forensic evidence-board layout: folder-tab navigation, crime-scene tape, a hanging ID badge, and project cards pinned like exhibits.
+Operator portfolio for Pratham Brahmbhatt, served by GitHub Pages at [pro4501.github.io/portfolio](https://pro4501.github.io/portfolio/). The page is a dark terminal layout: near-black ground, amber and phosphor green, scanlines, and a sticky section bar. Two illustrations stand in for a photograph: a headset portrait and a multi-monitor desk scene. Both are drawn, and both animate (glow, scan, matrix rain behind the portrait, a flicker over the hero monitors) unless the visitor prefers reduced motion.
 
-Facts on the page follow the CV. Nothing here is a placeholder profile.
+Facts on the page follow confirmed CV and LinkedIn notes. Nothing here is a placeholder profile.
 
 ## Project structure
 
@@ -10,11 +10,21 @@ Facts on the page follow the CV. Nothing here is a placeholder profile.
 portfolio/
 ├── index.html
 ├── README.md
+├── files/
+│   └── HookLink-Security-Assessment-Report-Public.pdf
 └── images/
-    ├── soc-platform.jpg
-    ├── chain-of-custody.jpg
+    ├── pentester-avatar-illustrated.jpg
+    ├── pentester-hero-illustrated.jpg
+    ├── soc-alert-triage-demo.jpg
+    ├── chain-of-custody-contract.jpg
+    ├── nmap-practice-range.jpg
+    ├── pro-test-passive-scan.png
+    ├── pwnlab-recon-nmap.jpg
+    ├── forensicflow-ai.jpg
+    ├── hooklink-certificate.jpg
     ├── kc7-threat-hunt.jpg
-    └── hospitality-portal.jpg
+    ├── hospitality-portal.jpg
+    └── settle-acknowledgement.jpg
 ```
 
 Image paths are relative (`images/...`) so they resolve under `/portfolio/` on GitHub Pages.
@@ -25,10 +35,11 @@ Image paths are relative (`images/...`) so they resolve under `/portfolio/` on G
 |---------|-----|----------------|
 | Profile | `#profile` | London (Wembley) background, focus areas, and current status |
 | Experience | `#experience` | Work history, newest first |
-| Projects | `#projects` | Evidence-board exhibits |
+| Engagements | `#projects` | Security projects with real repo images, the HookLink lab, and coursework notes |
 | Skills | `#skills` | Tools, frameworks, and training profiles |
 | Education | `#education` | MSc and BSc at Middlesex University |
-| Certificates | `#certificates` | Nine evidence-tag credentials, newest first |
+| Certificates | `#certificates` | Ten evidence-tag credentials, newest first |
+| Commendations | `#commendations` | OWASP London CTF placement, then the Settle disclosure |
 | Contact | `#contact` | Email, LinkedIn, and GitHub |
 
 ## Experience
@@ -38,14 +49,14 @@ Newest first:
 - **Mercor** — Generalist Expert (Contractor), remote, Aug–Oct 2026. AI-related project work.
 - **Rynex Security** — Penetration Testing / Red Team Intern, Jul–Aug 2026. Three authorised engagements: a public-facing website, a Metasploitable target, and an OS dump supplied by Rynex.
 - **Bugcrowd** — Security Researcher (handle `pratham4501`). Responsibly reported two valid security issues through Settle's vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid, with a written acknowledgement from Settle.
-- **Yatri India** — General Manager, Wembley, Dec 2024–Sep 2026 (previously Assistant Manager, Sep 2022–Nov 2024).
+- **Yatri India** — General Manager, Wembley, Dec 2024–May 2026 (previously Assistant Manager, Sep 2022–Nov 2024). The title and the December 2024 start are unchanged. LinkedIn still shows a longer General Manager range; that conflict is not copied here.
 
 ## Education
 
-- **MSc Cybersecurity & Emerging Threats**, Middlesex University — ongoing, finishing by July 2027.
+- **MSc Cybersecurity & Emerging Threats**, Middlesex University — Sep 2026–Sep 2028, including a placement year. Postgraduate study in emerging cyber threats, including AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats.
 - **BSc Cybersecurity & Digital Forensics**, Middlesex University — 2020–2024, 2:1.
 
-The MSc is not labelled part-time or full-time.
+The MSc is not labelled part-time or full-time. The September 2028 end, with a placement year, is the date used on the page. LinkedIn currently lists Sep 2026–Sep 2027.
 
 ## Certificates
 
@@ -53,6 +64,7 @@ Newest first. Each tag shows the issuer, issue date, and credential ID. A Verify
 
 | Certificate | Issuer | Issued | Credential ID | Verify |
 |-------------|--------|--------|---------------|--------|
+| HookLink Web Range (Certificate of Completion, signed Leighlin Ramsay) | WebVerse Pro | 30 Nov 2026 | 7AF236B3 | No external verify link. The tag jumps to the HookLink exhibit on the page. |
 | LLM Security Fundamentals | AI Security University | Oct 2026 | a288406f-b623-4b7f-9b22-6dd67968de29 | [Verify](https://aisec.university/verify/a288406f-b623-4b7f-9b22-6dd67968de29) |
 | Introduction to AI Security | AI Security University | Oct 2026 | a301d21a-6505-40c9-90b5-e8231c23baed | [Verify](https://aisec.university/verify/a301d21a-6505-40c9-90b5-e8231c23baed) |
 | Zero Touch API Governance | AI Security University | Oct 2026 | f5623241-e124-40ea-a5bb-8ffc43da27f1 | [Verify](https://aisec.university/verify/f5623241-e124-40ea-a5bb-8ffc43da27f1) |
@@ -65,13 +77,35 @@ Newest first. Each tag shows the issuer, issue date, and credential ID. A Verify
 
 ## Projects
 
-| Exhibit | Image | Link |
-|---------|--------|------|
-| Multi-Agent SOC Analyst Platform | `images/soc-platform.jpg` | [github.com/pro4501/soc-alert-triage](https://github.com/pro4501/soc-alert-triage) |
-| Chain of Custody Management System | `images/chain-of-custody.jpg` | [github.com/pro4501/chain-of-custody](https://github.com/pro4501/chain-of-custody) |
-| KC7 Threat Hunting Investigations | `images/kc7-threat-hunt.jpg` | No public repository |
-| Hospitality Staff Training Portal | `images/hospitality-portal.jpg` | No public repository |
-| Nmap Practice Range | None supplied | [Repository](https://github.com/pro4501/nmap-practice-range) and [live demo](https://pro4501.github.io/nmap-practice-range/) |
+Engagement cards use an image that actually exists in the public repo, on the live demo, or as output from that repo's own code. Coursework notes have no repository link. The private archived `cloude9-cafe` repo is not used.
+
+| Exhibit | Image source | Link |
+|---------|--------------|------|
+| Multi-Agent SOC Analyst Platform | `images/soc-alert-triage-demo.jpg` — output of `python main.py --demo` in [soc-alert-triage](https://github.com/pro4501/soc-alert-triage) | [Repository](https://github.com/pro4501/soc-alert-triage) |
+| Pro-Test | `images/pro-test-passive-scan.png` — `examples/local-demo/screenshots/passive-scan.png` in [pro-test](https://github.com/pro4501/pro-test). Localhost passive demo only. | [Repository](https://github.com/pro4501/pro-test) |
+| Chain of Custody Management System | `images/chain-of-custody-contract.jpg` — opening of `contracts/EvidenceCustody.sol` in [chain-of-custody](https://github.com/pro4501/chain-of-custody) | [Repository](https://github.com/pro4501/chain-of-custody) |
+| KC7 Threat Hunting Investigations | `images/kc7-threat-hunt.jpg` — existing still. No public repository for this exhibit. | None |
+| Hospitality Staff Training Portal | `images/hospitality-portal.jpg` — existing still. No public repository linked. | None |
+| Nmap Practice Range | `images/nmap-practice-range.jpg` — screenshot of the live page | [Repository](https://github.com/pro4501/nmap-practice-range) and [live demo](https://pro4501.github.io/nmap-practice-range/) |
+| PwnLab: Init | `images/pwnlab-recon-nmap.jpg` — `screenshots/01-recon-nmap.jpg` in [pwnlab-init-vapt-report](https://github.com/pro4501/pwnlab-init-vapt-report). Recon only. The credential screenshot in that repo is not published here. | [Repository](https://github.com/pro4501/pwnlab-init-vapt-report) |
+| ForensicFlow AI | `images/forensicflow-ai.jpg` — the app's upload screen, from [forensicflow-ai](https://github.com/pro4501/forensicflow-ai) | [Repository](https://github.com/pro4501/forensicflow-ai) |
+| HookLink Web Range | `images/hooklink-certificate.jpg` — WebVerse Pro certificate. No photograph. | [Public report](files/HookLink-Security-Assessment-Report-Public.pdf), [write-up](https://github.com/pro4501/webverse-hooklink-writeup), [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7533319741835444224/) |
+| Digital Forensic Investigation (BSc), Sep 2022–May 2023 | None | No public repository. Middlesex University. |
+| Bash System Info Menu Tool | None | No public repository |
+| GRC Report on a Hypothetical Organisation | None | No public repository. Middlesex University. |
+| MATLAB Encryption and Decryption Tool | None | No public repository |
+| Python Game: Threading and OOP | None | No public repository. Middlesex University. |
+
+HookLink copy on the page stays at the public level: an authorised WebVerse Labs Pro web-app range (a mock dating-app platform), 7/7 flags, the full chain in about an hour from an anonymous visitor to root on the moderation server, and the access-control lesson. It does not include flags, request paths, payloads, or secrets. The hosted PDF is the sanitized public report. PwnLab copy stays at the educational-lab level and does not repeat credentials or exploit steps.
+
+The avatar and hero scene are the supplied illustrations (`pentester-avatar-illustrated.jpg`, `pentester-hero-illustrated.jpg`). They are not photographs.
+
+## Commendations
+
+Newest first:
+
+- **2nd Place – OWASP London CTF**, OWASP London Chapter, Nov 2026. Placed 2nd, solo, in the chapter Capture the Flag sponsored by Bugcrowd and TryHackMe. No photograph is used.
+- **Settle (Bugcrowd VDP)**, October 2026. Two valid reports, with the written acknowledgement. Unchanged.
 
 ## Training
 
@@ -81,7 +115,9 @@ Newest first. Each tag shows the issuer, issue date, and credential ID. A Verify
 
 ## Contact
 
-Open to SOC analyst, penetration testing, and GRC roles.
+Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK.
+
+The subject profile also notes that he finds the way in, then writes the finding so the client's SOC knows how to catch it, with every finding mapped to a detection and a fix.
 
 - Email: [08prathambarot@gmail.com](mailto:08prathambarot@gmail.com)
 - LinkedIn: [linkedin.com/in/prathambrahmbhatt](https://www.linkedin.com/in/prathambrahmbhatt/)
@@ -105,23 +141,22 @@ CSS custom properties live at the top of the `<style>` block in `index.html`:
 
 ```css
 :root {
-  --ink: #0b0e14;          /* Primary background */
-  --paper: #ede9de;        /* Card backgrounds */
-  --amber: #e8a33d;        /* Accent color */
-  --teal: #4fb8ae;         /* Secondary accent */
-  --stamp-red: #c1443c;    /* Alert/warning color */
+  --ink: #070a08;          /* Near-black ground */
+  --amber: #e3a008;        /* Prompt / accent */
+  --teal: #3ddc84;         /* Phosphor green */
 }
 ```
 
-Exhibit photographs use `max-width: 100%` and `height: auto` inside a paper mat so they scale on narrow screens.
+Engagement images use `max-width: 100%` and a max height so tall source stills crop from the top instead of stretching the card. The HookLink certificate uses `object-fit: contain` so the whole certificate stays visible.
 
 ## Accessibility
 
 - `prefers-reduced-motion` disables decorative animation and shows section content immediately
-- Sticky folder-tab navigation highlights the section in view; under 1040px it collapses to a menu button
+- Sticky section bar highlights the section in view; under 1040px it collapses to a menu button
+- `prefers-reduced-motion` stops the portrait glow, matrix rain, monitor flicker, and float
 - Headings sit below the bar via `scroll-padding` / `scroll-margin`
 - Visible focus styles on tabs, links, cards, and buttons
-- Heading hierarchy follows the case-file sections
+- Heading hierarchy follows the page sections
 - Decorative marks are `aria-hidden`
 - Exhibit images have descriptive alt text and scale with the viewport
 
