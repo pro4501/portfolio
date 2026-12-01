@@ -3,32 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pratham — Case File // Cybersecurity &amp; Digital Forensics</title>
+<title>Pratham Brahmbhatt — Penetration Tester</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink: #0b0e14;
-    --ink-2: #11151d;
-    --ink-3: #171c26;
-    --paper: #ede9de;
-    --paper-dim: #ddd6c4;
-    --amber: #e8a33d;
-    --teal: #4fb8ae;
-    --stamp-red: #c1443c;
-    --blood: #7a1414;
-    --blood-dark: #4a0c0c;
-    --tape-yellow: #e8c547;
-    --cork: #5b4230;
-    --cork-dark: #3f2e21;
-    --text-light: #ede9de;
-    --text-muted: #8b93a3;
-    --line: rgba(237,233,222,0.12);
-    --mono: 'JetBrains Mono', monospace;
+:root{
+    --ink: #070a08;
+    --ink-2: #0c1210;
+    --ink-3: #141c18;
+    --paper: #e7f2ea;
+    --paper-dim: #9fb3a6;
+    --amber: #e3a008;
+    --teal: #3ddc84;
+    --stamp-red: #e3a008;
+    --blood: #e3a008;
+    --blood-dark: #8a5a04;
+    --tape-yellow: #e3a008;
+    --cork: #0c1210;
+    --cork-dark: #070a08;
+    --text-light: #e7f2ea;
+    --text-muted: #9aa89a;
+    --line: rgba(61,220,132,0.18);
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
     --display: 'Space Grotesk', sans-serif;
     --body: 'Inter', sans-serif;
-    --hand: 'Caveat', cursive;
+    --hand: 'JetBrains Mono', ui-monospace, monospace;
     --fs-xs: 0.75rem;
     --fs-sm: 0.875rem;
     --fs-md: 1rem;
@@ -36,7 +36,7 @@
     --leading-body: 1.65;
     --leading-tight: 1.15;
     --measure: 66ch;
-    --section-pad: clamp(4.25rem, 8vw, 6.75rem);
+    --section-pad: clamp(3.5rem, 7vw, 5.5rem);
     --nav-h: 62px;
     --nav-offset: 78px;
     --space-2: 0.5rem;
@@ -47,115 +47,101 @@
   }
 
   *{ margin:0; padding:0; box-sizing:border-box; }
-  html{
-    scroll-behavior:smooth;
-    scroll-padding-top: var(--nav-offset);
-  }
+  html{ scroll-behavior:smooth; scroll-padding-top: var(--nav-offset); }
 
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior:auto !important; }
     .reveal{ opacity:1 !important; transform:none !important; }
-    .case-meta, .hero h1, .hero .role, .hero .dek, .badge-rig{ animation:none !important; opacity:1 !important; transform:none !important; }
-    .id-card{ animation:none !important; }
+    .case-meta, .hero h1, .hero .role, .hero .dek, .avatar-rig, .hero-scene{ animation:none !important; opacity:1 !important; transform:none !important; }
+    .matrix, .avatar-scan, .scene-scan, .monitor-flicker, .cursor-blink::after{ animation:none !important; }
+    .monitor-flicker{ opacity:0.12 !important; }
+    body::before{ opacity:0.12; }
   }
 
   body{
-    background: var(--ink);
+    background:
+      radial-gradient(ellipse at 80% -10%, rgba(227,160,8,0.06), transparent 42%),
+      radial-gradient(ellipse at -10% 40%, rgba(61,220,132,0.05), transparent 36%),
+      var(--ink);
     color: var(--text-light);
     font-family: var(--body);
     font-size: var(--fs-md);
     line-height: var(--leading-body);
     overflow-x: clip;
   }
-
-  :focus-visible{
-    outline: 2px solid var(--amber);
-    outline-offset: 3px;
+  body::before{
+    content:'';
+    position:fixed; inset:0; z-index:80; pointer-events:none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.18) 0px,
+      rgba(0,0,0,0.18) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    opacity:0.28;
   }
+
+  :focus-visible{ outline: 2px solid var(--amber); outline-offset: 3px; }
   .sr-only{
     position:absolute; width:1px; height:1px; padding:0; margin:-1px;
     overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
   }
-
   ::selection{ background: var(--amber); color: var(--ink); }
-
   a{ color:inherit; text-decoration:none; }
   img{ max-width:100%; height:auto; }
 
-  .noise{
-    position:fixed; inset:0; z-index:1; pointer-events:none;
-    opacity:0.035; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  .noise{ display:none; }
+  .bullet-hole, .chalk-outline, .tape-divider, .string-svg, .pushpin, .case-stamp, .lanyard, .clip, .id-card{ display:none !important; }
 
-  /* ---------- Bullet holes (decorative) ---------- */
-  .bullet-hole{ position:absolute; width:34px; height:34px; z-index:3; pointer-events:none; opacity:0.55; }
-  .bullet-hole svg{ width:100%; height:100%; }
-
-  /* ---------- Folder tab navigation ---------- */
   header.nav{
     position:fixed; top:0; left:0; right:0; z-index:100;
     height: var(--nav-h);
-    display:flex; align-items:flex-end;
+    display:flex; align-items:center;
     padding:0 clamp(16px, 4vw, 48px);
-    background: rgba(11,14,20,0.92);
+    background: rgba(7,10,8,0.92);
     border-bottom:1px solid var(--line);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    pointer-events:all;
   }
-  .nav-inner{
-    display:flex; align-items:center; gap:10px;
-    width:100%; height:100%;
+  .nav-inner{ display:flex; align-items:center; gap:10px; width:100%; height:100%; }
+  header.nav .brand{
+    font-family:var(--mono); font-size:0.72rem; color:var(--teal);
+    letter-spacing:0.04em; white-space:nowrap;
   }
+  header.nav .brand::before{ content:'❯ '; color:var(--amber); }
   header.nav .tabs{
     display:flex; align-items:center; gap:4px;
     margin-left:auto; height:100%;
   }
   header.nav .tab{
-    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em;
+    font-family:var(--mono); font-size:0.66rem; letter-spacing:0.08em;
     text-transform:uppercase; color:var(--text-muted);
-    background:var(--ink-2);
-    padding:10px 14px 9px;
-    border:1px solid var(--line);
-    border-bottom:none;
-    border-radius:6px 6px 0 0;
+    background:transparent;
+    padding:8px 10px;
+    border:1px solid transparent;
+    border-radius:4px;
     cursor:pointer;
     appearance:none; -webkit-appearance:none;
     line-height:1.2;
-    margin-bottom:12px;
-    transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
   }
-  header.nav .tab:hover{ color:var(--text-light); background:var(--ink-3); }
+  header.nav .tab:hover{ color:var(--text-light); border-color:var(--line); }
   header.nav .tab.active{
-    color:var(--ink); background:var(--amber);
-    border-color: var(--amber);
-    box-shadow: 0 0 0 1px rgba(232,163,61,0.35);
+    color:var(--ink); background:var(--amber); border-color:var(--amber);
   }
   header.nav .tab:focus-visible{ outline-color: var(--teal); }
-  header.nav .brand{
-    font-family:var(--mono); font-size:0.7rem; color:var(--text-muted);
-    letter-spacing:0.08em; white-space:nowrap;
-  }
   .nav-toggle{
-    display:none;
-    margin-left:auto;
+    display:none; margin-left:auto;
     width:42px; height:36px;
     align-items:center; justify-content:center;
     background:var(--ink-3); color:var(--paper);
-    border:1px solid var(--line); border-radius:6px;
-    cursor:pointer;
+    border:1px solid var(--line); border-radius:6px; cursor:pointer;
   }
-  .nav-toggle-icon,
-  .nav-toggle-icon::before,
-  .nav-toggle-icon::after{
-    display:block; width:18px; height:2px; background:var(--paper);
+  .nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after{
+    display:block; width:18px; height:2px; background:var(--teal);
     position:relative; border-radius:1px;
   }
-  .nav-toggle-icon::before,
-  .nav-toggle-icon::after{
-    content:''; position:absolute; left:0;
-  }
+  .nav-toggle-icon::before, .nav-toggle-icon::after{ content:''; position:absolute; left:0; }
   .nav-toggle-icon::before{ top:-6px; }
   .nav-toggle-icon::after{ top:6px; }
   header.nav-bar{ display:none; }
@@ -164,7 +150,6 @@
     .nav-toggle{ display:inline-flex; }
     header.nav{ align-items:center; }
     .nav-inner{ align-items:center; position:relative; }
-    header.nav .brand{ padding-bottom:0; }
     header.nav .tabs{
       display:none;
       position:absolute; top:calc(100% + 1px); left:calc(-1 * clamp(16px, 4vw, 48px));
@@ -172,638 +157,495 @@
       height:auto; margin:0;
       flex-direction:column; align-items:stretch; gap:6px;
       padding:10px 12px 14px;
-      background:rgba(11,14,20,0.98);
+      background:rgba(7,10,8,0.98);
       border-bottom:1px solid var(--line);
       max-height:calc(100dvh - var(--nav-h));
       overflow-y:auto;
-      -webkit-overflow-scrolling:touch;
     }
     header.nav .tabs.open{ display:flex; }
     header.nav .tab{
-      transform:none; width:100%; text-align:left;
+      width:100%; text-align:left;
       border:1px solid var(--line); border-radius:6px;
       padding:12px 14px; margin:0;
     }
-    header.nav .tab:hover, header.nav .tab.active{ transform:none; }
   }
 
   section{ position:relative; z-index:2; padding:0 clamp(16px, 4vw, 48px); scroll-margin-top: var(--nav-offset); }
   h1, h2, h3{ scroll-margin-top: var(--nav-offset); line-height: var(--leading-tight); }
+  #hooklink{ scroll-margin-top: var(--nav-offset); }
 
-  /* ---------- CRIME SCENE TAPE DIVIDER ---------- */
-  .tape-divider{
-    position:relative; z-index:5; overflow:hidden;
-    max-width:100%;
-    height:38px;
-    background:repeating-linear-gradient(
-      -45deg,
-      var(--tape-yellow), var(--tape-yellow) 26px,
-      #16171a 26px, #16171a 52px
-    );
-    border-top:2px solid rgba(0,0,0,0.5);
-    border-bottom:2px solid rgba(0,0,0,0.5);
-    box-shadow: 0 8px 24px -10px rgba(0,0,0,0.7);
-    transform: rotate(-0.6deg) scale(1.02);
-  }
-  .tape-divider .tape-text{
-    position:absolute; inset:0; display:flex; align-items:center;
-    font-family:var(--mono); font-weight:700; font-size:0.72rem; letter-spacing:0.3em;
-    color:#16171a; white-space:nowrap;
-    animation: tapeScroll 22s linear infinite;
-  }
-  @keyframes tapeScroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
-
-  /* ---------- HERO ---------- */
   .hero{
     min-height:100vh;
     display:flex; flex-direction:column; justify-content:center;
-    padding-top: calc(var(--nav-h) + 4vh);
-    padding-bottom: 4.5rem;
+    padding-top: calc(var(--nav-h) + 3vh);
+    padding-bottom: 3.5rem;
     position:relative;
     border-bottom:1px solid var(--line);
     overflow:hidden;
   }
-  .scanline{
-    position:absolute; left:0; right:0; height:120px;
-    background:linear-gradient(to bottom, transparent, rgba(232,163,61,0.06), transparent);
-    animation: scan 7s linear infinite;
-    pointer-events:none;
+  .hero-grid{
+    display:grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items:center;
+    width:100%;
+    max-width:1180px;
   }
-  @keyframes scan{
-    0%{ top:-120px; } 100%{ top:100%; }
-  }
-
-  /* chalk outline watermark */
-  .chalk-outline{
-    position:absolute; bottom:-40px; left:50%; transform:translateX(-30%);
-    width:min(64vw, 620px); opacity:0.05; z-index:0; pointer-events:none;
-  }
-  .chalk-outline svg{ width:100%; height:auto; stroke:var(--paper); }
-
   .case-meta{
     font-family:var(--mono); font-size:0.72rem; color:var(--text-muted);
-    display:flex; flex-wrap:wrap; gap:24px; margin-bottom:28px;
-    letter-spacing:0.03em;
-    opacity:0; animation: fadeUp 0.8s ease 0.15s forwards;
+    display:flex; flex-wrap:wrap; gap:10px 18px; margin-bottom:18px;
+    letter-spacing:0.04em;
   }
   .case-meta span b{ color:var(--teal); font-weight:500; }
   .hero h1{
     font-family:var(--display); font-weight:700;
-    font-size:clamp(2.6rem, 8vw, 6.4rem);
-    line-height:0.98; letter-spacing:-0.01em;
-    color:var(--text-light);
-    opacity:0; animation: fadeUp 0.9s ease 0.3s forwards;
+    font-size:clamp(2.6rem, 6.4vw, 5.2rem);
+    line-height:0.96; letter-spacing:-0.02em;
   }
   .hero h1 .accent{ color:var(--amber); }
-  .hero .role{
-    font-family:var(--mono); font-size:clamp(0.85rem, 1.6vw, 1.05rem);
-    color:var(--teal); margin-top:22px; letter-spacing:0.02em;
-    opacity:0; animation: fadeUp 0.9s ease 0.5s forwards;
+  .cursor-blink::after{
+    content:'▌';
+    color:var(--teal);
+    font-weight:400;
+    margin-left:6px;
+    animation: blink 1.05s steps(1) infinite;
   }
-  .hero .role .sep{ color:var(--text-muted); margin:0 10px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero .role{
+    font-family:var(--mono); font-size:clamp(0.78rem, 1.4vw, 0.95rem);
+    color:var(--teal); margin-top:16px; letter-spacing:0.06em;
+  }
+  .hero .role .sep{ color:var(--text-muted); margin:0 8px; }
   .hero .dek{
-    max-width: min(42rem, var(--measure)); margin-top:26px; color:var(--text-muted);
-    font-size: var(--fs-lg); line-height: var(--leading-body);
-    opacity:0; animation: fadeUp 0.9s ease 0.65s forwards;
+    max-width: 42rem; margin-top:18px; color:var(--text-muted);
+    font-size: var(--fs-md); line-height: var(--leading-body);
   }
   .hero .dek strong{ color:var(--text-light); font-weight:500; }
 
-  @keyframes fadeUp{
-    from{ opacity:0; transform:translateY(18px); }
-    to{ opacity:1; transform:translateY(0); }
-  }
-
-  /* ---------- HANGING ID BADGE ---------- */
-  .badge-rig{
-    position:absolute; top:0; right:7vw; z-index:6;
-    display:flex; flex-direction:column; align-items:center;
-    opacity:0; animation: badgeDrop 0.9s cubic-bezier(.2,1.1,.3,1) 0.9s forwards;
-    transform-origin: top center;
-  }
-  @keyframes badgeDrop{
-    0%{ opacity:0; transform:translateY(-140px) rotate(0deg); }
-    60%{ opacity:1; }
-    100%{ opacity:1; transform:translateY(0) rotate(0deg); }
-  }
-  .lanyard{
-    width:10px; height:120px;
-    background:repeating-linear-gradient(180deg, var(--stamp-red) 0 14px, #7d1414 14px 28px);
-    border-radius:2px 2px 0 0;
-    box-shadow: inset -2px 0 4px rgba(0,0,0,0.35);
-  }
-  .clip{
-    width:26px; height:14px; background:#9aa3b0; border-radius:3px; margin-top:-2px;
-    box-shadow:0 2px 3px rgba(0,0,0,0.4);
-  }
-  .id-card{
-    width:190px; margin-top:8px; padding:16px 16px 20px;
-    background: var(--paper);
-    color:#20242c;
-    border-radius:6px;
-    box-shadow: 0 22px 40px -16px rgba(0,0,0,0.7), 0 0 0 1px rgba(0,0,0,0.06);
+  .avatar-rig{
     position:relative;
-    animation: badgeSwing 6s ease-in-out infinite;
-    transform-origin: top center;
+    width:min(220px, 46vw);
+    margin-top:22px;
+    border-radius:12px;
+    overflow:hidden;
+    animation: floaty 6.5s ease-in-out infinite;
+    box-shadow: 0 0 0 1px rgba(61,220,132,0.35), 0 0 28px rgba(61,220,132,0.18);
   }
-  @keyframes badgeSwing{
-    0%,100%{ transform:rotate(-2.2deg); }
-    50%{ transform:rotate(2.2deg); }
+  .avatar-rig img{
+    display:block; width:100%; height:auto; position:relative; z-index:2;
   }
-  .id-card .punch{
-    width:14px; height:14px; border-radius:50%; background:var(--ink);
-    margin:0 auto 8px; box-shadow: inset 0 2px 3px rgba(0,0,0,0.6);
+  .matrix{
+    position:absolute; inset:-20% -8%; z-index:1;
+    display:flex; justify-content:space-between; gap:4px;
+    pointer-events:none; opacity:0.55;
   }
-  .id-card .id-photo{
-    width:100%; height:96px; border-radius:4px; margin-bottom:10px;
-    background:
-      radial-gradient(circle at 50% 32%, #2b3140 0 26px, transparent 27px),
-      linear-gradient(180deg, #3a4152, #232733);
-    position:relative; overflow:hidden;
-    border:1px solid rgba(0,0,0,0.2);
+  .matrix span{
+    font-family:var(--mono); font-size:0.62rem; line-height:1.35;
+    color:rgba(61,220,132,0.75);
+    white-space:pre; display:block;
+    animation: rain 7s linear infinite;
+    animation-delay: calc(var(--i) * -0.85s);
   }
-  .id-card .id-photo::after{
-    content:''; position:absolute; left:20%; right:20%; bottom:-10px; height:60px; border-radius:50% 50% 0 0;
-    background:#454e63;
+  @keyframes rain{
+    from{ transform:translateY(-18%); }
+    to{ transform:translateY(18%); }
   }
-  .id-card .id-name{ font-family:var(--display); font-weight:700; font-size:0.98rem; letter-spacing:0.01em; }
-  .id-card .id-role{ font-family:var(--mono); font-size:0.62rem; color:#5a6072; letter-spacing:0.06em; margin-top:2px; text-transform:uppercase; }
-  .id-card .id-barcode{
-    margin-top:12px; height:20px; border-radius:2px;
-    background: repeating-linear-gradient(90deg, #20242c 0 2px, transparent 2px 4px, #20242c 4px 6px, transparent 6px 9px);
-    opacity:0.85;
+  .avatar-scan, .scene-scan{
+    position:absolute; inset:0; z-index:3; pointer-events:none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px, transparent 3px,
+      rgba(0,0,0,0.18) 3px, rgba(0,0,0,0.18) 4px
+    );
   }
-  .id-card .id-num{ font-family:var(--mono); font-size:0.56rem; color:#5a6072; margin-top:5px; letter-spacing:0.08em; }
-  /* thumbprint ink stamp — evidence motif, not gore */
-  .id-card .thumbprint{
-    position:absolute; bottom:10px; right:10px; width:34px; height:34px; opacity:0.55;
-    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2));
+  .avatar-scan::after, .scene-scan::after{
+    content:'';
+    position:absolute; left:0; right:0; height:28%;
+    background: linear-gradient(to bottom, transparent, rgba(61,220,132,0.18), transparent);
+    animation: sweep 4.8s linear infinite;
   }
+  @keyframes sweep{ from{ top:-30%; } to{ top:110%; } }
+  @keyframes floaty{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-7px); }
+  }
+  @keyframes glow{
+    0%,100%{ box-shadow: 0 0 0 1px rgba(61,220,132,0.3), 0 0 18px rgba(61,220,132,0.12); }
+    50%{ box-shadow: 0 0 0 1px rgba(227,160,8,0.55), 0 0 32px rgba(61,220,132,0.28); }
+  }
+  .avatar-rig{ animation: floaty 6.5s ease-in-out infinite, glow 4.2s ease-in-out infinite; }
 
+  .hero-scene{
+    position:relative;
+    margin:0;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid rgba(227,160,8,0.35);
+    box-shadow: 0 24px 50px -28px rgba(0,0,0,0.85), 0 0 0 1px rgba(61,220,132,0.12);
+    animation: floaty 7.5s ease-in-out infinite;
+  }
+  .hero-scene img{ display:block; width:100%; height:auto; }
+  .monitor-flicker{
+    position:absolute; z-index:4; pointer-events:none;
+    top:12%; right:4%; width:56%; height:46%;
+    background: rgba(61,220,132,0.18);
+    mix-blend-mode: screen;
+    animation: flicker 3.4s steps(2, end) infinite;
+  }
+  @keyframes flicker{
+    0%,100%{ opacity:0.08; }
+    12%{ opacity:0.22; }
+    13%{ opacity:0.02; }
+    40%{ opacity:0.16; }
+    72%{ opacity:0.05; }
+    73%{ opacity:0.2; }
+  }
+  .hero-scene figcaption{
+    position:absolute; left:10px; bottom:8px; z-index:5;
+    font-family:var(--mono); font-size:0.58rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:rgba(231,242,234,0.78);
+    background: rgba(7,10,8,0.55); padding:3px 6px; border-radius:3px;
+  }
   .scroll-cue{
-    position:absolute; bottom:36px; left:4vw;
+    margin-top:22px;
     font-family:var(--mono); font-size:0.65rem; color:var(--text-muted);
     display:flex; align-items:center; gap:10px;
-    letter-spacing:0.1em; z-index:6;
+    letter-spacing:0.12em;
   }
-  .scroll-cue .line{
-    width:32px; height:1px; background:var(--text-muted);
-    position:relative; overflow:hidden;
-  }
-  .scroll-cue .line::after{
-    content:''; position:absolute; left:-100%; top:0; height:100%; width:100%;
-    background:var(--amber);
-    animation: cueMove 2s ease-in-out infinite;
-  }
-  @keyframes cueMove{ 0%{left:-100%;} 50%{left:0;} 100%{left:100%;} }
+  .scroll-cue .line{ width:32px; height:1px; background:var(--teal); }
 
-  @media (min-width:901px){
-    .hero .case-meta,
-    .hero h1,
-    .hero .role,
-    .hero .dek{ max-width: calc(100% - 250px); }
-    .hero .dek{ max-width: min(42rem, calc(100% - 250px)); }
-    .badge-rig{ top: var(--nav-h); }
-  }
   @media (max-width:900px){
-    .badge-rig{ position:static; margin: 28px auto 8px; animation:none; opacity:1; align-items:center; }
-    .lanyard{ height:32px; }
-    .id-card{ animation:none; }
-    .hero{ padding-bottom: 5.5rem; }
-    .scroll-cue{ bottom: 20px; }
-    .bullet-hole{ display:none; }
+    .hero{ min-height:0; padding-bottom:2.75rem; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-scene{ order:-1; }
+    .avatar-rig{ width:min(180px, 52vw); }
   }
 
-  /* ---------- SECTION HEADERS ---------- */
   .exhibit-label{
     font-family:var(--mono); font-size:0.72rem; color:var(--amber);
-    letter-spacing:0.15em; text-transform:uppercase;
-    display:flex; align-items:center; gap:12px; margin-bottom:14px;
+    letter-spacing:0.14em; text-transform:uppercase;
+    display:flex; align-items:center; gap:12px; margin-bottom:12px;
   }
-  .exhibit-label::before{ content:''; width:22px; height:1px; background:var(--amber); }
+  .exhibit-label::before{ content:''; width:18px; height:1px; background:var(--teal); }
   .section-title{
     font-family:var(--display); font-weight:600;
-    font-size:clamp(1.75rem, 3.6vw, 2.55rem);
-    line-height: var(--leading-tight);
-    margin-bottom: clamp(1.75rem, 4vw, 2.75rem); color:var(--text-light);
+    font-size:clamp(1.7rem, 3.4vw, 2.4rem);
+    margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
   }
   .section-inner{ max-width:1120px; margin:0 auto; padding: var(--section-pad) 0; }
-  .section-inner.tight{ padding: var(--section-pad) 0; }
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
 
-  .reveal{ opacity:0; transform:translateY(22px); transition:opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in{ opacity:1; transform:translateY(0); }
-
-  /* ---------- PROFILE ---------- */
-  #profile{ border-bottom:1px solid var(--line); position:relative; }
-  .profile-grid{
-    display:grid; grid-template-columns: 1.3fr 1fr; gap:64px;
+  #profile, #education, #commendations{ border-bottom:1px solid var(--line); }
+  #experience, #skills, #certificates{ border-bottom:1px solid var(--line); background:var(--ink-2); }
+  .profile-grid{ display:grid; grid-template-columns: 1.35fr 0.8fr; gap:48px; }
+  .profile-grid p{ color:var(--text-muted); font-size:1.02rem; margin-bottom:1.05rem; max-width:var(--measure); }
+  .profile-grid p strong{ color:var(--text-light); font-weight:600; }
+  .profile-facts{ border-left:1px solid var(--line); padding-left:28px; }
+  .fact{ margin-bottom:22px; }
+  .fact .k{ font-family:var(--mono); font-size:0.68rem; color:var(--amber); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:6px; }
+  .fact .v{ color:var(--text-light); }
+  @media (max-width:900px){
+    .profile-grid{ grid-template-columns:1fr; gap:28px; }
+    .profile-facts{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:22px; }
   }
-  .profile-grid p{ color:var(--text-muted); font-size:var(--fs-lg); line-height:var(--leading-body); margin-bottom:1.15rem; max-width:var(--measure); }
-  .profile-grid p strong{ color:var(--text-light); font-weight:500; }
-  .profile-facts{
-    border-left:1px solid var(--line); padding-left:36px;
+  .field-note{
+    font-family:var(--mono); font-size:0.82rem; color:var(--teal);
+    display:inline-block; margin-top:6px;
   }
-  .fact{ margin-bottom:26px; }
-  .fact .k{ font-family:var(--mono); font-size:0.68rem; color:var(--text-muted); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:6px; }
-  .fact .v{ font-size:1rem; color:var(--text-light); }
-  @media (max-width:900px){ .profile-grid{ grid-template-columns:1fr; } .profile-facts{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:30px; } }
 
-  /* ---------- EXPERIENCE TIMELINE ---------- */
-  #experience{ border-bottom:1px solid var(--line); background:var(--ink-2); }
-  .timeline{ position:relative; padding-left:36px; }
+  .timeline{ position:relative; padding-left:28px; }
   .timeline::before{
-    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    content:''; position:absolute; left:4px; top:6px; bottom:6px; width:1px;
     background:linear-gradient(to bottom, var(--amber), var(--line));
   }
-  .t-item{ position:relative; padding-bottom:56px; }
+  .t-item{ position:relative; padding-bottom:42px; }
   .t-item:last-child{ padding-bottom:0; }
   .t-item::before{
-    content:''; position:absolute; left:-36px; top:6px; width:11px; height:11px;
-    border-radius:50%; background:var(--ink-2); border:2px solid var(--amber);
+    content:''; position:absolute; left:-28px; top:6px; width:9px; height:9px;
+    border-radius:50%; background:var(--ink); border:2px solid var(--teal);
+    box-shadow: 0 0 0 3px rgba(61,220,132,0.12);
   }
-  .t-date{ font-family:var(--mono); font-size:0.72rem; color:var(--amber); letter-spacing:0.08em; margin-bottom:8px; }
-  .t-role{ font-family:var(--display); font-size:clamp(1.2rem, 2vw, 1.4rem); font-weight:600; line-height:var(--leading-tight); color:var(--text-light); margin-bottom:4px; }
-  .t-org{ font-family:var(--mono); font-size:0.85rem; color:var(--teal); margin-bottom:14px; }
-  .t-desc{ color:var(--text-muted); max-width:var(--measure); margin-bottom:14px; line-height:var(--leading-body); }
+  .t-date{ font-family:var(--mono); font-size:0.72rem; color:var(--amber); letter-spacing:0.08em; margin-bottom:6px; }
+  .t-role{ font-family:var(--display); font-size:clamp(1.15rem, 2vw, 1.35rem); font-weight:600; margin-bottom:4px; }
+  .t-org{ font-family:var(--mono); font-size:0.82rem; color:var(--teal); margin-bottom:10px; }
+  .t-desc{ color:var(--text-muted); max-width:var(--measure); margin-bottom:12px; }
   .t-tags{ display:flex; flex-wrap:wrap; gap:8px; }
   .tag{
-    font-family:var(--mono); font-size:0.68rem; color:var(--text-muted);
-    border:1px solid var(--line); padding:4px 10px; border-radius:20px;
-    transition:border-color 0.2s ease, color 0.2s ease;
+    font-family:var(--mono); font-size:0.66rem; color:var(--text-muted);
+    border:1px solid var(--line); padding:4px 9px; border-radius:4px;
   }
-  .tag:hover{ border-color:var(--teal); color:var(--teal); }
-  .t-shot{ margin:18px 0 0; max-width:280px; }
+  .tag:hover{ border-color:var(--amber); color:var(--amber); }
+  .t-shot{ margin:16px 0 0; max-width:280px; }
   .t-shot img{
     display:block; width:100%; height:auto;
-    border:1px solid var(--line); border-radius:6px; box-shadow:0 16px 28px -18px rgba(0,0,0,0.75);
+    border:1px solid var(--line); border-radius:6px;
   }
   @media (max-width:780px){ .t-shot{ max-width:none; } }
-  .metric-highlight{
-    display:inline-block; font-family:var(--mono); color:var(--ink); background:var(--amber);
-    padding:2px 8px; border-radius:3px; font-weight:600; font-size:0.9em;
-  }
 
-  /* ---------- EXHIBITS / EVIDENCE BOARD ---------- */
   #projects{
     border-bottom:1px solid var(--line);
     background:
-      radial-gradient(circle at 8% 12%, rgba(0,0,0,0.25), transparent 40%),
-      radial-gradient(circle at 92% 85%, rgba(0,0,0,0.3), transparent 45%),
-      repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 4px),
-      linear-gradient(160deg, var(--cork), var(--cork-dark));
-    position:relative;
+      linear-gradient(180deg, rgba(61,220,132,0.04), transparent 120px),
+      var(--ink);
   }
   #projects .section-inner{ position:relative; }
-  .string-svg{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; opacity:0.55; }
-  .exhibit-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:36px 24px; position:relative; z-index:2; }
-  @media (max-width:900px){ .exhibit-grid{ grid-template-columns:1fr; } .string-svg{ display:none; } }
-
-  .pushpin{
-    position:absolute; top:-11px; left:50%; transform:translateX(-50%);
-    width:20px; height:20px; z-index:4;
-  }
-  .pushpin svg{ width:100%; height:100%; filter:drop-shadow(0 3px 3px rgba(0,0,0,0.5)); }
+  .board-main{ position:relative; }
+  .exhibit-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; position:relative; z-index:2; }
+  @media (max-width:800px){ .exhibit-grid{ grid-template-columns:1fr; } }
 
   .exhibit-card{
-    background:var(--ink-2); border:1px solid var(--line); border-radius:4px;
-    padding:30px 28px 28px; position:relative; overflow:visible;
-    box-shadow: 0 16px 30px -14px rgba(0,0,0,0.7);
-    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px 18px 16px;
+    position:relative;
+    min-width:0;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   }
-  .exhibit-card:nth-child(1){ transform:rotate(-1.1deg); }
-  .exhibit-card:nth-child(2){ transform:rotate(0.9deg); }
-  .exhibit-card:nth-child(3){ transform:rotate(-0.6deg); }
-  .exhibit-card:nth-child(4){ transform:rotate(1.2deg); }
-  .exhibit-card:nth-child(5){ transform:rotate(-0.8deg); }
-  .exhibit-card:hover,
-  .exhibit-card:focus-within{
-    transform:translateY(-6px) rotate(0deg) scale(1.01);
-    border-color: rgba(79,184,174,0.55);
-    box-shadow: 0 24px 44px -18px rgba(0,0,0,0.75), 0 0 28px -10px rgba(79,184,174,0.55);
-    z-index:5;
+  .exhibit-card:hover, .exhibit-card:focus-within{
+    border-color: rgba(227,160,8,0.65);
+    box-shadow: 0 0 0 1px rgba(227,160,8,0.25), 0 18px 36px -28px rgba(0,0,0,0.9);
+    transform: translateY(-3px);
+    z-index:3;
   }
-  @media (max-width:900px){
-    .exhibit-card,
-    .exhibit-card:nth-child(n){ transform:none; }
-    .exhibit-card:hover,
-    .exhibit-card:focus-within{ transform:translateY(-4px); }
+  .exhibit-card.featured{ grid-column:1 / -1; }
+  .inner-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:22px; align-items:start; }
+  @media (max-width:780px){
+    .inner-grid, .exhibit-card.featured .inner-grid{ grid-template-columns:1fr; }
+    .exhibit-card:hover, .exhibit-card:focus-within{ transform:none; }
   }
-  .exhibit-still{
-    width:100%; height:110px; border-radius:3px; margin-bottom:18px;
-    background: linear-gradient(180deg, #232a1c, #14170f);
-    filter: sepia(0.35) contrast(1.05);
-    position:relative; overflow:hidden;
-    border:1px solid rgba(0,0,0,0.4);
+  .featured-badge{
+    font-family:var(--mono); font-size:0.6rem; color:var(--ink); background:var(--amber);
+    padding:3px 8px; border-radius:3px; letter-spacing:0.08em; font-weight:700;
+    position:absolute; top:14px; right:14px;
   }
-  .exhibit-still::before{
-    content:''; position:absolute; inset:0;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E");
-    opacity:0.25; mix-blend-mode:overlay;
+  .exhibit-id{
+    font-family:var(--mono); font-size:0.66rem; color:var(--text-muted); letter-spacing:0.06em;
+    display:flex; justify-content:space-between; gap:12px; margin-bottom:12px;
+    padding-right:5.5rem;
   }
-  .exhibit-still .rec{
-    position:absolute; top:8px; left:10px; font-family:var(--mono); font-size:0.6rem; color:#e86a5a;
-    display:flex; align-items:center; gap:6px; letter-spacing:0.08em;
+  .exhibit-id .status{ color:var(--teal); white-space:nowrap; }
+  .exhibit-card.featured .exhibit-id{ padding-right:8.75rem; }
+  .lab-exhibit{ margin-top:18px; z-index:2; }
+  .lab-exhibit .exhibit-id{ padding-right:6.5rem; }
+  .exhibit-card h3{
+    font-family:var(--display); font-size:1.25rem; font-weight:600; margin-bottom:8px;
   }
-  .exhibit-still .rec::before{ content:''; width:6px; height:6px; border-radius:50%; background:#e86a5a; animation:recBlink 1.4s ease-in-out infinite; }
-  @keyframes recBlink{ 0%,100%{opacity:1;} 50%{opacity:0.2;} }
-  .exhibit-still .ts{ position:absolute; bottom:8px; right:10px; font-family:var(--mono); font-size:0.58rem; color:rgba(232,163,61,0.7); }
-  .exhibit-still svg{ position:absolute; inset:0; width:100%; height:100%; opacity:0.5; }
-
-  /* evidence photograph — paper mat, case-file frame */
+  .exhibit-card p{ color:var(--text-muted); font-size:0.94rem; margin-bottom:12px; }
+  .exhibit-card .lesson{ color:var(--text-light); margin-bottom:12px; }
   .exhibit-photo-frame{
-    background:#d7d0bf;
-    padding:8px 8px 10px;
-    margin:0 0 18px;
-    border-radius:2px;
-    box-shadow: 0 12px 24px -14px rgba(0,0,0,0.85), inset 0 0 0 1px rgba(0,0,0,0.08);
+    background:#050806;
+    padding:6px;
+    margin:0 0 14px;
+    border-radius:6px;
+    border:1px solid rgba(61,220,132,0.22);
   }
   .exhibit-photo{
-    display:block;
-    width:100%;
-    max-width:100%;
-    height:auto;
-    border:1px solid rgba(0,0,0,0.4);
-    background:#0b0e14;
+    display:block; width:100%; height:auto; max-height:420px;
+    object-fit:cover; object-position:top center;
+    background:#050806;
   }
+  .lab-exhibit .exhibit-photo{ object-fit:contain; max-height:480px; }
   .exhibit-photo-frame figcaption{
-    font-family:var(--mono);
-    font-size:0.58rem;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:#3a3428;
-    margin-top:6px;
+    font-family:var(--mono); font-size:0.58rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--text-muted); margin-top:6px;
   }
-  .exhibit-links{
-    display:flex; flex-wrap:wrap; gap:14px;
-    margin-top:16px;
-  }
+  .exhibit-links{ display:flex; flex-wrap:wrap; gap:12px 16px; margin-top:12px; }
   .exhibit-links a{
     font-family:var(--mono); font-size:0.68rem; letter-spacing:0.06em;
     text-transform:uppercase; color:var(--amber);
-    border-bottom:1px solid rgba(232,163,61,0.5);
-    padding-bottom:2px;
+    border-bottom:1px solid rgba(227,160,8,0.45); padding-bottom:1px;
   }
-  .exhibit-links a:hover,
-  .exhibit-links a:focus-visible{ color:var(--teal); border-color:var(--teal); }
-
-  .exhibit-id{
-    font-family:var(--mono); font-size:0.68rem; color:var(--text-muted); letter-spacing:0.08em;
-    display:flex; justify-content:space-between; margin-bottom:18px;
-  }
-  .exhibit-id .status{ color:var(--teal); }
-  .exhibit-card h3{
-    font-family:var(--display); font-size:1.35rem; font-weight:600; color:var(--text-light);
-    margin-bottom:12px; line-height:1.25;
-  }
-  .exhibit-card p{ color:var(--text-muted); font-size:0.95rem; line-height:var(--leading-body); margin-bottom:18px; max-width:var(--measure); }
-  .exhibit-card .t-tags{ margin-bottom:0; }
-  .exhibit-card.featured{ grid-column:1 / -1; }
-  .exhibit-card.featured .inner-grid{ display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
-  @media (max-width:780px){ .exhibit-card.featured .inner-grid{ grid-template-columns:1fr; } }
-  .featured-badge{
-    font-family:var(--mono); font-size:0.62rem; color:var(--ink); background:var(--amber);
-    padding:3px 9px; border-radius:3px; letter-spacing:0.08em; font-weight:700;
-    position:absolute; top:22px; right:22px;
-  }
-  .agent-pipeline{
-    display:flex; flex-direction:column; gap:10px; font-family:var(--mono); font-size:0.78rem;
-  }
+  .exhibit-links a:hover, .exhibit-links a:focus-visible{ color:var(--teal); border-color:var(--teal); }
+  .agent-pipeline{ display:flex; flex-direction:column; gap:8px; font-family:var(--mono); font-size:0.76rem; }
   .agent-pipeline .step{
-    display:flex; align-items:center; gap:12px; color:var(--text-muted);
-    border-left:2px solid var(--line); padding-left:14px; padding-block:4px;
-    transition: border-color 0.3s ease, color 0.3s ease;
+    display:flex; align-items:flex-start; gap:10px; color:var(--text-muted);
+    border-left:2px solid var(--line); padding:6px 0 6px 12px;
   }
-  .agent-pipeline .step:hover{ border-color:var(--amber); color:var(--text-light); }
   .agent-pipeline .num{ color:var(--amber); }
-
-  /* on-chain evidence hash-chain visual */
-  .hash-chain{ display:flex; align-items:center; gap:4px; margin-top:6px; flex-wrap:wrap; }
+  .hash-chain{ display:flex; align-items:center; gap:4px; margin-top:8px; flex-wrap:wrap; }
   .hash-chain .block{
     font-family:var(--mono); font-size:0.62rem; color:var(--teal);
-    border:1px solid rgba(79,184,174,0.35); background:rgba(79,184,174,0.06);
-    padding:5px 8px; border-radius:4px; white-space:nowrap;
+    border:1px solid rgba(61,220,132,0.35); background:rgba(61,220,132,0.06);
+    padding:4px 7px; border-radius:4px;
   }
-  .hash-chain .link{ color:var(--text-muted); font-size:0.7rem; }
+  .hash-chain .link{ color:var(--text-muted); }
 
-  /* case-file note, evidence-tag string */
-  .field-note{
-    font-family:var(--hand); font-size:1.3rem; color:var(--amber);
-    transform:rotate(-2deg); opacity:0.9; display:inline-block; margin-top:8px;
+  .further-exhibits{ position:relative; z-index:2; margin-top:36px; }
+  .further-title{
+    font-family:var(--display); font-weight:600;
+    font-size:clamp(1.3rem, 2.2vw, 1.6rem);
+    margin:0 0 8px;
+  }
+  .further-lead{ color:var(--text-muted); font-size:0.95rem; max-width:var(--measure); margin:0 0 16px; }
+  .note-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .note-card.wide{ grid-column:1 / -1; }
+  .note-card{
+    background:var(--ink-2); color:var(--text-light);
+    border:1px solid var(--line); border-radius:8px;
+    padding:14px 14px 12px;
+  }
+  .note-card h3{ font-family:var(--display); font-size:1.02rem; margin:6px 0; color:var(--text-light); }
+  .note-card p{ color:var(--text-muted); font-size:0.88rem; margin:0; }
+  .note-id{ font-family:var(--mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); }
+  .note-org{ font-family:var(--mono); font-size:0.66rem; color:var(--teal); margin-top:8px; }
+  @media (max-width:700px){
+    .note-grid{ grid-template-columns:1fr; }
+    .note-card.wide{ grid-column:auto; }
   }
 
-  /* ---------- SKILLS / MANIFEST ---------- */
-  #skills{ border-bottom:1px solid var(--line); background:var(--ink-2); position:relative; }
-  .manifest-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .manifest-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
   @media (max-width:900px){ .manifest-grid{ grid-template-columns:1fr; } }
   .manifest{
-    border:1px solid var(--line); border-radius:10px; padding:28px;
+    border:1px solid var(--line); border-radius:8px; padding:20px 20px 12px;
     background:var(--ink);
   }
   .manifest h4{
     font-family:var(--mono); font-size:0.72rem; color:var(--amber); letter-spacing:0.1em;
-    text-transform:uppercase; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--line);
+    text-transform:uppercase; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--line);
   }
   .manifest ul{ list-style:none; }
   .manifest li{
     display:flex; align-items:center; gap:10px;
-    font-size:0.92rem; color:var(--text-light);
-    padding:7px 0; border-bottom:1px dashed var(--line);
+    font-size:0.92rem; padding:6px 0; border-bottom:1px dashed var(--line);
   }
   .manifest li:last-child{ border-bottom:none; }
-  .manifest li::before{ content:'✓'; color:var(--teal); font-family:var(--mono); font-size:0.8rem; }
+  .manifest li::before{ content:'>'; color:var(--teal); font-family:var(--mono); font-size:0.8rem; }
 
-  /* ---------- EDUCATION ---------- */
-  #education{ border-bottom:1px solid var(--line); }
-  .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   @media (max-width:780px){ .edu-grid{ grid-template-columns:1fr; } }
-  .edu-card{ border:1px solid var(--line); border-radius:10px; padding:30px; }
-  .edu-card .yr{ font-family:var(--mono); font-size:0.7rem; color:var(--teal); margin-bottom:10px; }
-  .edu-card h3{ font-family:var(--display); font-size:1.25rem; margin-bottom:6px; }
-  .edu-card .school{ color:var(--text-muted); font-size:0.9rem; }
-  .edu-card .edu-note{ color:var(--text-muted); font-size:0.9rem; margin-top:12px; }
+  .edu-card{ border:1px solid var(--line); border-radius:8px; padding:22px; background:var(--ink-2); }
+  .edu-card .yr{ font-family:var(--mono); font-size:0.7rem; color:var(--teal); margin-bottom:8px; }
+  .edu-card h3{ font-family:var(--display); font-size:1.2rem; margin-bottom:6px; }
+  .edu-card .school, .edu-card .edu-note{ color:var(--text-muted); font-size:0.9rem; }
+  .edu-card .edu-note{ margin-top:10px; }
 
-  /* ---------- CERTIFICATES / EVIDENCE TAGS ---------- */
-  #certificates{ border-bottom:1px solid var(--line); background:var(--ink-2); }
-  .cert-grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:22px;
-  }
-  @media (max-width:900px){
-    .cert-grid{ grid-template-columns:1fr 1fr; }
-  }
-  @media (max-width:620px){
-    .cert-grid{ grid-template-columns:1fr; }
-  }
+  .cert-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+  @media (max-width:900px){ .cert-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:620px){ .cert-grid{ grid-template-columns:1fr; } }
   .cert-tag{
-    background:var(--paper);
-    color:#20242c;
-    border-radius:3px;
-    padding:16px 18px 18px;
-    border:1px dashed rgba(32,36,44,0.38);
-    box-shadow: 0 16px 28px -18px rgba(0,0,0,0.75);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background:var(--ink);
+    color:var(--text-light);
+    border-radius:8px;
+    padding:16px 16px 14px;
+    border:1px solid var(--line);
+    border-left:3px solid var(--teal);
+    min-width:0;
   }
-  .cert-tag:nth-child(3n+1){ transform:rotate(-0.5deg); }
-  .cert-tag:nth-child(3n+2){ transform:rotate(0.45deg); }
-  .cert-tag:nth-child(3n){ transform:rotate(-0.25deg); }
-  .cert-tag:hover,
-  .cert-tag:focus-within{
-    transform: translateY(-6px) rotate(0deg);
-    box-shadow: 0 22px 36px -14px rgba(0,0,0,0.8), 0 0 0 1px rgba(232,163,61,0.55), 0 0 24px -8px rgba(232,163,61,0.45);
-    z-index:2;
-  }
-  @media (max-width:620px){
-    .cert-tag,
-    .cert-tag:nth-child(n){ transform:none; }
-    .cert-tag:hover,
-    .cert-tag:focus-within{ transform:translateY(-4px); }
-  }
-  .cert-tag .tag-hole{
-    width:12px; height:12px; border-radius:50%;
-    background:var(--ink-2);
-    border:2px solid #8a8172;
-    margin:0 0 12px;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.45);
-  }
+  .cert-tag:hover, .cert-tag:focus-within{ border-color:rgba(227,160,8,0.55); border-left-color:var(--amber); }
+  .cert-tag .tag-hole{ display:none; }
   .cert-tag .tag-kicker{
-    font-family:var(--mono); font-size:0.62rem; letter-spacing:0.14em;
-    text-transform:uppercase; color:var(--blood); margin-bottom:8px;
+    font-family:var(--mono); font-size:0.62rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--amber); margin-bottom:8px;
   }
-  .cert-tag h3{
-    font-family:var(--display); font-size:1.12rem; line-height:1.25;
-    color:#20242c; margin-bottom:12px;
-  }
-  .cert-meta{
-    font-family:var(--mono); font-size:0.68rem; color:#3c4352; line-height:1.6;
-  }
+  .cert-tag h3{ font-family:var(--display); font-size:1.05rem; margin-bottom:10px; color:var(--text-light); }
+  .cert-meta{ font-family:var(--mono); font-size:0.68rem; color:var(--text-muted); line-height:1.55; }
   .cert-meta .id{ overflow-wrap:anywhere; }
   .cert-tag a.verify{
-    display:inline-block; margin-top:14px;
+    display:inline-block; margin-top:12px;
     font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--blood-dark);
-    border-bottom:1px solid var(--blood); padding-bottom:1px;
+    text-transform:uppercase; color:var(--teal);
+    border-bottom:1px solid rgba(61,220,132,0.5);
   }
-  .cert-tag a.verify:hover,
-  .cert-tag a.verify:focus-visible{ color:#1f6f68; border-bottom-color:#1f6f68; }
+  .cert-tag a.verify:hover, .cert-tag a.verify:focus-visible{ color:var(--amber); border-bottom-color:var(--amber); }
 
-  /* ---------- COMMENDATIONS ---------- */
-  #commendations{ border-bottom:1px solid var(--line); }
+  .commend-stack{ display:flex; flex-direction:column; gap:16px; }
   .commend-card{
-    border:1px solid var(--line); border-radius:10px; padding:30px;
-    display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:36px; align-items:start;
+    border:1px solid var(--line); border-radius:8px; padding:22px;
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(160px, 280px); gap:24px; align-items:start;
+    background:var(--ink-2);
   }
-  @media (max-width:780px){ .commend-card{ grid-template-columns:1fr; gap:26px; padding:24px; } }
-  .commend-card .yr{ font-family:var(--mono); font-size:0.7rem; color:var(--teal); margin-bottom:10px; letter-spacing:0.04em; }
-  .commend-card h3{ font-family:var(--display); font-size:1.25rem; margin-bottom:12px; }
-  .commend-card p{ color:var(--text-muted); max-width:var(--measure); line-height:var(--leading-body); margin-bottom:20px; }
-  .commend-quote{
-    border-left:2px solid var(--amber); padding:4px 0 4px 18px; margin:0 0 22px; max-width:var(--measure);
-  }
-  .commend-quote p{ color:var(--text-light); font-style:italic; margin-bottom:10px; }
+  @media (max-width:780px){ .commend-card{ grid-template-columns:1fr; padding:18px; } }
+  .commend-card .yr{ font-family:var(--mono); font-size:0.7rem; color:var(--teal); margin-bottom:8px; }
+  .commend-card h3{ font-family:var(--display); font-size:1.2rem; margin-bottom:10px; }
+  .commend-card p{ color:var(--text-muted); max-width:var(--measure); margin-bottom:14px; }
+  .commend-quote{ border-left:2px solid var(--amber); padding:2px 0 2px 14px; margin:0 0 16px; }
+  .commend-quote p{ color:var(--text-light); font-style:italic; margin-bottom:8px; }
   .commend-quote cite{ font-family:var(--mono); font-size:0.75rem; font-style:normal; color:var(--amber); }
   .commend-link{
-    display:inline-block; font-family:var(--mono); font-size:0.78rem; letter-spacing:0.06em;
-    text-transform:uppercase; color:var(--amber); border-bottom:1px solid rgba(232,163,61,0.45); padding-bottom:1px;
+    display:inline-block; font-family:var(--mono); font-size:0.75rem; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--amber); border-bottom:1px solid rgba(227,160,8,0.45);
   }
-  .commend-link:hover,
-  .commend-link:focus-visible{ color:var(--teal); border-bottom-color:var(--teal); }
-  .commend-shot{ margin:0; }
+  .commend-link:hover, .commend-link:focus-visible{ color:var(--teal); border-bottom-color:var(--teal); }
   .commend-shot img{
-    display:block; width:100%; max-width:300px; height:auto;
-    border:1px solid var(--line); border-radius:6px; box-shadow:0 16px 28px -18px rgba(0,0,0,0.75);
+    display:block; width:100%; max-width:280px; height:auto;
+    border:1px solid var(--line); border-radius:6px;
   }
-  @media (max-width:780px){ .commend-shot img{ max-width:260px; } }
+  .honor-stamp{
+    justify-self:end; align-self:center;
+    width:132px; height:132px; border-radius:50%;
+    border:2px solid var(--amber); color:var(--amber);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    font-family:var(--mono); font-weight:700; letter-spacing:0.12em;
+    box-shadow: inset 0 0 0 6px rgba(227,160,8,0.08), 0 0 24px rgba(227,160,8,0.12);
+  }
+  .honor-stamp .place{ font-family:var(--display); font-size:1.8rem; letter-spacing:0; line-height:1; }
+  .honor-stamp .place-label{ font-size:0.66rem; margin-top:4px; }
+  .honor-stamp .org{ font-size:0.55rem; margin-top:8px; max-width:12ch; line-height:1.35; color:var(--teal); }
+  @media (max-width:780px){
+    .honor-stamp{ justify-self:start; width:112px; height:112px; }
+  }
 
   .training-panel{
-    margin-top:28px;
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:28px;
-    background:var(--ink);
+    margin-top:22px; border:1px solid var(--line); border-radius:8px; padding:22px; background:var(--ink);
   }
   .training-panel h4{
     font-family:var(--mono); font-size:0.72rem; color:var(--amber); letter-spacing:0.1em;
-    text-transform:uppercase; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--line);
+    text-transform:uppercase; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--line);
   }
-  .training-grid{ display:grid; grid-template-columns:1fr 1fr; gap:28px 40px; }
+  .training-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px 36px; }
   @media (max-width:780px){ .training-grid{ grid-template-columns:1fr; } }
   .training-grid .k{
     font-family:var(--mono); font-size:0.68rem; color:var(--text-muted);
     letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;
   }
-  .training-grid p{ color:var(--text-muted); font-size:0.92rem; margin-bottom:12px; }
+  .training-grid p{ color:var(--text-muted); font-size:0.92rem; margin-bottom:10px; }
   .training-grid a{
     color:var(--amber); font-family:var(--mono); font-size:0.82rem;
-    border-bottom:1px solid rgba(232,163,61,0.45);
+    border-bottom:1px solid rgba(227,160,8,0.45);
   }
-  .training-grid a:hover,
-  .training-grid a:focus-visible{ color:var(--teal); border-bottom-color:var(--teal); }
+  .training-grid a:hover, .training-grid a:focus-visible{ color:var(--teal); border-bottom-color:var(--teal); }
   .training-grid ul{ list-style:none; }
-  .training-grid li{
-    font-size:0.92rem; color:var(--text-light);
-    padding:6px 0; border-bottom:1px dashed var(--line);
-  }
+  .training-grid li{ font-size:0.92rem; padding:6px 0; border-bottom:1px dashed var(--line); }
   .training-grid li:last-child{ border-bottom:none; }
 
-  /* ---------- CONTACT ---------- */
-  #contact{ text-align:center; position:relative; overflow:hidden; }
-  #contact .section-inner{ padding: var(--section-pad) 0 calc(var(--section-pad) + 2.5rem); position:relative; z-index:2; }
+  #contact{ text-align:center; border-bottom:none; }
+  #contact .section-inner{ padding: var(--section-pad) 0 calc(var(--section-pad) + 1rem); }
   #contact .exhibit-label{ justify-content:center; }
   #contact .exhibit-label::before{ display:none; }
-  #contact h2{
-    font-family:var(--display); font-weight:700;
-    font-size:clamp(2rem, 6vw, 4rem); margin-bottom:24px;
-  }
-  #contact p{ color:var(--text-muted); max-width:52ch; margin:0 auto 40px; }
-  .contact-links{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  #contact h2{ font-family:var(--display); font-weight:700; font-size:clamp(1.8rem, 5vw, 3.2rem); margin-bottom:16px; }
+  #contact p{ color:var(--text-muted); max-width:46ch; margin:0 auto 28px; }
+  .contact-links{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .btn{
-    font-family:var(--mono); font-size:0.82rem; letter-spacing:0.04em;
-    padding:14px 28px; border-radius:6px; border:1px solid var(--line);
-    transition: all 0.25s ease;
+    font-family:var(--mono); font-size:0.8rem; letter-spacing:0.04em;
+    padding:12px 22px; border-radius:6px; border:1px solid var(--line);
   }
-  .btn.primary{ background:var(--amber); color:var(--ink); border-color:var(--amber); font-weight:600; }
-  .btn.primary:hover,
-  .btn.primary:focus-visible{ background:#f2b25a; }
-  .btn.ghost:hover,
-  .btn.ghost:focus-visible{ border-color:var(--teal); color:var(--teal); }
-
-  .edu-card, .manifest{
-    transition: transform 0.3s ease, border-color 0.3s ease;
-  }
-  .edu-card:hover, .manifest:hover{
-    transform: translateY(-3px);
-    border-color: rgba(232,163,61,0.4);
-  }
+  .btn.primary{ background:var(--amber); color:var(--ink); border-color:var(--amber); font-weight:700; }
+  .btn.primary:hover, .btn.primary:focus-visible{ background:#f0b429; }
+  .btn.ghost:hover, .btn.ghost:focus-visible{ border-color:var(--teal); color:var(--teal); }
 
   .to-top{
-    position:fixed; right:18px; bottom:18px; z-index:90;
-    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.12em;
+    position:fixed; right:16px; bottom:16px; z-index:90;
+    font-family:var(--mono); font-size:0.66rem; letter-spacing:0.12em;
     text-transform:uppercase; color:var(--ink); background:var(--amber);
     border:1px solid var(--amber); border-radius:6px;
-    padding:10px 12px; font-weight:600;
+    padding:10px 12px; font-weight:700;
     opacity:0; pointer-events:none; transform:translateY(8px);
-    transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease;
   }
-  .to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
-  .to-top:hover, .to-top:focus-visible{ background:#f2b25a; }
-
-  /* case stamp closed, blood-ink press near footer */
-  .case-stamp{
-    position:absolute; bottom:24px; left:50%; transform:translate(-50%,0) rotate(-7deg);
-    font-family:var(--mono); font-weight:700; font-size:0.85rem; letter-spacing:0.15em;
-    color:var(--blood); border:3px solid var(--blood); padding:8px 16px; border-radius:4px;
-    opacity:0.75; z-index:2;
-  }
+  .to-top.show{ opacity:1; pointer-events:auto; transform:none; }
 
   footer{
-    padding:28px clamp(16px, 4vw, 48px) 36px; font-family:var(--mono); font-size:0.68rem; color:var(--text-muted);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    position:relative; z-index:2;
+    padding:22px clamp(16px, 4vw, 48px) 28px;
+    font-family:var(--mono); font-size:0.66rem; color:var(--text-muted);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
     border-top:1px solid var(--line);
-    line-height:1.5;
   }
-  @media (max-width:620px){
-    footer{ flex-direction:column; }
-  }
+  @media (max-width:620px){ footer{ flex-direction:column; } }
+
 </style>
 </head>
 <body>
@@ -812,16 +654,16 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <div class="brand">FILE // OPEN</div>
+    <div class="brand">pratham@ops:~</div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="tabs">
       <span class="nav-toggle-icon" aria-hidden="true"></span>
       <span class="sr-only">Menu</span>
     </button>
-    <nav class="tabs" id="tabs" aria-label="Case file">
+    <nav class="tabs" id="tabs" aria-label="Sections">
       <button type="button" class="tab" data-target="profile">Profile</button>
       <button type="button" class="tab" data-target="experience">Experience</button>
-      <button type="button" class="tab" data-target="projects">Exhibits</button>
-      <button type="button" class="tab" data-target="skills">Manifest</button>
+      <button type="button" class="tab" data-target="projects">Engagements</button>
+      <button type="button" class="tab" data-target="skills">Skills</button>
       <button type="button" class="tab" data-target="education">Education</button>
       <button type="button" class="tab" data-target="certificates">Certificates</button>
       <button type="button" class="tab" data-target="commendations">Commendations</button>
@@ -833,73 +675,78 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="scanline"></div>
-
-  <!-- chalk outline watermark -->
-  <div class="chalk-outline" aria-hidden="true">
-    <svg viewBox="0 0 300 420" fill="none" stroke-width="4">
-      <path d="M150 30c20 0 34 16 34 36s-14 34-34 34-34-14-34-34 14-36 34-36z"/>
-      <path d="M96 118c8-14 30-22 54-22s46 8 54 22l22 70-20 8-16-46-6 62 10 150-26 6-14-140-8 0-14 140-26-6 10-150-6-62-16 46-20-8z"/>
-    </svg>
-  </div>
-
-  <!-- decorative bullet holes -->
-  <div class="bullet-hole" style="top:22%; left:6%;" aria-hidden="true">
-    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6" fill="#0b0e14" stroke="#3a3f4a" stroke-width="1"/><g stroke="#565c68" stroke-width="1"><path d="M20 20 L4 8 M20 20 L2 22 M20 20 L6 34 M20 20 L20 3 M20 20 L36 6 M20 20 L38 20 M20 20 L36 34 M20 20 L22 38"/></g></svg>
-  </div>
-  <div class="bullet-hole" style="top:64%; right:10%; width:26px; height:26px;" aria-hidden="true">
-    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#0b0e14" stroke="#3a3f4a" stroke-width="1"/><g stroke="#565c68" stroke-width="1"><path d="M20 20 L8 6 M20 20 L1 18 M20 20 L10 36 M20 20 L34 4 M20 20 L39 24 M20 20 L26 39"/></g></svg>
-  </div>
-
-  <div class="case-meta">
-    <span>CASE NO. <b>SOC‑2024‑PR</b></span>
-    <span>STATUS <b>ACTIVE</b></span>
-    <span>JURISDICTION <b>LONDON, UK</b></span>
-    <span>CLEARANCE <b>OPEN TO WORK</b></span>
-  </div>
-  <h1>PRATHAM<br><span class="accent">/ SUBJECT PROFILE</span></h1>
-  <div class="role">PENETRATION TESTING <span class="sep">·</span> SOC ANALYST <span class="sep">·</span> GRC</div>
-  <p class="dek">BSc Cybersecurity &amp; Digital Forensics (2:1), with an MSc in Cybersecurity &amp; Emerging Threats underway, finishing by July 2027. This file documents <strong>authorised testing</strong>, <strong>agentic SOC automation</strong>, and <strong>on‑chain evidence integrity</strong>.</p>
-
-  <!-- hanging ID badge -->
-  <div class="badge-rig" aria-hidden="true">
-    <div class="lanyard"></div>
-    <div class="clip"></div>
-    <div class="id-card">
-      <div class="punch"></div>
-      <div class="id-photo"></div>
-      <div class="id-name">P. BRAHMBHATT</div>
-      <div class="id-role">SOC · Pentest · GRC</div>
-      <div class="id-barcode"></div>
-      <div class="id-num">NO. SOC‑2024‑PR · EXP N/A</div>
-      <svg class="thumbprint" viewBox="0 0 40 40">
-        <g fill="none" stroke="var(--blood)" stroke-width="1.6">
-          <ellipse cx="20" cy="20" rx="6" ry="9"/>
-          <ellipse cx="20" cy="20" rx="9.5" ry="13"/>
-          <ellipse cx="20" cy="20" rx="13" ry="16.5"/>
-        </g>
-      </svg>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="case-meta">
+        <span>OPERATOR <b>AUTHORISED</b></span>
+        <span>BASE <b>LONDON, UK</b></span>
+        <span>STATUS <b>OPEN TO WORK</b></span>
+      </div>
+      <h1>PRATHAM<br><span class="accent cursor-blink">BRAHMBHATT</span></h1>
+      <div class="role">PENETRATION TESTING <span class="sep">·</span> SOC ANALYST <span class="sep">·</span> GRC</div>
+      <p class="dek">BSc Cybersecurity &amp; Digital Forensics (2:1), with an MSc in Cybersecurity &amp; Emerging Threats underway (Sep 2026 – Sep 2028, including a placement year), covering AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats. This file documents <strong>authorised testing</strong>, <strong>agentic SOC automation</strong>, and <strong>on‑chain evidence integrity</strong>.</p>
+      <div class="avatar-rig">
+        <div class="matrix" aria-hidden="true">
+          <span style="--i:0">01001101
+6e6d6170
+scope
+auth
+3ddc84
+ok</span>
+          <span style="--i:1">11010010
+burp
+kali
+recon
+7f a1
+ping</span>
+          <span style="--i:2">00101110
+4f4b
+host
+up
+22/tcp
+443</span>
+          <span style="--i:3">10110100
+report
+fix
+detect
+cwe
+map</span>
+          <span style="--i:4">01010111
+sudo
+-sV
+lab
+only
+pass</span>
+        </div>
+        <img src="images/pentester-avatar-illustrated.jpg" width="1024" height="1024" alt="Illustrated avatar of an operator in a headset and hoodie, used for Pratham Brahmbhatt. Not a photograph.">
+        <div class="avatar-scan" aria-hidden="true"></div>
+      </div>
     </div>
+    <figure class="hero-scene">
+      <img src="images/pentester-hero-illustrated.jpg" width="1280" height="720" alt="Illustrated scene of an operator at a desk with several monitors. Not a photograph.">
+      <div class="scene-scan" aria-hidden="true"></div>
+      <div class="monitor-flicker" aria-hidden="true"></div>
+      <figcaption>Illustrated operator · not a photograph</figcaption>
+    </figure>
   </div>
 
-  <div class="scroll-cue"><div class="line"></div>SCROLL TO REVIEW FILE</div>
+  <div class="scroll-cue"><div class="line"></div>SCROLL</div>
 </section>
-
-<div class="tape-divider" aria-hidden="true">
-  <div class="tape-text">CRIME SCENE — DO NOT CROSS — CRIME SCENE — DO NOT CROSS — CRIME SCENE — DO NOT CROSS — CRIME SCENE — DO NOT CROSS — </div>
-</div>
 
 <!-- PROFILE -->
 <section id="profile">
   <div class="section-inner reveal">
-    <div class="exhibit-label">Exhibit A</div>
-    <h2 class="section-title">Subject Profile</h2>
+    <div class="exhibit-label">01 // PROFILE</div>
+    <h2 class="section-title">Profile</h2>
     <div class="profile-grid">
       <div>
         <p>I'm a <strong>London-based cybersecurity graduate</strong> with a BSc (2:1) in Cybersecurity &amp; Digital Forensics
-          and an MSc in Cybersecurity &amp; Emerging Threats at Middlesex University, ongoing and finishing by July 2027.
-          The degree work paired offensive and defensive fundamentals with forensic chain of custody, integrity, and
-          audit trails — the same habits show up in the tools I build.</p>
+          and an MSc in Cybersecurity &amp; Emerging Threats at Middlesex University (Sep 2026 – Sep 2028, including a placement year).
+          The postgraduate work covers emerging cyber threats, including AI-enabled attacks, LLM and agent security,
+          supply-chain compromise and cloud-native threats. The degree work paired offensive and defensive fundamentals
+          with forensic chain of custody, integrity, and audit trails — the same habits show up in the tools I build.</p>
+        <p>I find the way in, then write the finding so the client's SOC knows how to catch it. Every finding is mapped
+          to a detection and a fix.</p>
         <p>I work with frameworks such as <strong>ISO 27001, NIST CSF, NCSC CAF, DORA and IEC 62443</strong> through labs,
           authorised engagements and coursework. Recent security work includes three authorised red-team engagements,
           triaged findings on a vulnerability disclosure programme, and AI-related project work. Four years leading a
@@ -909,7 +756,7 @@
       <div class="profile-facts">
         <div class="fact"><div class="k">Based In</div><div class="v">Wembley, London</div></div>
         <div class="fact"><div class="k">Focus Areas</div><div class="v">Penetration Testing · SOC Analysis · GRC</div></div>
-        <div class="fact"><div class="k">Currently</div><div class="v">Open to SOC analyst, penetration testing and GRC roles</div></div>
+        <div class="fact"><div class="k">Currently</div><div class="v">Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK</div></div>
       </div>
     </div>
   </div>
@@ -918,8 +765,8 @@
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="section-inner reveal">
-    <div class="exhibit-label">Exhibit B</div>
-    <h2 class="section-title">Case History / Experience</h2>
+    <div class="exhibit-label">02 // EXPERIENCE</div>
+    <h2 class="section-title">Experience</h2>
     <div class="timeline">
       <div class="t-item">
         <div class="t-date">AUG 2026 — OCT 2026</div>
@@ -967,7 +814,7 @@
         </figure>
       </div>
       <div class="t-item">
-        <div class="t-date">DEC 2024 — SEP 2026</div>
+        <div class="t-date">DEC 2024 — MAY 2026</div>
         <div class="t-role">General Manager</div>
         <div class="t-org">Yatri India · Wembley</div>
         <p class="t-desc">Led daily operations and a team of 10+ staff at Yatri Indian Restaurant. Resolved
@@ -986,9 +833,10 @@
 <!-- PROJECTS / EVIDENCE BOARD -->
 <section id="projects">
   <div class="section-inner reveal">
-    <div class="exhibit-label" style="color:var(--paper);">Exhibit C</div>
-    <h2 class="section-title" style="color:var(--paper);">Physical Evidence / Evidence Board</h2>
+    <div class="exhibit-label">03 // ENGAGEMENTS</div>
+    <h2 class="section-title">Engagements</h2>
 
+    <div class="board-main">
     <!-- red string connecting exhibits (desktop only) -->
     <svg class="string-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
       <path d="M240,150 L780,150" stroke="var(--blood)" stroke-width="2" fill="none"/>
@@ -1005,13 +853,13 @@
 
       <div class="exhibit-card featured">
         <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#c1443c"/><circle cx="8" cy="7" r="2" fill="#f2a89e" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#7a2a24"/></svg></div>
-        <span class="featured-badge">FLAGSHIP</span>
+        <span class="featured-badge">TERMINAL DEMO</span>
         <div class="exhibit-id"><span>EX‑001 · #a3f9c2e</span><span class="status">● OPERATIONAL</span></div>
         <div class="inner-grid">
           <div>
             <figure class="exhibit-photo-frame">
-              <img class="exhibit-photo" src="images/soc-platform.jpg" width="1280" height="720" alt="SOC alert-triage evidence still: a colour-coded alert queue, a four-agent pipeline labelled Analyst, Threat Hunter, Risk and Incident Handler, and a human-approval lock beside a Respond control.">
-              <figcaption>Evidence still · SOC alert triage</figcaption>
+              <img class="exhibit-photo" src="images/soc-alert-triage-demo.jpg" width="1140" height="766" alt="Terminal output from python main.py --demo in the soc-alert-triage repository: three synthetic alerts triaged by analyst, hunter, risk and handler, with proposed actions awaiting approval.">
+              <figcaption>python main.py --demo · soc-alert-triage</figcaption>
             </figure>
             <h3>Multi-Agent SOC Analyst Platform</h3>
             <p>A desktop tool (Python, SQLite, PySide6) that routes each alert through four cooperating agents —
@@ -1039,8 +887,8 @@
       <div class="exhibit-card">
         <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#4fb8ae"/><circle cx="8" cy="7" r="2" fill="#bdeee8" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#2c6e67"/></svg></div>
         <figure class="exhibit-photo-frame">
-          <img class="exhibit-photo" src="images/chain-of-custody.jpg" width="1280" height="720" alt="Chain-of-custody evidence still: a sealed bag tagged Exhibit B with hash 0x3f9a…c21, four linked blocks, and an audit-trail ledger of sealed, linked and verified events.">
-          <figcaption>Evidence still · chain of custody</figcaption>
+          <img class="exhibit-photo" src="images/chain-of-custody-contract.jpg" width="1140" height="1428" alt="Opening of contracts/EvidenceCustody.sol from the chain-of-custody repository: the Evidence struct, custodian mapping, and registerEvidence function.">
+          <figcaption>contracts/EvidenceCustody.sol · chain-of-custody</figcaption>
         </figure>
         <div class="exhibit-id"><span>EX‑002 · #7d1b4a0</span><span class="status">● VERIFIED</span></div>
         <h3>Chain of Custody Management System</h3>
@@ -1097,6 +945,10 @@
 
       <div class="exhibit-card">
         <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#4fb8ae"/><circle cx="8" cy="7" r="2" fill="#bdeee8" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#2c6e67"/></svg></div>
+        <figure class="exhibit-photo-frame">
+          <img class="exhibit-photo" src="images/nmap-practice-range.jpg" width="1280" height="800" alt="Live Nmap Practice Range page: a simulated Kali terminal and the lab challenge list. Nothing in the page sends packets to a real network.">
+          <figcaption>Live page · pro4501.github.io/nmap-practice-range</figcaption>
+        </figure>
         <div class="exhibit-id"><span>EX‑005 · #b7e21c4</span><span class="status">● LIVE</span></div>
         <h3>Nmap Practice Range</h3>
         <p>A browser-based simulated Kali terminal and network for safe Nmap practice. It models scan types,
@@ -1112,19 +964,135 @@
         </div>
       </div>
 
+      <div class="exhibit-card">
+        <figure class="exhibit-photo-frame">
+          <img class="exhibit-photo" src="images/pro-test-passive-scan.png" width="1280" height="800" alt="Terminal capture from the pro-test repository: a passive scan of its localhost demo, with the tool's own warning to scan only authorised targets.">
+          <figcaption>examples/local-demo/screenshots/passive-scan.png · pro-test</figcaption>
+        </figure>
+        <div class="exhibit-id"><span>EX‑012</span><span class="status">● LOCAL DEMO</span></div>
+        <h3>Pro-Test</h3>
+        <p>Python web-application scanner. It crawls a target, reads responses, can run active checks, and writes a report. The still is the repository's own passive scan of its localhost demo. Active checks stay off unless you opt in. Only scan an application you own or have written permission to test.</p>
+        <div class="t-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Web testing</span>
+          <span class="tag">Authorised scanning</span>
+        </div>
+        <div class="exhibit-links">
+          <a href="https://github.com/pro4501/pro-test" target="_blank" rel="noopener">Repository</a>
+        </div>
+      </div>
+
+      <div class="exhibit-card">
+        <figure class="exhibit-photo-frame">
+          <img class="exhibit-photo" src="images/pwnlab-recon-nmap.jpg" width="818" height="231" alt="Nmap service scan from the public PwnLab: Init lab write-up, against the isolated training VM. Educational lab only.">
+          <figcaption>screenshots/01-recon-nmap.jpg · pwnlab-init-vapt-report</figcaption>
+        </figure>
+        <div class="exhibit-id"><span>EX‑013</span><span class="status">● LAB ONLY</span></div>
+        <h3>PwnLab: Init</h3>
+        <p>Educational lab write-up for PwnLab: Init, a deliberately vulnerable VulnHub virtual machine. Testing stayed on my own machine, inside an isolated VirtualBox lab. Black-box boot-to-root on that VM: seven findings, from an unauthenticated start to root. The screenshot is the recon scan from the public write-up.</p>
+        <div class="t-tags">
+          <span class="tag">VulnHub</span>
+          <span class="tag">Educational lab</span>
+          <span class="tag">Reporting</span>
+        </div>
+        <div class="exhibit-links">
+          <a href="https://github.com/pro4501/pwnlab-init-vapt-report" target="_blank" rel="noopener">Repository</a>
+        </div>
+      </div>
+
+      <div class="exhibit-card">
+        <figure class="exhibit-photo-frame">
+          <img class="exhibit-photo" src="images/forensicflow-ai.jpg" width="1280" height="800" alt="ForensicFlow AI running locally: the upload screen for ZIP archives and forensic files, with an empty timeline.">
+          <figcaption>App upload screen · forensicflow-ai</figcaption>
+        </figure>
+        <div class="exhibit-id"><span>EX‑014</span><span class="status">● UI</span></div>
+        <h3>ForensicFlow AI</h3>
+        <p>Browser tool for digital investigations. Upload forensic files or archives, read logs, captures and structured data, and build a timeline. The still is the app's own upload screen.</p>
+        <div class="t-tags">
+          <span class="tag">React</span>
+          <span class="tag">Digital forensics</span>
+          <span class="tag">Timeline</span>
+        </div>
+        <div class="exhibit-links">
+          <a href="https://github.com/pro4501/forensicflow-ai" target="_blank" rel="noopener">Repository</a>
+        </div>
+      </div>
+
+    </div>
+    </div>
+
+    <article class="exhibit-card lab-exhibit" id="hooklink">
+      <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#e8a33d"/><circle cx="8" cy="7" r="2" fill="#ffe3ad" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#8a5f1f"/></svg></div>
+      <span class="featured-badge">LAB RANGE</span>
+      <div class="exhibit-id"><span>EX‑006 · #7AF236B3</span><span class="status">● COMPLETE</span></div>
+      <div class="inner-grid">
+        <figure class="exhibit-photo-frame">
+          <img class="exhibit-photo" src="images/hooklink-certificate.jpg" width="936" height="662" loading="lazy" alt="WebVerse Pro certificate of completion for the HookLink web range, awarded to Pratham Brahmbhatt on 30 November 2026. Certificate ID 7AF236B3, signed by Leighlin Ramsay. The artwork is an illustrated anglerfish.">
+          <figcaption>Certificate of completion · Cert ID 7AF236B3</figcaption>
+        </figure>
+        <div>
+          <h3>HookLink Web Range</h3>
+          <p>An authorised WebVerse Labs Pro web-app range: a mock dating-app platform. All testing stayed inside that lab. Cleared 7/7 flags and the full chain in about an hour, from an anonymous visitor to root on the moderation server. The gaps were small access-control misses stacked together: sequential IDs exposing profiles, a forgot-password flow that returned the reset link, a profile update that allowed setting the role to moderator, and a staff export tool that ran the typed input.</p>
+          <p class="lesson">Authorization is a check on every object and every request, not one check at the front door.</p>
+          <div class="t-tags">
+            <span class="tag">Authorised Lab</span>
+            <span class="tag">Web App</span>
+            <span class="tag">Access Control</span>
+          </div>
+          <div class="exhibit-links">
+            <a href="files/HookLink-Security-Assessment-Report-Public.pdf" target="_blank" rel="noopener">Public report</a>
+            <a href="https://github.com/pro4501/webverse-hooklink-writeup" target="_blank" rel="noopener">Write-up</a>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7533319741835444224/" target="_blank" rel="noopener">LinkedIn post</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="further-exhibits">
+      <div class="exhibit-label">Coursework</div>
+      <h3 class="further-title">Further exhibits</h3>
+      <p class="further-lead">Coursework and smaller tools on file. No public repository for these.</p>
+      <div class="note-grid">
+        <article class="note-card wide">
+          <div class="note-id">EX‑007 · Sep 2022 — May 2023</div>
+          <h3>Digital Forensic Investigation (BSc)</h3>
+          <p>First full DFIR case for the Digital Incident Scene Investigation &amp; Analysis module. Collected and preserved evidence under chain-of-custody procedures; examined metadata, logs and artefacts in FTK Imager and FTK Toolkit; rebuilt the incident timeline; wrote the forensic report.</p>
+          <div class="note-org">Middlesex University</div>
+        </article>
+        <article class="note-card">
+          <div class="note-id">EX‑008</div>
+          <h3>Bash System Info Menu Tool</h3>
+          <p>Menu-driven Bash script for viewing system information, with a few extra utilities built in.</p>
+          <div class="note-org">Kali Linux</div>
+        </article>
+        <article class="note-card">
+          <div class="note-id">EX‑009</div>
+          <h3>GRC Report on a Hypothetical Organisation</h3>
+          <p>University coursework: a governance, risk and compliance (GRC) report for a hypothetical organisational scenario.</p>
+          <div class="note-org">Middlesex University</div>
+        </article>
+        <article class="note-card">
+          <div class="note-id">EX‑010</div>
+          <h3>MATLAB Encryption and Decryption Tool</h3>
+          <p>MATLAB program that encrypts or decrypts user input depending on the option chosen.</p>
+          <div class="note-org">MATLAB · Cryptography</div>
+        </article>
+        <article class="note-card">
+          <div class="note-id">EX‑011</div>
+          <h3>Python Game: Threading and OOP</h3>
+          <p>First-year university project in Python, focused on multithreading and object-oriented programming.</p>
+          <div class="note-org">Middlesex University</div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="tape-divider" aria-hidden="true">
-  <div class="tape-text">EVIDENCE — HANDLE WITH CARE — EVIDENCE — HANDLE WITH CARE — EVIDENCE — HANDLE WITH CARE — EVIDENCE — HANDLE WITH CARE — </div>
-</div>
-
 <!-- SKILLS / MANIFEST -->
 <section id="skills">
   <div class="section-inner reveal">
-    <div class="exhibit-label">Exhibit D</div>
-    <h2 class="section-title">Equipment Manifest / Skills</h2>
+    <div class="exhibit-label">04 // SKILLS</div>
+    <h2 class="section-title">Skills</h2>
     <div class="manifest-grid">
       <div class="manifest">
         <h4>SOC &amp; Threat Detection</h4>
@@ -1198,14 +1166,14 @@
 <!-- EDUCATION -->
 <section id="education">
   <div class="section-inner reveal">
-    <div class="exhibit-label">Exhibit E</div>
-    <h2 class="section-title">Credentials on File</h2>
+    <div class="exhibit-label">05 // EDUCATION</div>
+    <h2 class="section-title">Education</h2>
     <div class="edu-grid">
       <div class="edu-card">
-        <div class="yr">ONGOING · FINISHING BY JULY 2027</div>
+        <div class="yr">SEP 2026 — SEP 2028 · PLACEMENT YEAR</div>
         <h3>MSc Cybersecurity &amp; Emerging Threats</h3>
         <div class="school">Middlesex University</div>
-        <p class="edu-note">In progress. Includes a machine-learning network intrusion detection project and enterprise LAN design coursework.</p>
+        <p class="edu-note">Postgraduate study in emerging cyber threats, including AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats. Includes a placement year.</p>
       </div>
       <div class="edu-card">
         <div class="yr">2020 — 2024 · 2:1</div>
@@ -1220,9 +1188,22 @@
 <!-- CERTIFICATES -->
 <section id="certificates">
   <div class="section-inner reveal">
-    <div class="exhibit-label">Exhibit F</div>
-    <h2 class="section-title">Certificates / Evidence Tags</h2>
+    <div class="exhibit-label">06 // CERTIFICATES</div>
+    <h2 class="section-title">Certificates</h2>
     <div class="cert-grid">
+      <article class="cert-tag">
+        <div class="tag-hole" aria-hidden="true"></div>
+        <div class="tag-kicker">Evidence tag · Nov 2026</div>
+        <h3>HookLink Web Range</h3>
+        <div class="cert-meta">
+          <div>Issuer · WebVerse Pro</div>
+          <div>Certificate of Completion</div>
+          <div>Issued · 30 Nov 2026</div>
+          <div>Signed · Leighlin Ramsay</div>
+          <div class="id">Credential ID · 7AF236B3</div>
+        </div>
+        <a class="verify" href="#hooklink">See exhibit</a>
+      </article>
       <article class="cert-tag">
         <div class="tag-hole" aria-hidden="true"></div>
         <div class="tag-kicker">Evidence tag · Oct 2026</div>
@@ -1328,8 +1309,21 @@
 <!-- COMMENDATIONS -->
 <section id="commendations">
   <div class="section-inner reveal">
-    <div class="exhibit-label">Exhibit G</div>
-    <h2 class="section-title">Commendations / Disclosures</h2>
+    <div class="exhibit-label">07 // COMMENDATIONS</div>
+    <h2 class="section-title">Commendations</h2>
+    <div class="commend-stack">
+    <article class="commend-card">
+      <div>
+        <div class="yr">NOV 2026 · OWASP LONDON CHAPTER</div>
+        <h3>2nd Place – OWASP London CTF</h3>
+        <p>Placed 2nd, solo, in the OWASP London Chapter Capture the Flag, sponsored by Bugcrowd and TryHackMe. Prizes included a LEGO Star Wars set, a 6-month TryHackMe voucher and an OWASP badge from an OWASP San Francisco chapter.</p>
+      </div>
+      <div class="honor-stamp" aria-hidden="true">
+        <span class="place">2ND</span>
+        <span class="place-label">PLACE</span>
+        <span class="org">OWASP LONDON</span>
+      </div>
+    </article>
     <article class="commend-card">
       <div>
         <div class="yr">OCT 2026 · BUGCROWD VDP</div>
@@ -1345,30 +1339,27 @@
         <img src="images/settle-acknowledgement.jpg" width="640" height="681" loading="lazy" alt="Acknowledgement from Settle on Bugcrowd confirming two valid security reports">
       </figure>
     </article>
+    </div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="bullet-hole" style="top:14%; left:14%;" aria-hidden="true">
-    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#0b0e14" stroke="#3a3f4a" stroke-width="1"/><g stroke="#565c68" stroke-width="1"><path d="M20 20 L8 6 M20 20 L1 18 M20 20 L10 36 M20 20 L34 4 M20 20 L39 24 M20 20 L26 39"/></g></svg>
-  </div>
   <div class="section-inner reveal">
-    <div class="exhibit-label">Exhibit H</div>
-    <h2>Request Access to the Full File</h2>
-    <p>Open to SOC analyst, penetration testing and GRC roles. The case is active.</p>
+    <div class="exhibit-label">08 // CONTACT</div>
+    <h2>Contact</h2>
+    <p>Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK. The case is active.</p>
     <div class="contact-links">
       <a class="btn primary" href="mailto:08prathambarot@gmail.com" target="_blank" rel="noopener">Email Me</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/prathambrahmbhatt/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="https://github.com/pro4501" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <div class="case-stamp">CASE CLOSED</div>
 </section>
 
 <footer>
   <div>© 2026 PRATHAM — FILE CLOSED ON REQUEST ONLY</div>
-  <div>WEMBLEY, LONDON · OPEN TO SOC · PENTEST · GRC</div>
+  <div>WEMBLEY, LONDON · OPEN TO JUNIOR PENTEST · SECURITY CONSULTANT · SOC · GRC · UK</div>
 </footer>
 <a class="to-top" href="#top">Top</a>
 
