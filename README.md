@@ -87,9 +87,9 @@ Engagement cards use an image that actually exists in the public repo, on the li
 | KC7 Threat Hunting Investigations | `images/kc7-threat-hunt.jpg` — existing still. No public repository for this exhibit. | None |
 | Hospitality Staff Training Portal | `images/hospitality-portal.jpg` — existing still. No public repository linked. | None |
 | Nmap Practice Range | `images/nmap-practice-range.jpg` — screenshot of the live page | [Repository](https://github.com/pro4501/nmap-practice-range) and [live demo](https://pro4501.github.io/nmap-practice-range/) |
-| PwnLab: Init | `images/pwnlab-recon-nmap.jpg` — `screenshots/01-recon-nmap.jpg` in [pwnlab-init-vapt-report](https://github.com/pro4501/pwnlab-init-vapt-report). Recon only. The credential screenshot in that repo is not published here. | [Repository](https://github.com/pro4501/pwnlab-init-vapt-report) |
+| PwnLab: Init | `images/pwnlab-recon-nmap.jpg` — `screenshots/01-recon-nmap.jpg` in [writeups/pwnlab-init](https://github.com/pro4501/writeups/tree/main/pwnlab-init). Recon only. The credential screenshot in that repo is not published here. | [Repository](https://github.com/pro4501/writeups/tree/main/pwnlab-init) |
 | ForensicFlow AI | `images/forensicflow-ai.jpg` — the app's upload screen, from [forensicflow-ai](https://github.com/pro4501/forensicflow-ai) | [Repository](https://github.com/pro4501/forensicflow-ai) |
-| HookLink Web Range | `images/hooklink-certificate.jpg` — WebVerse Pro certificate. No photograph. | [Public report](files/HookLink-Security-Assessment-Report-Public.pdf), [write-up](https://github.com/pro4501/webverse-hooklink-writeup), [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7533319741835444224/) |
+| HookLink Web Range | `images/hooklink-certificate.jpg` — WebVerse Pro certificate. No photograph. | [Public report](files/HookLink-Security-Assessment-Report-Public.pdf), [write-up](https://github.com/pro4501/writeups/tree/main/webverse-hooklink), [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7533319741835444224/) |
 | Digital Forensic Investigation (BSc), Sep 2022–May 2023 | None | No public repository. Middlesex University. |
 | Bash System Info Menu Tool | None | No public repository |
 | GRC Report on a Hypothetical Organisation | None | No public repository. Middlesex University. |
