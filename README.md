@@ -1,6 +1,8 @@
 # Pratham Brahmbhatt — Cybersecurity Portfolio
 
-Operator portfolio for Pratham Brahmbhatt, served by GitHub Pages at [pro4501.github.io/portfolio](https://pro4501.github.io/portfolio/). The page is a dark terminal layout: near-black ground, amber and phosphor green, scanlines, and a sticky section bar. Two illustrations stand in for a photograph: a headset portrait and a multi-monitor desk scene. Both are drawn, and both animate (glow, scan, matrix rain behind the portrait, a flicker over the hero monitors) unless the visitor prefers reduced motion.
+Portfolio for Pratham Brahmbhatt, served by GitHub Pages at [pro4501.github.io/portfolio](https://pro4501.github.io/portfolio/). The page is a light editorial layout: warm paper background, ink text, one deep navy accent, and a content column of about 1100px. Type is Inter, with a monospace face only for dates, credential IDs, and short technical captions.
+
+No photograph is used. The supplied illustrations (`images/pentester-avatar-illustrated.jpg`, `images/pentester-hero-illustrated.jpg`) stay in the repository and are not shown on the page.
 
 Facts on the page follow confirmed CV and LinkedIn notes. Nothing here is a placeholder profile.
 
@@ -27,19 +29,19 @@ portfolio/
     └── settle-acknowledgement.jpg
 ```
 
-Image paths are relative (`images/...`) so they resolve under `/portfolio/` on GitHub Pages.
+Image paths are relative (`images/...`) so they resolve under `/portfolio/` on GitHub Pages. The two illustrated portraits are unused by the page.
 
 ## Sections
 
 | Section | ID | What it shows |
 |---------|-----|----------------|
-| Profile | `#profile` | London (Wembley) background, focus areas, and current status |
+| About | `#about` | London (Wembley) background, focus areas, and current status |
 | Experience | `#experience` | Work history, newest first |
-| Engagements | `#projects` | Security projects with real repo images, the HookLink lab, and coursework notes |
-| Skills | `#skills` | Tools, frameworks, and training profiles |
+| Projects | `#projects` | Security projects with real repo images, the HookLink lab, and coursework notes |
+| Achievements | `#achievements` | OWASP London CTF placement, then the Settle disclosure |
+| Certifications | `#certifications` | Twelve credentials, newest first |
 | Education | `#education` | MSc and BSc at Middlesex University |
-| Certificates | `#certificates` | Ten evidence-tag credentials, newest first |
-| Commendations | `#commendations` | OWASP London CTF placement, then the Settle disclosure |
+| Skills | `#skills` | Tools, frameworks, and training profiles |
 | Contact | `#contact` | Email, LinkedIn, and GitHub |
 
 ## Experience
@@ -58,15 +60,15 @@ Newest first:
 
 The MSc is not labelled part-time or full-time. The September 2028 end, with a placement year, is the date used on the page. LinkedIn currently lists Sep 2026–Sep 2027.
 
-## Certificates
+## Certifications
 
-Newest first. Each tag shows the issuer, issue date, and credential ID. A Verify link is included only where one was supplied.
+Newest first. Each entry shows the issuer, issue date, and credential ID. A Verify link is included only where one was supplied.
 
 | Certificate | Issuer | Issued | Credential ID | Verify |
 |-------------|--------|--------|---------------|--------|
 | AI Security for Everyone | AI Security University | Dec 2026 | 937791be-8159-4bfd-aa54-b9c9a099368e | [Verify](https://aisec.university/verify/937791be-8159-4bfd-aa54-b9c9a099368e) |
 | Managing Your Agentic Employees | AI Security University | Dec 2026 | 137cec2c-483d-4509-864c-07d2b5c0862b | [Verify](https://aisec.university/verify/137cec2c-483d-4509-864c-07d2b5c0862b) |
-| HookLink Web Range (Certificate of Completion, signed Leighlin Ramsay) | WebVerse Pro | 30 Nov 2026 | 7AF236B3 | No external verify link. The tag jumps to the HookLink exhibit on the page. |
+| HookLink Web Range (Certificate of Completion, signed Leighlin Ramsay) | WebVerse Pro | 30 Nov 2026 | 7AF236B3 | No external verify link. The entry links to the HookLink project on the page. |
 | LLM Security Fundamentals | AI Security University | Oct 2026 | a288406f-b623-4b7f-9b22-6dd67968de29 | [Verify](https://aisec.university/verify/a288406f-b623-4b7f-9b22-6dd67968de29) |
 | Introduction to AI Security | AI Security University | Oct 2026 | a301d21a-6505-40c9-90b5-e8231c23baed | [Verify](https://aisec.university/verify/a301d21a-6505-40c9-90b5-e8231c23baed) |
 | Zero Touch API Governance | AI Security University | Oct 2026 | f5623241-e124-40ea-a5bb-8ffc43da27f1 | [Verify](https://aisec.university/verify/f5623241-e124-40ea-a5bb-8ffc43da27f1) |
@@ -79,14 +81,14 @@ Newest first. Each tag shows the issuer, issue date, and credential ID. A Verify
 
 ## Projects
 
-Engagement cards use an image that actually exists in the public repo, on the live demo, or as output from that repo's own code. Coursework notes have no repository link. The private archived `cloude9-cafe` repo is not used.
+Project cards use an image that actually exists in the public repo, on the live demo, or as output from that repo's own code. Coursework notes have no repository link. The private archived `cloude9-cafe` repo is not used.
 
-| Exhibit | Image source | Link |
+| Project | Image source | Link |
 |---------|--------------|------|
 | Multi-Agent SOC Analyst Platform | `images/soc-alert-triage-demo.jpg` — output of `python main.py --demo` in [soc-alert-triage](https://github.com/pro4501/soc-alert-triage) | [Repository](https://github.com/pro4501/soc-alert-triage) |
 | Pro-Test | `images/pro-test-passive-scan.png` — `examples/local-demo/screenshots/passive-scan.png` in [pro-test](https://github.com/pro4501/pro-test). Localhost passive demo only. | [Repository](https://github.com/pro4501/pro-test) |
 | Chain of Custody Management System | `images/chain-of-custody-contract.jpg` — opening of `contracts/EvidenceCustody.sol` in [chain-of-custody](https://github.com/pro4501/chain-of-custody) | [Repository](https://github.com/pro4501/chain-of-custody) |
-| KC7 Threat Hunting Investigations | `images/kc7-threat-hunt.jpg` — existing still. No public repository for this exhibit. | None |
+| KC7 Threat Hunting Investigations | `images/kc7-threat-hunt.jpg` — existing still. No public repository for this project. | None |
 | Hospitality Staff Training Portal | `images/hospitality-portal.jpg` — existing still. No public repository linked. | None |
 | Nmap Practice Range | `images/nmap-practice-range.jpg` — screenshot of the live page | [Repository](https://github.com/pro4501/nmap-practice-range) and [live demo](https://pro4501.github.io/nmap-practice-range/) |
 | PwnLab: Init | `images/pwnlab-recon-nmap.jpg` — `screenshots/01-recon-nmap.jpg` in [writeups/pwnlab-init](https://github.com/pro4501/writeups/tree/main/pwnlab-init). Recon only. The credential screenshot in that repo is not published here. | [Repository](https://github.com/pro4501/writeups/tree/main/pwnlab-init) |
@@ -100,9 +102,7 @@ Engagement cards use an image that actually exists in the public repo, on the li
 
 HookLink copy on the page stays at the public level: an authorised WebVerse Labs Pro web-app range (a mock dating-app platform), 7/7 flags, the full chain in about an hour from an anonymous visitor to root on the moderation server, and the access-control lesson. It does not include flags, request paths, payloads, or secrets. The hosted PDF is the sanitized public report. PwnLab copy stays at the educational-lab level and does not repeat credentials or exploit steps.
 
-The avatar and hero scene are the supplied illustrations (`pentester-avatar-illustrated.jpg`, `pentester-hero-illustrated.jpg`). They are not photographs.
-
-## Commendations
+## Achievements
 
 Newest first:
 
@@ -143,25 +143,24 @@ CSS custom properties live at the top of the `<style>` block in `index.html`:
 
 ```css
 :root {
-  --ink: #070a08;          /* Near-black ground */
-  --amber: #e3a008;        /* Prompt / accent */
-  --teal: #3ddc84;         /* Phosphor green */
+  --bg: #f4f3ef;       /* Warm paper */
+  --ink: #1a1c1f;      /* Body text */
+  --accent: #1b3a4b;   /* Navy, used for links and the primary button */
 }
 ```
 
-Engagement images use `max-width: 100%` and a max height so tall source stills crop from the top instead of stretching the card. The HookLink certificate uses `object-fit: contain` so the whole certificate stays visible.
+The column is `min(1100px, 100%)`. Project images keep their aspect ratio inside a soft frame (`max-height`, `object-fit` is not used to crop). The HookLink certificate and other stills stay fully visible.
 
 ## Accessibility
 
-- `prefers-reduced-motion` disables decorative animation and shows section content immediately
-- Sticky section bar highlights the section in view; under 1040px it collapses to a menu button
-- `prefers-reduced-motion` stops the portrait glow, matrix rain, monitor flicker, and float
+- `prefers-reduced-motion` turns off smooth scrolling. The page has no decorative animation.
+- Sticky header. Section links stay visible and wrap onto a second line on narrow screens. A short script marks the section in view.
 - Headings sit below the bar via `scroll-padding` / `scroll-margin`
-- Visible focus styles on tabs, links, cards, and buttons
-- Heading hierarchy follows the page sections
-- Decorative marks are `aria-hidden`
-- Exhibit images have descriptive alt text and scale with the viewport
+- Visible focus styles on links, the menu, and buttons
+- One `h1`. Section titles are `h2`. Cards and entries use `h3`; coursework titles and training groups use `h4`
+- Project images have descriptive alt text and scale with the viewport
+- Body text and the muted secondary colour meet WCAG AA on the paper background
 
 ## Browser support
 
-Current Chrome, Firefox, Safari, and Edge. The page uses CSS custom properties, Grid, Flexbox, Intersection Observer, and CSS animations.
+Current Chrome, Firefox, Safari, and Edge. The page uses CSS custom properties, Grid, Flexbox, and Intersection Observer. There is no framework and no animation library.
