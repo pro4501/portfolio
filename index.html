@@ -3,1452 +3,1153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pratham Brahmbhatt — Penetration Tester</title>
+<meta name="description" content="Pratham Brahmbhatt is a London-based penetration tester and security analyst. BSc Cybersecurity & Digital Forensics (2:1); MSc Cybersecurity & Emerging Threats underway.">
+<meta name="theme-color" content="#f4f3ef">
+<title>Pratham Brahmbhatt — Penetration Tester &amp; Security Analyst</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-    --ink: #070a08;
-    --ink-2: #0c1210;
-    --ink-3: #141c18;
-    --paper: #e7f2ea;
-    --paper-dim: #9fb3a6;
-    --amber: #e3a008;
-    --teal: #3ddc84;
-    --stamp-red: #e3a008;
-    --blood: #e3a008;
-    --blood-dark: #8a5a04;
-    --tape-yellow: #e3a008;
-    --cork: #0c1210;
-    --cork-dark: #070a08;
-    --text-light: #e7f2ea;
-    --text-muted: #9aa89a;
-    --line: rgba(61,220,132,0.18);
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
-    --display: 'Space Grotesk', sans-serif;
-    --body: 'Inter', sans-serif;
-    --hand: 'JetBrains Mono', ui-monospace, monospace;
-    --fs-xs: 0.75rem;
-    --fs-sm: 0.875rem;
-    --fs-md: 1rem;
-    --fs-lg: 1.125rem;
-    --leading-body: 1.65;
-    --leading-tight: 1.15;
-    --measure: 66ch;
-    --section-pad: clamp(3.5rem, 7vw, 5.5rem);
-    --nav-h: 62px;
-    --nav-offset: 78px;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-5: 1.5rem;
-    --space-6: 2rem;
+  :root {
+    --bg: #f4f3ef;
+    --surface: #ffffff;
+    --ink: #1a1c1f;
+    --muted: #3e4650;
+    --line: #e3e0d8;
+    --line-strong: #d0ccc2;
+    --accent: #1b3a4b;
+    --accent-hover: #142c3a;
+    --soft: #eceae4;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --measure: 68ch;
+    --header-h: 4.25rem;
+    --space: clamp(3.5rem, 6vw, 5.25rem);
   }
 
-  *{ margin:0; padding:0; box-sizing:border-box; }
-  html{ scroll-behavior:smooth; scroll-padding-top: var(--nav-offset); }
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; padding: 0; }
 
-  @media (prefers-reduced-motion: reduce){
-    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior:auto !important; }
-    .reveal{ opacity:1 !important; transform:none !important; }
-    .case-meta, .hero h1, .hero .role, .hero .dek, .avatar-rig, .hero-scene{ animation:none !important; opacity:1 !important; transform:none !important; }
-    .matrix, .avatar-scan, .scene-scan, .monitor-flicker, .cursor-blink::after{ animation:none !important; }
-    .monitor-flicker{ opacity:0.12 !important; }
-    body::before{ opacity:0.12; }
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--header-offset, 5.5rem); }
 
-  body{
-    background:
-      radial-gradient(ellipse at 80% -10%, rgba(227,160,8,0.06), transparent 42%),
-      radial-gradient(ellipse at -10% 40%, rgba(61,220,132,0.05), transparent 36%),
-      var(--ink);
-    color: var(--text-light);
-    font-family: var(--body);
-    font-size: var(--fs-md);
-    line-height: var(--leading-body);
-    overflow-x: clip;
-  }
-  body::before{
-    content:'';
-    position:fixed; inset:0; z-index:80; pointer-events:none;
-    background: repeating-linear-gradient(
-      to bottom,
-      rgba(0,0,0,0.18) 0px,
-      rgba(0,0,0,0.18) 1px,
-      transparent 1px,
-      transparent 4px
-    );
-    opacity:0.28;
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
-  :focus-visible{ outline: 2px solid var(--amber); outline-offset: 3px; }
-  .sr-only{
-    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
-    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
-  }
-  ::selection{ background: var(--amber); color: var(--ink); }
-  a{ color:inherit; text-decoration:none; }
-  img{ max-width:100%; height:auto; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); text-underline-offset: 0.18em; }
+  a:hover { color: var(--accent-hover); }
+  code { font-family: var(--mono); font-size: 0.92em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: #d5e2ea; color: var(--ink); }
 
-  .noise{ display:none; }
-  .bullet-hole, .chalk-outline, .tape-divider, .string-svg, .pushpin, .case-stamp, .lanyard, .clip, .id-card{ display:none !important; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
-  header.nav{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    height: var(--nav-h);
-    display:flex; align-items:center;
-    padding:0 clamp(16px, 4vw, 48px);
-    background: rgba(7,10,8,0.92);
-    border-bottom:1px solid var(--line);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.55rem 0.8rem;
+    border-radius: 6px;
+    text-decoration: none;
   }
-  .nav-inner{ display:flex; align-items:center; gap:10px; width:100%; height:100%; }
-  header.nav .brand{
-    font-family:var(--mono); font-size:0.72rem; color:var(--teal);
-    letter-spacing:0.04em; white-space:nowrap;
-  }
-  header.nav .brand::before{ content:'❯ '; color:var(--amber); }
-  header.nav .tabs{
-    display:flex; align-items:center; gap:4px;
-    margin-left:auto; height:100%;
-  }
-  header.nav .tab{
-    font-family:var(--mono); font-size:0.66rem; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--text-muted);
-    background:transparent;
-    padding:8px 10px;
-    border:1px solid transparent;
-    border-radius:4px;
-    cursor:pointer;
-    appearance:none; -webkit-appearance:none;
-    line-height:1.2;
-  }
-  header.nav .tab:hover{ color:var(--text-light); border-color:var(--line); }
-  header.nav .tab.active{
-    color:var(--ink); background:var(--amber); border-color:var(--amber);
-  }
-  header.nav .tab:focus-visible{ outline-color: var(--teal); }
-  .nav-toggle{
-    display:none; margin-left:auto;
-    width:42px; height:36px;
-    align-items:center; justify-content:center;
-    background:var(--ink-3); color:var(--paper);
-    border:1px solid var(--line); border-radius:6px; cursor:pointer;
-  }
-  .nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after{
-    display:block; width:18px; height:2px; background:var(--teal);
-    position:relative; border-radius:1px;
-  }
-  .nav-toggle-icon::before, .nav-toggle-icon::after{ content:''; position:absolute; left:0; }
-  .nav-toggle-icon::before{ top:-6px; }
-  .nav-toggle-icon::after{ top:6px; }
-  header.nav-bar{ display:none; }
+  .skip:focus { top: 0.6rem; color: #fff; }
 
-  @media (max-width: 1040px){
-    .nav-toggle{ display:inline-flex; }
-    header.nav{ align-items:center; }
-    .nav-inner{ align-items:center; position:relative; }
-    header.nav .tabs{
-      display:none;
-      position:absolute; top:calc(100% + 1px); left:calc(-1 * clamp(16px, 4vw, 48px));
-      right:calc(-1 * clamp(16px, 4vw, 48px));
-      height:auto; margin:0;
-      flex-direction:column; align-items:stretch; gap:6px;
-      padding:10px 12px 14px;
-      background:rgba(7,10,8,0.98);
-      border-bottom:1px solid var(--line);
-      max-height:calc(100dvh - var(--nav-h));
-      overflow-y:auto;
+  .wrap {
+    width: min(1100px, 100%);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1rem;
+    min-height: var(--header-h);
+    padding-block: 0.45rem;
+  }
+  .brand {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .brand:hover { color: var(--accent); }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.2rem;
+    margin-left: auto;
+    max-width: 100%;
+  }
+  .site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 0.4rem 0.45rem;
+    border-radius: 4px;
+  }
+  .site-nav a:hover { color: var(--ink); }
+  .site-nav a.is-active {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
+  @media (max-width: 860px) {
+    .header-inner { align-items: flex-start; padding-block: 0.85rem; }
+    .brand { padding-top: 0.35rem; }
+    .site-nav {
+      margin-left: 0;
+      width: 100%;
+      justify-content: flex-start;
+      gap: 0.1rem 0.15rem;
     }
-    header.nav .tabs.open{ display:flex; }
-    header.nav .tab{
-      width:100%; text-align:left;
-      border:1px solid var(--line); border-radius:6px;
-      padding:12px 14px; margin:0;
+    .site-nav a {
+      font-size: 0.875rem;
+      padding: 0.45rem 0.4rem;
     }
   }
 
-  section{ position:relative; z-index:2; padding:0 clamp(16px, 4vw, 48px); scroll-margin-top: var(--nav-offset); }
-  h1, h2, h3{ scroll-margin-top: var(--nav-offset); line-height: var(--leading-tight); }
-  #hooklink{ scroll-margin-top: var(--nav-offset); }
-
-  .hero{
-    min-height:100vh;
-    display:flex; flex-direction:column; justify-content:center;
-    padding-top: calc(var(--nav-h) + 3vh);
-    padding-bottom: 3.5rem;
-    position:relative;
-    border-bottom:1px solid var(--line);
-    overflow:hidden;
+  .intro { padding: clamp(2.75rem, 6vw, 4.75rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .kicker {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
-  .hero-grid{
-    display:grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-    gap: clamp(20px, 3vw, 40px);
-    align-items:center;
-    width:100%;
-    max-width:1180px;
+  h1 {
+    font-size: clamp(2.35rem, 5vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    margin: 0.7rem 0 0.55rem;
+    text-wrap: balance;
   }
-  .case-meta{
-    font-family:var(--mono); font-size:0.72rem; color:var(--text-muted);
-    display:flex; flex-wrap:wrap; gap:10px 18px; margin-bottom:18px;
-    letter-spacing:0.04em;
+  .role {
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: -0.015em;
+    line-height: 1.35;
   }
-  .case-meta span b{ color:var(--teal); font-weight:500; }
-  .hero h1{
-    font-family:var(--display); font-weight:700;
-    font-size:clamp(2.6rem, 6.4vw, 5.2rem);
-    line-height:0.96; letter-spacing:-0.02em;
+  .summary { max-width: var(--measure); margin-top: 1.35rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 6px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
   }
-  .hero h1 .accent{ color:var(--amber); }
-  .cursor-blink::after{
-    content:'▌';
-    color:var(--teal);
-    font-weight:400;
-    margin-left:6px;
-    animation: blink 1.05s steps(1) infinite;
-  }
-  @keyframes blink{ 50%{ opacity:0; } }
-  .hero .role{
-    font-family:var(--mono); font-size:clamp(0.78rem, 1.4vw, 0.95rem);
-    color:var(--teal); margin-top:16px; letter-spacing:0.06em;
-  }
-  .hero .role .sep{ color:var(--text-muted); margin:0 8px; }
-  .hero .dek{
-    max-width: 42rem; margin-top:18px; color:var(--text-muted);
-    font-size: var(--fs-md); line-height: var(--leading-body);
-  }
-  .hero .dek strong{ color:var(--text-light); font-weight:500; }
-
-  .avatar-rig{
-    position:relative;
-    width:min(220px, 46vw);
-    margin-top:22px;
-    border-radius:12px;
-    overflow:hidden;
-    animation: floaty 6.5s ease-in-out infinite;
-    box-shadow: 0 0 0 1px rgba(61,220,132,0.35), 0 0 28px rgba(61,220,132,0.18);
-  }
-  .avatar-rig img{
-    display:block; width:100%; height:auto; position:relative; z-index:2;
-  }
-  .matrix{
-    position:absolute; inset:-20% -8%; z-index:1;
-    display:flex; justify-content:space-between; gap:4px;
-    pointer-events:none; opacity:0.55;
-  }
-  .matrix span{
-    font-family:var(--mono); font-size:0.62rem; line-height:1.35;
-    color:rgba(61,220,132,0.75);
-    white-space:pre; display:block;
-    animation: rain 7s linear infinite;
-    animation-delay: calc(var(--i) * -0.85s);
-  }
-  @keyframes rain{
-    from{ transform:translateY(-18%); }
-    to{ transform:translateY(18%); }
-  }
-  .avatar-scan, .scene-scan{
-    position:absolute; inset:0; z-index:3; pointer-events:none;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0px, transparent 3px,
-      rgba(0,0,0,0.18) 3px, rgba(0,0,0,0.18) 4px
-    );
-  }
-  .avatar-scan::after, .scene-scan::after{
-    content:'';
-    position:absolute; left:0; right:0; height:28%;
-    background: linear-gradient(to bottom, transparent, rgba(61,220,132,0.18), transparent);
-    animation: sweep 4.8s linear infinite;
-  }
-  @keyframes sweep{ from{ top:-30%; } to{ top:110%; } }
-  @keyframes floaty{
-    0%,100%{ transform:translateY(0); }
-    50%{ transform:translateY(-7px); }
-  }
-  @keyframes glow{
-    0%,100%{ box-shadow: 0 0 0 1px rgba(61,220,132,0.3), 0 0 18px rgba(61,220,132,0.12); }
-    50%{ box-shadow: 0 0 0 1px rgba(227,160,8,0.55), 0 0 32px rgba(61,220,132,0.28); }
-  }
-  .avatar-rig{ animation: floaty 6.5s ease-in-out infinite, glow 4.2s ease-in-out infinite; }
-
-  .hero-scene{
-    position:relative;
-    margin:0;
-    border-radius:10px;
-    overflow:hidden;
-    border:1px solid rgba(227,160,8,0.35);
-    box-shadow: 0 24px 50px -28px rgba(0,0,0,0.85), 0 0 0 1px rgba(61,220,132,0.12);
-    animation: floaty 7.5s ease-in-out infinite;
-  }
-  .hero-scene img{ display:block; width:100%; height:auto; }
-  .monitor-flicker{
-    position:absolute; z-index:4; pointer-events:none;
-    top:12%; right:4%; width:56%; height:46%;
-    background: rgba(61,220,132,0.18);
-    mix-blend-mode: screen;
-    animation: flicker 3.4s steps(2, end) infinite;
-  }
-  @keyframes flicker{
-    0%,100%{ opacity:0.08; }
-    12%{ opacity:0.22; }
-    13%{ opacity:0.02; }
-    40%{ opacity:0.16; }
-    72%{ opacity:0.05; }
-    73%{ opacity:0.2; }
-  }
-  .hero-scene figcaption{
-    position:absolute; left:10px; bottom:8px; z-index:5;
-    font-family:var(--mono); font-size:0.58rem; letter-spacing:0.08em;
-    text-transform:uppercase; color:rgba(231,242,234,0.78);
-    background: rgba(7,10,8,0.55); padding:3px 6px; border-radius:3px;
-  }
-  .scroll-cue{
-    margin-top:22px;
-    font-family:var(--mono); font-size:0.65rem; color:var(--text-muted);
-    display:flex; align-items:center; gap:10px;
-    letter-spacing:0.12em;
-  }
-  .scroll-cue .line{ width:32px; height:1px; background:var(--teal); }
-
-  @media (max-width:900px){
-    .hero{ min-height:0; padding-bottom:2.75rem; }
-    .hero-grid{ grid-template-columns:1fr; }
-    .hero-scene{ order:-1; }
-    .avatar-rig{ width:min(180px, 52vw); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+  .availability {
+    margin-top: 1.1rem;
+    max-width: var(--measure);
+    color: var(--muted);
+    font-size: 0.975rem;
   }
 
-  .exhibit-label{
-    font-family:var(--mono); font-size:0.72rem; color:var(--amber);
-    letter-spacing:0.14em; text-transform:uppercase;
-    display:flex; align-items:center; gap:12px; margin-bottom:12px;
+  .block { padding: var(--space) 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-size: clamp(1.45rem, 2.4vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin-bottom: 1.75rem;
+    text-wrap: balance;
   }
-  .exhibit-label::before{ content:''; width:18px; height:1px; background:var(--teal); }
-  .section-title{
-    font-family:var(--display); font-weight:600;
-    font-size:clamp(1.7rem, 3.4vw, 2.4rem);
-    margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
-  }
-  .section-inner{ max-width:1120px; margin:0 auto; padding: var(--section-pad) 0; }
-  .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease; }
-  .reveal.in{ opacity:1; transform:none; }
-
-  #profile, #education, #commendations{ border-bottom:1px solid var(--line); }
-  #experience, #skills, #certificates{ border-bottom:1px solid var(--line); background:var(--ink-2); }
-  .profile-grid{ display:grid; grid-template-columns: 1.35fr 0.8fr; gap:48px; }
-  .profile-grid p{ color:var(--text-muted); font-size:1.02rem; margin-bottom:1.05rem; max-width:var(--measure); }
-  .profile-grid p strong{ color:var(--text-light); font-weight:600; }
-  .profile-facts{ border-left:1px solid var(--line); padding-left:28px; }
-  .fact{ margin-bottom:22px; }
-  .fact .k{ font-family:var(--mono); font-size:0.68rem; color:var(--amber); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:6px; }
-  .fact .v{ color:var(--text-light); }
-  @media (max-width:900px){
-    .profile-grid{ grid-template-columns:1fr; gap:28px; }
-    .profile-facts{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:22px; }
-  }
-  .field-note{
-    font-family:var(--mono); font-size:0.82rem; color:var(--teal);
-    display:inline-block; margin-top:6px;
+  h3, .note h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
   }
 
-  .timeline{ position:relative; padding-left:28px; }
-  .timeline::before{
-    content:''; position:absolute; left:4px; top:6px; bottom:6px; width:1px;
-    background:linear-gradient(to bottom, var(--amber), var(--line));
+  .about-grid { display: grid; gap: 2rem; }
+  .about-copy p + p { margin-top: 1rem; }
+  .about-copy p { max-width: var(--measure); }
+  .facts {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
   }
-  .t-item{ position:relative; padding-bottom:42px; }
-  .t-item:last-child{ padding-bottom:0; }
-  .t-item::before{
-    content:''; position:absolute; left:-28px; top:6px; width:9px; height:9px;
-    border-radius:50%; background:var(--ink); border:2px solid var(--teal);
-    box-shadow: 0 0 0 3px rgba(61,220,132,0.12);
+  .facts dt, .cert dt, .training h4 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
   }
-  .t-date{ font-family:var(--mono); font-size:0.72rem; color:var(--amber); letter-spacing:0.08em; margin-bottom:6px; }
-  .t-role{ font-family:var(--display); font-size:clamp(1.15rem, 2vw, 1.35rem); font-weight:600; margin-bottom:4px; }
-  .t-org{ font-family:var(--mono); font-size:0.82rem; color:var(--teal); margin-bottom:10px; }
-  .t-desc{ color:var(--text-muted); max-width:var(--measure); margin-bottom:12px; }
-  .t-tags{ display:flex; flex-wrap:wrap; gap:8px; }
-  .tag{
-    font-family:var(--mono); font-size:0.66rem; color:var(--text-muted);
-    border:1px solid var(--line); padding:4px 9px; border-radius:4px;
-  }
-  .tag:hover{ border-color:var(--amber); color:var(--amber); }
-  .t-shot{ margin:16px 0 0; max-width:280px; }
-  .t-shot img{
-    display:block; width:100%; height:auto;
-    border:1px solid var(--line); border-radius:6px;
-  }
-  @media (max-width:780px){ .t-shot{ max-width:none; } }
+  .facts dd { font-size: 1rem; }
 
-  #projects{
-    border-bottom:1px solid var(--line);
-    background:
-      linear-gradient(180deg, rgba(61,220,132,0.04), transparent 120px),
-      var(--ink);
-  }
-  #projects .section-inner{ position:relative; }
-  .board-main{ position:relative; }
-  .exhibit-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; position:relative; z-index:2; }
-  @media (max-width:800px){ .exhibit-grid{ grid-template-columns:1fr; } }
-
-  .exhibit-card{
-    background:var(--ink-2);
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:18px 18px 16px;
-    position:relative;
-    min-width:0;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-  }
-  .exhibit-card:hover, .exhibit-card:focus-within{
-    border-color: rgba(227,160,8,0.65);
-    box-shadow: 0 0 0 1px rgba(227,160,8,0.25), 0 18px 36px -28px rgba(0,0,0,0.9);
-    transform: translateY(-3px);
-    z-index:3;
-  }
-  .exhibit-card.featured{ grid-column:1 / -1; }
-  .inner-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:22px; align-items:start; }
-  @media (max-width:780px){
-    .inner-grid, .exhibit-card.featured .inner-grid{ grid-template-columns:1fr; }
-    .exhibit-card:hover, .exhibit-card:focus-within{ transform:none; }
-  }
-  .featured-badge{
-    font-family:var(--mono); font-size:0.6rem; color:var(--ink); background:var(--amber);
-    padding:3px 8px; border-radius:3px; letter-spacing:0.08em; font-weight:700;
-    position:absolute; top:14px; right:14px;
-  }
-  .exhibit-id{
-    font-family:var(--mono); font-size:0.66rem; color:var(--text-muted); letter-spacing:0.06em;
-    display:flex; justify-content:space-between; gap:12px; margin-bottom:12px;
-    padding-right:5.5rem;
-  }
-  .exhibit-id .status{ color:var(--teal); white-space:nowrap; }
-  .exhibit-card.featured .exhibit-id{ padding-right:8.75rem; }
-  .lab-exhibit{ margin-top:18px; z-index:2; }
-  .lab-exhibit .exhibit-id{ padding-right:6.5rem; }
-  .exhibit-card h3{
-    font-family:var(--display); font-size:1.25rem; font-weight:600; margin-bottom:8px;
-  }
-  .exhibit-card p{ color:var(--text-muted); font-size:0.94rem; margin-bottom:12px; }
-  .exhibit-card .lesson{ color:var(--text-light); margin-bottom:12px; }
-  .exhibit-photo-frame{
-    background:#050806;
-    padding:6px;
-    margin:0 0 14px;
-    border-radius:6px;
-    border:1px solid rgba(61,220,132,0.22);
-  }
-  .exhibit-photo{
-    display:block; width:100%; height:auto; max-height:420px;
-    object-fit:cover; object-position:top center;
-    background:#050806;
-  }
-  .lab-exhibit .exhibit-photo{ object-fit:contain; max-height:480px; }
-  .exhibit-photo-frame figcaption{
-    font-family:var(--mono); font-size:0.58rem; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--text-muted); margin-top:6px;
-  }
-  .exhibit-links{ display:flex; flex-wrap:wrap; gap:12px 16px; margin-top:12px; }
-  .exhibit-links a{
-    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.06em;
-    text-transform:uppercase; color:var(--amber);
-    border-bottom:1px solid rgba(227,160,8,0.45); padding-bottom:1px;
-  }
-  .exhibit-links a:hover, .exhibit-links a:focus-visible{ color:var(--teal); border-color:var(--teal); }
-  .agent-pipeline{ display:flex; flex-direction:column; gap:8px; font-family:var(--mono); font-size:0.76rem; }
-  .agent-pipeline .step{
-    display:flex; align-items:flex-start; gap:10px; color:var(--text-muted);
-    border-left:2px solid var(--line); padding:6px 0 6px 12px;
-  }
-  .agent-pipeline .num{ color:var(--amber); }
-  .hash-chain{ display:flex; align-items:center; gap:4px; margin-top:8px; flex-wrap:wrap; }
-  .hash-chain .block{
-    font-family:var(--mono); font-size:0.62rem; color:var(--teal);
-    border:1px solid rgba(61,220,132,0.35); background:rgba(61,220,132,0.06);
-    padding:4px 7px; border-radius:4px;
-  }
-  .hash-chain .link{ color:var(--text-muted); }
-
-  .further-exhibits{ position:relative; z-index:2; margin-top:36px; }
-  .further-title{
-    font-family:var(--display); font-weight:600;
-    font-size:clamp(1.3rem, 2.2vw, 1.6rem);
-    margin:0 0 8px;
-  }
-  .further-lead{ color:var(--text-muted); font-size:0.95rem; max-width:var(--measure); margin:0 0 16px; }
-  .note-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .note-card.wide{ grid-column:1 / -1; }
-  .note-card{
-    background:var(--ink-2); color:var(--text-light);
-    border:1px solid var(--line); border-radius:8px;
-    padding:14px 14px 12px;
-  }
-  .note-card h3{ font-family:var(--display); font-size:1.02rem; margin:6px 0; color:var(--text-light); }
-  .note-card p{ color:var(--text-muted); font-size:0.88rem; margin:0; }
-  .note-id{ font-family:var(--mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); }
-  .note-org{ font-family:var(--mono); font-size:0.66rem; color:var(--teal); margin-top:8px; }
-  @media (max-width:700px){
-    .note-grid{ grid-template-columns:1fr; }
-    .note-card.wide{ grid-column:auto; }
+  @media (min-width: 800px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.75fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .facts {
+      padding-top: 0.15rem;
+      padding-left: 1.75rem;
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
   }
 
-  .manifest-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  @media (max-width:900px){ .manifest-grid{ grid-template-columns:1fr; } }
-  .manifest{
-    border:1px solid var(--line); border-radius:8px; padding:20px 20px 12px;
-    background:var(--ink);
+  .timeline { display: flex; flex-direction: column; }
+  .job {
+    position: relative;
+    padding: 0 0 2.25rem 1.35rem;
+    border-left: 1px solid var(--line-strong);
   }
-  .manifest h4{
-    font-family:var(--mono); font-size:0.72rem; color:var(--amber); letter-spacing:0.1em;
-    text-transform:uppercase; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--line);
+  .job:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .job:last-child::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0;
+    height: 0.85rem;
+    border-left: 1px solid var(--line-strong);
   }
-  .manifest ul{ list-style:none; }
-  .manifest li{
-    display:flex; align-items:center; gap:10px;
-    font-size:0.92rem; padding:6px 0; border-bottom:1px dashed var(--line);
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 0.4rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
   }
-  .manifest li:last-child{ border-bottom:none; }
-  .manifest li::before{ content:'>'; color:var(--teal); font-family:var(--mono); font-size:0.8rem; }
-
-  .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media (max-width:780px){ .edu-grid{ grid-template-columns:1fr; } }
-  .edu-card{ border:1px solid var(--line); border-radius:8px; padding:22px; background:var(--ink-2); }
-  .edu-card .yr{ font-family:var(--mono); font-size:0.7rem; color:var(--teal); margin-bottom:8px; }
-  .edu-card h3{ font-family:var(--display); font-size:1.2rem; margin-bottom:6px; }
-  .edu-card .school, .edu-card .edu-note{ color:var(--text-muted); font-size:0.9rem; }
-  .edu-card .edu-note{ margin-top:10px; }
-
-  .cert-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
-  @media (max-width:900px){ .cert-grid{ grid-template-columns:1fr 1fr; } }
-  @media (max-width:620px){ .cert-grid{ grid-template-columns:1fr; } }
-  .cert-tag{
-    background:var(--ink);
-    color:var(--text-light);
-    border-radius:8px;
-    padding:16px 16px 14px;
-    border:1px solid var(--line);
-    border-left:3px solid var(--teal);
-    min-width:0;
+  .when {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
   }
-  .cert-tag:hover, .cert-tag:focus-within{ border-color:rgba(227,160,8,0.55); border-left-color:var(--amber); }
-  .cert-tag .tag-hole{ display:none; }
-  .cert-tag .tag-kicker{
-    font-family:var(--mono); font-size:0.62rem; letter-spacing:0.12em;
-    text-transform:uppercase; color:var(--amber); margin-bottom:8px;
+  .job h3 { margin-bottom: 0.15rem; }
+  .org {
+    color: var(--accent);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    margin-bottom: 0.65rem;
   }
-  .cert-tag h3{ font-family:var(--display); font-size:1.05rem; margin-bottom:10px; color:var(--text-light); }
-  .cert-meta{ font-family:var(--mono); font-size:0.68rem; color:var(--text-muted); line-height:1.55; }
-  .cert-meta .id{ overflow-wrap:anywhere; }
-  .cert-tag a.verify{
-    display:inline-block; margin-top:12px;
-    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--teal);
-    border-bottom:1px solid rgba(61,220,132,0.5);
+  .job > p, .prose p, .achievement > p { max-width: var(--measure); }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    padding: 0;
+    list-style: none;
   }
-  .cert-tag a.verify:hover, .cert-tag a.verify:focus-visible{ color:var(--amber); border-bottom-color:var(--amber); }
-
-  .commend-stack{ display:flex; flex-direction:column; gap:16px; }
-  .commend-card{
-    border:1px solid var(--line); border-radius:8px; padding:22px;
-    display:grid; grid-template-columns:minmax(0,1fr) minmax(160px, 280px); gap:24px; align-items:start;
-    background:var(--ink-2);
+  .tags li {
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.15rem 0.45rem;
+    line-height: 1.45;
   }
-  @media (max-width:780px){ .commend-card{ grid-template-columns:1fr; padding:18px; } }
-  .commend-card .yr{ font-family:var(--mono); font-size:0.7rem; color:var(--teal); margin-bottom:8px; }
-  .commend-card h3{ font-family:var(--display); font-size:1.2rem; margin-bottom:10px; }
-  .commend-card p{ color:var(--text-muted); max-width:var(--measure); margin-bottom:14px; }
-  .commend-quote{ border-left:2px solid var(--amber); padding:2px 0 2px 14px; margin:0 0 16px; }
-  .commend-quote p{ color:var(--text-light); font-style:italic; margin-bottom:8px; }
-  .commend-quote cite{ font-family:var(--mono); font-size:0.75rem; font-style:normal; color:var(--amber); }
-  .commend-link{
-    display:inline-block; font-family:var(--mono); font-size:0.75rem; letter-spacing:0.06em;
-    text-transform:uppercase; color:var(--amber); border-bottom:1px solid rgba(227,160,8,0.45);
-  }
-  .commend-link:hover, .commend-link:focus-visible{ color:var(--teal); border-bottom-color:var(--teal); }
-  .commend-shot img{
-    display:block; width:100%; max-width:280px; height:auto;
-    border:1px solid var(--line); border-radius:6px;
-  }
-  .honor-stamp{
-    justify-self:end; align-self:center;
-    width:132px; height:132px; border-radius:50%;
-    border:2px solid var(--amber); color:var(--amber);
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center;
-    font-family:var(--mono); font-weight:700; letter-spacing:0.12em;
-    box-shadow: inset 0 0 0 6px rgba(227,160,8,0.08), 0 0 24px rgba(227,160,8,0.12);
-  }
-  .honor-stamp .place{ font-family:var(--display); font-size:1.8rem; letter-spacing:0; line-height:1; }
-  .honor-stamp .place-label{ font-size:0.66rem; margin-top:4px; }
-  .honor-stamp .org{ font-size:0.55rem; margin-top:8px; max-width:12ch; line-height:1.35; color:var(--teal); }
-  @media (max-width:780px){
-    .honor-stamp{ justify-self:start; width:112px; height:112px; }
+  .shot { margin: 1rem 0 0; max-width: 280px; }
+  .shot img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
   }
 
-  .training-panel{
-    margin-top:22px; border:1px solid var(--line); border-radius:8px; padding:22px; background:var(--ink);
+  .project-grid { display: grid; gap: 1.25rem; align-items: start; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    min-width: 0;
   }
-  .training-panel h4{
-    font-family:var(--mono); font-size:0.72rem; color:var(--amber); letter-spacing:0.1em;
-    text-transform:uppercase; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--line);
+  .card:hover { border-color: var(--line-strong); }
+  .card figure { margin: 0; min-width: 0; }
+  .media {
+    background: var(--soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem;
+    min-height: 9rem;
   }
-  .training-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px 36px; }
-  @media (max-width:780px){ .training-grid{ grid-template-columns:1fr; } }
-  .training-grid .k{
-    font-family:var(--mono); font-size:0.68rem; color:var(--text-muted);
-    letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;
+  .media img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 380px;
   }
-  .training-grid p{ color:var(--text-muted); font-size:0.92rem; margin-bottom:10px; }
-  .training-grid a{
-    color:var(--amber); font-family:var(--mono); font-size:0.82rem;
-    border-bottom:1px solid rgba(227,160,8,0.45);
+  .card figcaption {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--muted);
+    padding: 0.45rem 0.9rem 0.55rem;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    overflow-wrap: anywhere;
   }
-  .training-grid a:hover, .training-grid a:focus-visible{ color:var(--teal); border-bottom-color:var(--teal); }
-  .training-grid ul{ list-style:none; }
-  .training-grid li{ font-size:0.92rem; padding:6px 0; border-bottom:1px dashed var(--line); }
-  .training-grid li:last-child{ border-bottom:none; }
+  .card-body { padding: 1.1rem 1.15rem 1.2rem; min-width: 0; }
+  .card-body h3 { margin-bottom: 0.45rem; }
+  .card-body p { font-size: 0.975rem; }
+  .card-body p + p { margin-top: 0.75rem; }
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-top: 0.95rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .steps {
+    margin: 0.85rem 0 0.15rem;
+    padding-left: 1.15rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .steps li + li { margin-top: 0.3rem; }
+  .lesson {
+    margin-top: 0.75rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--accent);
+  }
 
-  #contact{ text-align:center; border-bottom:none; }
-  #contact .section-inner{ padding: var(--section-pad) 0 calc(var(--section-pad) + 1rem); }
-  #contact .exhibit-label{ justify-content:center; }
-  #contact .exhibit-label::before{ display:none; }
-  #contact h2{ font-family:var(--display); font-weight:700; font-size:clamp(1.8rem, 5vw, 3.2rem); margin-bottom:16px; }
-  #contact p{ color:var(--text-muted); max-width:46ch; margin:0 auto 28px; }
-  .contact-links{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  .btn{
-    font-family:var(--mono); font-size:0.8rem; letter-spacing:0.04em;
-    padding:12px 22px; border-radius:6px; border:1px solid var(--line);
+  @media (min-width: 800px) {
+    .project-grid { grid-template-columns: 1fr 1fr; }
+    .card-feature { grid-column: 1 / -1; }
+    .card-feature-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+    }
+    .card-feature figure { display: flex; flex-direction: column; height: 100%; }
+    .card-feature .media { flex: 1; min-height: 16rem; }
+    .card-feature .media img { max-height: 460px; }
+    .card-feature .card-body { padding: 1.35rem 1.4rem 1.45rem; }
   }
-  .btn.primary{ background:var(--amber); color:var(--ink); border-color:var(--amber); font-weight:700; }
-  .btn.primary:hover, .btn.primary:focus-visible{ background:#f0b429; }
-  .btn.ghost:hover, .btn.ghost:focus-visible{ border-color:var(--teal); color:var(--teal); }
 
-  .to-top{
-    position:fixed; right:16px; bottom:16px; z-index:90;
-    font-family:var(--mono); font-size:0.66rem; letter-spacing:0.12em;
-    text-transform:uppercase; color:var(--ink); background:var(--amber);
-    border:1px solid var(--amber); border-radius:6px;
-    padding:10px 12px; font-weight:700;
-    opacity:0; pointer-events:none; transform:translateY(8px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
+  .coursework { margin-top: 2.75rem; }
+  .coursework > h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+  .lede { color: var(--muted); max-width: var(--measure); margin-bottom: 1.25rem; }
+  .note-list { display: grid; gap: 0.75rem; list-style: none; }
+  .note {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.1rem 1.05rem;
+    min-width: 0;
   }
-  .to-top.show{ opacity:1; pointer-events:auto; transform:none; }
-
-  footer{
-    position:relative; z-index:2;
-    padding:22px clamp(16px, 4vw, 48px) 28px;
-    font-family:var(--mono); font-size:0.66rem; color:var(--text-muted);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
-    border-top:1px solid var(--line);
+  .note h4 { font-size: 1.02rem; margin: 0.2rem 0 0.4rem; }
+  .note p { color: var(--muted); font-size: 0.95rem; }
+  .note .where { margin-top: 0.65rem; font-size: 0.8125rem; color: var(--accent); font-weight: 500; }
+  @media (min-width: 800px) {
+    .note-list { grid-template-columns: 1fr 1fr; }
+    .note-wide { grid-column: 1 / -1; }
   }
-  @media (max-width:620px){ footer{ flex-direction:column; } }
 
+  .achievement + .achievement {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .achievement h3 { margin: 0.3rem 0 0.55rem; }
+  blockquote {
+    margin: 1rem 0;
+    padding: 0.15rem 0 0.15rem 0.95rem;
+    border-left: 2px solid var(--accent);
+    max-width: var(--measure);
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 0.55rem;
+    font-style: normal;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .text-link { font-weight: 500; font-size: 0.9375rem; }
+  .achievement-layout { display: grid; gap: 1.25rem; align-items: start; }
+  @media (min-width: 800px) {
+    .achievement-layout { grid-template-columns: minmax(0, 1fr) 240px; gap: 2rem; }
+  }
+
+  .cert-grid { display: grid; gap: 0.75rem; }
+  .cert {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.05rem 0.95rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .cert h3 { font-size: 1.02rem; }
+  .issuer, .cert-extra { color: var(--muted); font-size: 0.9rem; }
+  .cert dl { margin-top: 0.2rem; }
+  .cert dl div + div { margin-top: 0.4rem; }
+  .cert dd { font-size: 0.875rem; overflow-wrap: anywhere; }
+  .cert code { font-size: 0.78rem; overflow-wrap: anywhere; }
+  .cert .text-link { margin-top: 0.45rem; }
+  @media (min-width: 800px) { .cert-grid { grid-template-columns: 1fr 1fr; } }
+
+  .edu-grid { display: grid; gap: 0.75rem; }
+  .edu {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.15rem 1.15rem 1.1rem;
+  }
+  .edu h3 { margin: 0.3rem 0 0.25rem; }
+  .school { font-weight: 500; }
+  .edu p { margin-top: 0.65rem; color: var(--muted); font-size: 0.95rem; }
+  @media (min-width: 800px) { .edu-grid { grid-template-columns: 1fr 1fr; } }
+
+  .skill-groups { display: grid; gap: 1.75rem; }
+  .skill-groups h3 {
+    font-size: 0.95rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--line-strong);
+    margin-bottom: 0.35rem;
+  }
+  .skill-groups ul, .training ul { list-style: none; }
+  .skill-groups li, .training li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.975rem;
+  }
+  @media (min-width: 800px) {
+    .skill-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  }
+
+  .training { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .training > h3 { margin-bottom: 1.1rem; }
+  .training-grid { display: grid; gap: 1.5rem; }
+  .training h4 { margin-bottom: 0.55rem; }
+  .training p { font-size: 0.975rem; max-width: var(--measure); }
+  .training p + p { margin-top: 0.7rem; }
+  .training ul { margin-top: 0.45rem; }
+  @media (min-width: 800px) { .training-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+
+  .contact p { max-width: 52ch; margin-bottom: 1.25rem; }
+  .contact .actions { margin-top: 0; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1.5rem 0 2rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    justify-content: space-between;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="noise"></div>
-
-<header class="nav">
-  <div class="nav-inner">
-    <div class="brand">pratham@ops:~</div>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="tabs">
-      <span class="nav-toggle-icon" aria-hidden="true"></span>
-      <span class="sr-only">Menu</span>
-    </button>
-    <nav class="tabs" id="tabs" aria-label="Sections">
-      <button type="button" class="tab" data-target="profile">Profile</button>
-      <button type="button" class="tab" data-target="experience">Experience</button>
-      <button type="button" class="tab" data-target="projects">Engagements</button>
-      <button type="button" class="tab" data-target="skills">Skills</button>
-      <button type="button" class="tab" data-target="education">Education</button>
-      <button type="button" class="tab" data-target="certificates">Certificates</button>
-      <button type="button" class="tab" data-target="commendations">Commendations</button>
-      <button type="button" class="tab" data-target="contact">Contact</button>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">Pratham Brahmbhatt</a>
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
-<div class="nav-bar"></div>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <div class="case-meta">
-        <span>OPERATOR <b>AUTHORISED</b></span>
-        <span>BASE <b>LONDON, UK</b></span>
-        <span>STATUS <b>OPEN TO WORK</b></span>
+<main id="main">
+  <section class="intro" id="top" aria-labelledby="name">
+    <div class="wrap">
+      <p class="kicker">London, UK</p>
+      <h1 id="name">Pratham Brahmbhatt</h1>
+      <p class="role">Penetration Tester &amp; Security Analyst</p>
+      <p class="summary">BSc Cybersecurity &amp; Digital Forensics (2:1), with an MSc in Cybersecurity &amp; Emerging Threats underway (Sep 2026 – Sep 2028, including a placement year), covering AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats. The work covers authorised testing, agentic SOC automation, and on-chain evidence integrity.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:08prathambarot@gmail.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/prathambrahmbhatt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn" href="https://github.com/pro4501" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
-      <h1>PRATHAM<br><span class="accent cursor-blink">BRAHMBHATT</span></h1>
-      <div class="role">PENETRATION TESTING <span class="sep">·</span> SOC ANALYST <span class="sep">·</span> GRC</div>
-      <p class="dek">BSc Cybersecurity &amp; Digital Forensics (2:1), with an MSc in Cybersecurity &amp; Emerging Threats underway (Sep 2026 – Sep 2028, including a placement year), covering AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats. This file documents <strong>authorised testing</strong>, <strong>agentic SOC automation</strong>, and <strong>on‑chain evidence integrity</strong>.</p>
-      <div class="avatar-rig">
-        <div class="matrix" aria-hidden="true">
-          <span style="--i:0">01001101
-6e6d6170
-scope
-auth
-3ddc84
-ok</span>
-          <span style="--i:1">11010010
-burp
-kali
-recon
-7f a1
-ping</span>
-          <span style="--i:2">00101110
-4f4b
-host
-up
-22/tcp
-443</span>
-          <span style="--i:3">10110100
-report
-fix
-detect
-cwe
-map</span>
-          <span style="--i:4">01010111
-sudo
--sV
-lab
-only
-pass</span>
-        </div>
-        <img src="images/pentester-avatar-illustrated.jpg" width="1024" height="1024" alt="Illustrated avatar of an operator in a headset and hoodie, used for Pratham Brahmbhatt. Not a photograph.">
-        <div class="avatar-scan" aria-hidden="true"></div>
-      </div>
+      <p class="availability">Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK.</p>
     </div>
-    <figure class="hero-scene">
-      <img src="images/pentester-hero-illustrated.jpg" width="1280" height="720" alt="Illustrated scene of an operator at a desk with several monitors. Not a photograph.">
-      <div class="scene-scan" aria-hidden="true"></div>
-      <div class="monitor-flicker" aria-hidden="true"></div>
-      <figcaption>Illustrated operator · not a photograph</figcaption>
-    </figure>
-  </div>
+  </section>
 
-  <div class="scroll-cue"><div class="line"></div>SCROLL</div>
-</section>
-
-<!-- PROFILE -->
-<section id="profile">
-  <div class="section-inner reveal">
-    <div class="exhibit-label">01 // PROFILE</div>
-    <h2 class="section-title">Profile</h2>
-    <div class="profile-grid">
-      <div>
-        <p>I'm a <strong>London-based cybersecurity graduate</strong> with a BSc (2:1) in Cybersecurity &amp; Digital Forensics
-          and an MSc in Cybersecurity &amp; Emerging Threats at Middlesex University (Sep 2026 – Sep 2028, including a placement year).
-          The postgraduate work covers emerging cyber threats, including AI-enabled attacks, LLM and agent security,
-          supply-chain compromise and cloud-native threats. The degree work paired offensive and defensive fundamentals
-          with forensic chain of custody, integrity, and audit trails — the same habits show up in the tools I build.</p>
-        <p>I find the way in, then write the finding so the client's SOC knows how to catch it. Every finding is mapped
-          to a detection and a fix.</p>
-        <p>I work with frameworks such as <strong>ISO 27001, NIST CSF, NCSC CAF, DORA and IEC 62443</strong> through labs,
-          authorised engagements and coursework. Recent security work includes three authorised red-team engagements,
-          triaged findings on a vulnerability disclosure programme, and AI-related project work. Four years leading a
-          busy hospitality team also means I can explain a finding in plain language.</p>
-        <div class="field-note">— filed &amp; verified, P.</div>
-      </div>
-      <div class="profile-facts">
-        <div class="fact"><div class="k">Based In</div><div class="v">Wembley, London</div></div>
-        <div class="fact"><div class="k">Focus Areas</div><div class="v">Penetration Testing · SOC Analysis · GRC</div></div>
-        <div class="fact"><div class="k">Currently</div><div class="v">Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-inner reveal">
-    <div class="exhibit-label">02 // EXPERIENCE</div>
-    <h2 class="section-title">Experience</h2>
-    <div class="timeline">
-      <div class="t-item">
-        <div class="t-date">AUG 2026 — OCT 2026</div>
-        <div class="t-role">Generalist Expert (Contractor)</div>
-        <div class="t-org">Mercor · Remote</div>
-        <p class="t-desc">AI-related project work for a Mercor client, including model evaluation, training data,
-          prompt writing and quality assurance, delivered independently to written guidelines and deadlines.</p>
-        <div class="t-tags">
-          <span class="tag">AI Evaluation</span>
-          <span class="tag">Prompt Writing</span>
-          <span class="tag">Quality Assurance</span>
+  <section class="block" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <h2 id="about-heading">About</h2>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I'm a <strong>London-based cybersecurity graduate</strong> with a BSc (2:1) in Cybersecurity &amp; Digital Forensics and an MSc in Cybersecurity &amp; Emerging Threats at Middlesex University (Sep 2026 – Sep 2028, including a placement year). The postgraduate work covers emerging cyber threats, including AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats. The degree work paired offensive and defensive fundamentals with forensic chain of custody, integrity, and audit trails — the same habits show up in the tools I build.</p>
+          <p>I find the way in, then write the finding so the client's SOC knows how to catch it. Every finding is mapped to a detection and a fix.</p>
+          <p>I work with frameworks such as <strong>ISO 27001, NIST CSF, NCSC CAF, DORA and IEC 62443</strong> through labs, authorised engagements and coursework. Recent security work includes three authorised red-team engagements, triaged findings on a vulnerability disclosure programme, and AI-related project work. Four years leading a busy hospitality team also means I can explain a finding in plain language.</p>
         </div>
-      </div>
-      <div class="t-item">
-        <div class="t-date">JUL 2026 — AUG 2026</div>
-        <div class="t-role">Penetration Testing / Red Team Intern</div>
-        <div class="t-org">Rynex Security</div>
-        <p class="t-desc">Completed three authorised engagements within agreed scope: a public-facing website, a
-          Metasploitable target, and an operating-system dump supplied by Rynex. Assessed the website for
-          exploitable weaknesses, validated vulnerable services on the Metasploitable host in a controlled
-          environment, and analysed the OS dump for post-exploitation and forensic artefacts.</p>
-        <div class="t-tags">
-          <span class="tag">Authorised Testing</span>
-          <span class="tag">Metasploitable</span>
-          <span class="tag">Web Testing</span>
-          <span class="tag">Forensic Artefacts</span>
-        </div>
-      </div>
-      <div class="t-item">
-        <div class="t-date">ONGOING · SETTLE VDP OCT 2026</div>
-        <div class="t-role">Security Researcher</div>
-        <div class="t-org">Bugcrowd · handle pratham4501</div>
-        <p class="t-desc">On the Settle vulnerability disclosure programme, manually tested a live web application
-          within the programme's scope and rules. Responsibly reported two valid security issues through Settle's
-          vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid, with a written
-          acknowledgement from Settle.</p>
-        <div class="t-tags">
-          <span class="tag">Vulnerability Disclosure</span>
-          <span class="tag">Responsible Disclosure</span>
-          <span class="tag">Bugcrowd</span>
-          <span class="tag">Web Testing</span>
-        </div>
-        <figure class="t-shot">
-          <img src="images/settle-acknowledgement.jpg" width="640" height="681" loading="lazy" alt="Acknowledgement from Settle on Bugcrowd confirming two valid security reports">
-        </figure>
-      </div>
-      <div class="t-item">
-        <div class="t-date">DEC 2024 — MAY 2026</div>
-        <div class="t-role">General Manager</div>
-        <div class="t-org">Yatri India · Wembley</div>
-        <p class="t-desc">Led daily operations and a team of 10+ staff at Yatri Indian Restaurant. Resolved
-          customer issues under pressure and explained problems clearly to non-technical people. Previously
-          Assistant Manager (Sep 2022 — Nov 2024).</p>
-        <div class="t-tags">
-          <span class="tag">Operations</span>
-          <span class="tag">Team Leadership</span>
-          <span class="tag">Customer Issues</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS / EVIDENCE BOARD -->
-<section id="projects">
-  <div class="section-inner reveal">
-    <div class="exhibit-label">03 // ENGAGEMENTS</div>
-    <h2 class="section-title">Engagements</h2>
-
-    <div class="board-main">
-    <!-- red string connecting exhibits (desktop only) -->
-    <svg class="string-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M240,150 L780,150" stroke="var(--blood)" stroke-width="2" fill="none"/>
-      <path d="M780,150 L240,430" stroke="var(--blood)" stroke-width="2" fill="none"/>
-      <path d="M240,430 L780,470" stroke="var(--blood)" stroke-width="2" fill="none"/>
-      <path d="M240,150 L240,430" stroke="var(--blood)" stroke-width="2" fill="none" stroke-dasharray="1 6"/>
-      <circle cx="240" cy="150" r="4" fill="var(--blood)"/>
-      <circle cx="780" cy="150" r="4" fill="var(--blood)"/>
-      <circle cx="240" cy="430" r="4" fill="var(--blood)"/>
-      <circle cx="780" cy="470" r="4" fill="var(--blood)"/>
-    </svg>
-
-    <div class="exhibit-grid">
-
-      <div class="exhibit-card featured">
-        <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#c1443c"/><circle cx="8" cy="7" r="2" fill="#f2a89e" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#7a2a24"/></svg></div>
-        <span class="featured-badge">TERMINAL DEMO</span>
-        <div class="exhibit-id"><span>EX‑001 · #a3f9c2e</span><span class="status">● OPERATIONAL</span></div>
-        <div class="inner-grid">
+        <dl class="facts">
           <div>
-            <figure class="exhibit-photo-frame">
-              <img class="exhibit-photo" src="images/soc-alert-triage-demo.jpg" width="1140" height="766" alt="Terminal output from python main.py --demo in the soc-alert-triage repository: three synthetic alerts triaged by analyst, hunter, risk and handler, with proposed actions awaiting approval.">
-              <figcaption>python main.py --demo · soc-alert-triage</figcaption>
+            <dt>Based in</dt>
+            <dd>Wembley, London</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Penetration Testing · SOC Analysis · GRC</dd>
+          </div>
+          <div>
+            <dt>Currently</dt>
+            <dd>Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience" aria-labelledby="experience-heading">
+    <div class="wrap">
+      <h2 id="experience-heading">Experience</h2>
+      <div class="timeline">
+        <article class="job">
+          <p class="when">Aug 2026 — Oct 2026</p>
+          <h3>Generalist Expert (Contractor)</h3>
+          <p class="org">Mercor · Remote</p>
+          <p>AI-related project work for a Mercor client, including model evaluation, training data, prompt writing and quality assurance, delivered independently to written guidelines and deadlines.</p>
+          <ul class="tags">
+            <li>AI Evaluation</li>
+            <li>Prompt Writing</li>
+            <li>Quality Assurance</li>
+          </ul>
+        </article>
+        <article class="job">
+          <p class="when">Jul 2026 — Aug 2026</p>
+          <h3>Penetration Testing / Red Team Intern</h3>
+          <p class="org">Rynex Security</p>
+          <p>Completed three authorised engagements within agreed scope: a public-facing website, a Metasploitable target, and an operating-system dump supplied by Rynex. Assessed the website for exploitable weaknesses, validated vulnerable services on the Metasploitable host in a controlled environment, and analysed the OS dump for post-exploitation and forensic artefacts.</p>
+          <ul class="tags">
+            <li>Authorised Testing</li>
+            <li>Metasploitable</li>
+            <li>Web Testing</li>
+            <li>Forensic Artefacts</li>
+          </ul>
+        </article>
+        <article class="job">
+          <p class="when">Ongoing · Settle VDP Oct 2026</p>
+          <h3>Security Researcher</h3>
+          <p class="org">Bugcrowd · handle pratham4501</p>
+          <p>On the Settle vulnerability disclosure programme, manually tested a live web application within the programme's scope and rules. Responsibly reported two valid security issues through Settle's vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid, with a written acknowledgement from Settle.</p>
+          <ul class="tags">
+            <li>Vulnerability Disclosure</li>
+            <li>Responsible Disclosure</li>
+            <li>Bugcrowd</li>
+            <li>Web Testing</li>
+          </ul>
+          <figure class="shot">
+            <img src="images/settle-acknowledgement.jpg" width="640" height="681" loading="lazy" alt="Acknowledgement from Settle on Bugcrowd confirming two valid security reports">
+          </figure>
+        </article>
+        <article class="job">
+          <p class="when">Dec 2024 — May 2026</p>
+          <h3>General Manager</h3>
+          <p class="org">Yatri India · Wembley</p>
+          <p>Led daily operations and a team of 10+ staff at Yatri Indian Restaurant. Resolved customer issues under pressure and explained problems clearly to non-technical people. Previously Assistant Manager (Sep 2022 — Nov 2024).</p>
+          <ul class="tags">
+            <li>Operations</li>
+            <li>Team Leadership</li>
+            <li>Customer Issues</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects" aria-labelledby="projects-heading">
+    <div class="wrap">
+      <h2 id="projects-heading">Projects</h2>
+      <div class="project-grid">
+        <article class="card card-feature">
+          <div class="card-feature-grid">
+            <figure>
+              <div class="media">
+                <img src="images/soc-alert-triage-demo.jpg" width="1140" height="766" loading="lazy" alt="Terminal output from python main.py --demo in the soc-alert-triage repository: three synthetic alerts triaged by analyst, hunter, risk and handler, with proposed actions awaiting approval.">
+              </div>
+              <figcaption><code>python main.py --demo</code> · soc-alert-triage</figcaption>
             </figure>
-            <h3>Multi-Agent SOC Analyst Platform</h3>
-            <p>A desktop tool (Python, SQLite, PySide6) that routes each alert through four cooperating agents —
-              Analyst, Threat Hunter, Risk Assessment and Incident Handler. Response actions run only after human
-              approval, and every action is written to an audit log.</p>
-            <div class="t-tags">
-              <span class="tag">Python</span>
-              <span class="tag">PySide6</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">Agentic AI</span>
-            </div>
-            <div class="exhibit-links">
-              <a href="https://github.com/pro4501/soc-alert-triage" target="_blank" rel="noopener">Repository</a>
+            <div class="card-body">
+              <h3>Multi-Agent SOC Analyst Platform</h3>
+              <p>A desktop tool (Python, SQLite, PySide6) that routes each alert through four cooperating agents — Analyst, Threat Hunter, Risk Assessment and Incident Handler. Response actions run only after human approval, and every action is written to an audit log.</p>
+              <ol class="steps">
+                <li>SOC Analyst Agent — initial triage</li>
+                <li>Threat Hunter Agent</li>
+                <li>Risk Assessment Agent</li>
+                <li>Incident Handler Agent — response only after human approval</li>
+              </ol>
+              <ul class="tags">
+                <li>Python</li>
+                <li>PySide6</li>
+                <li>SQLite</li>
+                <li>Agentic AI</li>
+              </ul>
+              <p class="card-links"><a href="https://github.com/pro4501/soc-alert-triage" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </div>
-          <div class="agent-pipeline">
-            <div class="step"><span class="num">01</span> SOC Analyst Agent — initial triage</div>
-            <div class="step"><span class="num">02</span> Threat Hunter Agent</div>
-            <div class="step"><span class="num">03</span> Risk Assessment Agent</div>
-            <div class="step"><span class="num">04</span> Incident Handler Agent — response only after human approval</div>
+        </article>
+
+        <article class="card">
+          <figure>
+            <div class="media">
+              <img src="images/chain-of-custody-contract.jpg" width="1140" height="1428" loading="lazy" alt="Opening of contracts/EvidenceCustody.sol from the chain-of-custody repository: the Evidence struct, custodian mapping, and registerEvidence function.">
+            </div>
+            <figcaption>contracts/EvidenceCustody.sol · chain-of-custody</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3>Chain of Custody Management System</h3>
+            <p>An Ethereum DApp built in Solidity for tamper-evident evidence tracking — on-chain access control and cryptographic hashing bring forensic chain-of-custody principles on-chain.</p>
+            <ul class="tags">
+              <li>Solidity</li>
+              <li>Ethereum</li>
+              <li>Cryptographic Hashing</li>
+            </ul>
+            <p class="card-links"><a href="https://github.com/pro4501/chain-of-custody" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
           </div>
-        </div>
+        </article>
+
+        <article class="card">
+          <figure>
+            <div class="media">
+              <img src="images/kc7-threat-hunt.jpg" width="1280" height="720" loading="lazy" alt="KC7 threat-hunt evidence still: a KQL SecurityEvent query, Windows event logs, a magnifier on a process-creation row for svc_backup, and an attacker timeline from initial access through persistence.">
+            </div>
+            <figcaption>KC7 threat hunt</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3>KC7 Threat Hunting Investigations</h3>
+            <p>Completed the "Rap Beef" and "Valdorian Times" investigation scenarios — hunting through synthetic network and log data using KQL in Azure Data Explorer to trace attacker activity end to end.</p>
+            <ul class="tags">
+              <li>KQL</li>
+              <li>Azure Data Explorer</li>
+              <li>Threat Hunting</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <figure>
+            <div class="media">
+              <img src="images/hospitality-portal.jpg" width="1280" height="720" loading="lazy" alt="Hospitality staff training portal on a laptop: modules for notifications and alerts, access and security, cleaning and hygiene, and workplace essentials, beside a checked training checklist.">
+            </div>
+            <figcaption>Hospitality training portal</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3>Hospitality Staff Training Portal</h3>
+            <p>A full-stack web app supporting staff onboarding and training in a hospitality setting — proof that the same systems thinking applies well outside of pure security work.</p>
+            <ul class="tags">
+              <li>React.js</li>
+              <li>Node.js</li>
+              <li>MongoDB</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <figure>
+            <div class="media">
+              <img src="images/nmap-practice-range.jpg" width="1280" height="800" loading="lazy" alt="Live Nmap Practice Range page: a simulated Kali terminal and the lab challenge list. Nothing in the page sends packets to a real network.">
+            </div>
+            <figcaption>Live page · pro4501.github.io/nmap-practice-range</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3>Nmap Practice Range</h3>
+            <p>A browser-based simulated Kali terminal and network for safe Nmap practice. It models scan types, version and script scans, OS detection and firewall filtering, with 25 lab challenges and a quiz.</p>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>JavaScript</li>
+              <li>Nmap</li>
+            </ul>
+            <p class="card-links">
+              <a href="https://github.com/pro4501/nmap-practice-range" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a>
+              <a href="https://pro4501.github.io/nmap-practice-range/" target="_blank" rel="noopener">Live demo<span class="sr-only"> (opens in a new tab)</span></a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <figure>
+            <div class="media">
+              <img src="images/pro-test-passive-scan.png" width="1280" height="800" loading="lazy" alt="Terminal capture from the pro-test repository: a passive scan of its localhost demo, with the tool's own warning to scan only authorised targets.">
+            </div>
+            <figcaption>examples/local-demo/screenshots/passive-scan.png · pro-test</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3>Pro-Test</h3>
+            <p>Python web-application scanner. It crawls a target, reads responses, can run active checks, and writes a report. The still is the repository's own passive scan of its localhost demo. Active checks stay off unless you opt in. Only scan an application you own or have written permission to test.</p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Web testing</li>
+              <li>Authorised scanning</li>
+            </ul>
+            <p class="card-links"><a href="https://github.com/pro4501/pro-test" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <figure>
+            <div class="media">
+              <img src="images/pwnlab-recon-nmap.jpg" width="818" height="231" loading="lazy" alt="Nmap service scan from the public PwnLab: Init lab write-up, against the isolated training VM. Educational lab only.">
+            </div>
+            <figcaption>pwnlab-init/screenshots/01-recon-nmap.jpg · writeups</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3>PwnLab: Init</h3>
+            <p>Educational lab write-up for PwnLab: Init, a deliberately vulnerable VulnHub virtual machine. Testing stayed on my own machine, inside an isolated VirtualBox lab. Black-box boot-to-root on that VM: seven findings, from an unauthenticated start to root. The screenshot is the recon scan from the public write-up.</p>
+            <ul class="tags">
+              <li>VulnHub</li>
+              <li>Educational lab</li>
+              <li>Reporting</li>
+            </ul>
+            <p class="card-links"><a href="https://github.com/pro4501/writeups/tree/main/pwnlab-init" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <figure>
+            <div class="media">
+              <img src="images/forensicflow-ai.jpg" width="1280" height="800" loading="lazy" alt="ForensicFlow AI running locally: the upload screen for ZIP archives and forensic files, with an empty timeline.">
+            </div>
+            <figcaption>App upload screen · forensicflow-ai</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3>ForensicFlow AI</h3>
+            <p>Browser tool for digital investigations. Upload forensic files or archives, read logs, captures and structured data, and build a timeline. The still is the app's own upload screen.</p>
+            <ul class="tags">
+              <li>React</li>
+              <li>Digital forensics</li>
+              <li>Timeline</li>
+            </ul>
+            <p class="card-links"><a href="https://github.com/pro4501/forensicflow-ai" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </div>
+        </article>
+
+        <article class="card card-feature" id="hooklink">
+          <div class="card-feature-grid">
+            <figure>
+              <div class="media">
+                <img src="images/hooklink-certificate.jpg" width="936" height="662" loading="lazy" alt="WebVerse Pro certificate of completion for the HookLink web range, awarded to Pratham Brahmbhatt on 30 November 2026. Certificate ID 7AF236B3, signed by Leighlin Ramsay. The artwork is an illustrated anglerfish.">
+              </div>
+              <figcaption>Certificate of completion · Cert ID 7AF236B3</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3>HookLink Web Range</h3>
+              <p>An authorised WebVerse Labs Pro web-app range: a mock dating-app platform. All testing stayed inside that lab. Cleared 7/7 flags and the full chain in about an hour, from an anonymous visitor to root on the moderation server. The gaps were small access-control misses stacked together: sequential IDs exposing profiles, a forgot-password flow that returned the reset link, a profile update that allowed setting the role to moderator, and a staff export tool that ran the typed input.</p>
+              <p class="lesson">Authorization is a check on every object and every request, not one check at the front door.</p>
+              <ul class="tags">
+                <li>Authorised Lab</li>
+                <li>Web App</li>
+                <li>Access Control</li>
+              </ul>
+              <p class="card-links">
+                <a href="files/HookLink-Security-Assessment-Report-Public.pdf" target="_blank" rel="noopener">Public report<span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="https://github.com/pro4501/writeups/tree/main/webverse-hooklink" target="_blank" rel="noopener">Write-up<span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7533319741835444224/" target="_blank" rel="noopener">LinkedIn post<span class="sr-only"> (opens in a new tab)</span></a>
+              </p>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <div class="exhibit-card">
-        <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#4fb8ae"/><circle cx="8" cy="7" r="2" fill="#bdeee8" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#2c6e67"/></svg></div>
-        <figure class="exhibit-photo-frame">
-          <img class="exhibit-photo" src="images/chain-of-custody-contract.jpg" width="1140" height="1428" alt="Opening of contracts/EvidenceCustody.sol from the chain-of-custody repository: the Evidence struct, custodian mapping, and registerEvidence function.">
-          <figcaption>contracts/EvidenceCustody.sol · chain-of-custody</figcaption>
-        </figure>
-        <div class="exhibit-id"><span>EX‑002 · #7d1b4a0</span><span class="status">● VERIFIED</span></div>
-        <h3>Chain of Custody Management System</h3>
-        <p>An Ethereum DApp built in Solidity for tamper-evident evidence tracking — on-chain access control and
-          cryptographic hashing bring forensic chain-of-custody principles on-chain.</p>
-        <div class="hash-chain">
-          <span class="block">0x4a9f…e21c</span><span class="link">⛓</span>
-          <span class="block">0x88b0…9a3d</span><span class="link">⛓</span>
-          <span class="block">0xc142…7f06</span>
-        </div>
-        <div class="t-tags" style="margin-top:14px;">
-          <span class="tag">Solidity</span>
-          <span class="tag">Ethereum</span>
-          <span class="tag">Cryptographic Hashing</span>
-        </div>
-        <div class="exhibit-links">
-          <a href="https://github.com/pro4501/chain-of-custody" target="_blank" rel="noopener">Repository</a>
-        </div>
+      <div class="coursework">
+        <h3>Coursework</h3>
+        <p class="lede">Coursework and smaller tools. No public repository for these.</p>
+        <ul class="note-list">
+          <li class="note note-wide">
+            <p class="when">Sep 2022 — May 2023</p>
+            <h4>Digital Forensic Investigation (BSc)</h4>
+            <p>First full DFIR case for the Digital Incident Scene Investigation &amp; Analysis module. Collected and preserved evidence under chain-of-custody procedures; examined metadata, logs and artefacts in FTK Imager and FTK Toolkit; rebuilt the incident timeline; wrote the forensic report.</p>
+            <p class="where">Middlesex University</p>
+          </li>
+          <li class="note">
+            <h4>Bash System Info Menu Tool</h4>
+            <p>Menu-driven Bash script for viewing system information, with a few extra utilities built in.</p>
+            <p class="where">Kali Linux</p>
+          </li>
+          <li class="note">
+            <h4>GRC Report on a Hypothetical Organisation</h4>
+            <p>University coursework: a governance, risk and compliance (GRC) report for a hypothetical organisational scenario.</p>
+            <p class="where">Middlesex University</p>
+          </li>
+          <li class="note">
+            <h4>MATLAB Encryption and Decryption Tool</h4>
+            <p>MATLAB program that encrypts or decrypts user input depending on the option chosen.</p>
+            <p class="where">MATLAB · Cryptography</p>
+          </li>
+          <li class="note">
+            <h4>Python Game: Threading and OOP</h4>
+            <p>First-year university project in Python, focused on multithreading and object-oriented programming.</p>
+            <p class="where">Middlesex University</p>
+          </li>
+        </ul>
       </div>
-
-      <div class="exhibit-card">
-        <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#e8a33d"/><circle cx="8" cy="7" r="2" fill="#ffe3ad" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#8a5f1f"/></svg></div>
-        <figure class="exhibit-photo-frame">
-          <img class="exhibit-photo" src="images/kc7-threat-hunt.jpg" width="1280" height="720" alt="KC7 threat-hunt evidence still: a KQL SecurityEvent query, Windows event logs, a magnifier on a process-creation row for svc_backup, and an attacker timeline from initial access through persistence.">
-          <figcaption>Evidence still · KC7 threat hunt</figcaption>
-        </figure>
-        <div class="exhibit-id"><span>EX‑003 · #f04c88e</span><span class="status">● COMPLETE</span></div>
-        <h3>KC7 Threat Hunting Investigations</h3>
-        <p>Completed the "Rap Beef" and "Valdorian Times" investigation scenarios — hunting through synthetic
-          network and log data using KQL in Azure Data Explorer to trace attacker activity end to end.</p>
-        <div class="t-tags">
-          <span class="tag">KQL</span>
-          <span class="tag">Azure Data Explorer</span>
-          <span class="tag">Threat Hunting</span>
-        </div>
-      </div>
-
-      <div class="exhibit-card">
-        <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#c1443c"/><circle cx="8" cy="7" r="2" fill="#f2a89e" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#7a2a24"/></svg></div>
-        <figure class="exhibit-photo-frame">
-          <img class="exhibit-photo" src="images/hospitality-portal.jpg" width="1280" height="720" alt="Hospitality staff training portal on a laptop: modules for notifications and alerts, access and security, cleaning and hygiene, and workplace essentials, beside a checked training checklist.">
-          <figcaption>Evidence still · hospitality training portal</figcaption>
-        </figure>
-        <div class="exhibit-id"><span>EX‑004 · #1e6a92c</span><span class="status">● LIVE</span></div>
-        <h3>Hospitality Staff Training Portal</h3>
-        <p>A full-stack web app supporting staff onboarding and training in a hospitality setting — proof that the
-          same systems thinking applies well outside of pure security work.</p>
-        <div class="t-tags">
-          <span class="tag">React.js</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">MongoDB</span>
-        </div>
-      </div>
-
-      <div class="exhibit-card">
-        <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#4fb8ae"/><circle cx="8" cy="7" r="2" fill="#bdeee8" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#2c6e67"/></svg></div>
-        <figure class="exhibit-photo-frame">
-          <img class="exhibit-photo" src="images/nmap-practice-range.jpg" width="1280" height="800" alt="Live Nmap Practice Range page: a simulated Kali terminal and the lab challenge list. Nothing in the page sends packets to a real network.">
-          <figcaption>Live page · pro4501.github.io/nmap-practice-range</figcaption>
-        </figure>
-        <div class="exhibit-id"><span>EX‑005 · #b7e21c4</span><span class="status">● LIVE</span></div>
-        <h3>Nmap Practice Range</h3>
-        <p>A browser-based simulated Kali terminal and network for safe Nmap practice. It models scan types,
-          version and script scans, OS detection and firewall filtering, with 25 lab challenges and a quiz.</p>
-        <div class="t-tags">
-          <span class="tag">HTML</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Nmap</span>
-        </div>
-        <div class="exhibit-links">
-          <a href="https://github.com/pro4501/nmap-practice-range" target="_blank" rel="noopener">Repository</a>
-          <a href="https://pro4501.github.io/nmap-practice-range/" target="_blank" rel="noopener">Live demo</a>
-        </div>
-      </div>
-
-      <div class="exhibit-card">
-        <figure class="exhibit-photo-frame">
-          <img class="exhibit-photo" src="images/pro-test-passive-scan.png" width="1280" height="800" alt="Terminal capture from the pro-test repository: a passive scan of its localhost demo, with the tool's own warning to scan only authorised targets.">
-          <figcaption>examples/local-demo/screenshots/passive-scan.png · pro-test</figcaption>
-        </figure>
-        <div class="exhibit-id"><span>EX‑012</span><span class="status">● LOCAL DEMO</span></div>
-        <h3>Pro-Test</h3>
-        <p>Python web-application scanner. It crawls a target, reads responses, can run active checks, and writes a report. The still is the repository's own passive scan of its localhost demo. Active checks stay off unless you opt in. Only scan an application you own or have written permission to test.</p>
-        <div class="t-tags">
-          <span class="tag">Python</span>
-          <span class="tag">Web testing</span>
-          <span class="tag">Authorised scanning</span>
-        </div>
-        <div class="exhibit-links">
-          <a href="https://github.com/pro4501/pro-test" target="_blank" rel="noopener">Repository</a>
-        </div>
-      </div>
-
-      <div class="exhibit-card">
-        <figure class="exhibit-photo-frame">
-          <img class="exhibit-photo" src="images/pwnlab-recon-nmap.jpg" width="818" height="231" alt="Nmap service scan from the public PwnLab: Init lab write-up, against the isolated training VM. Educational lab only.">
-          <figcaption>pwnlab-init/screenshots/01-recon-nmap.jpg · writeups</figcaption>
-        </figure>
-        <div class="exhibit-id"><span>EX‑013</span><span class="status">● LAB ONLY</span></div>
-        <h3>PwnLab: Init</h3>
-        <p>Educational lab write-up for PwnLab: Init, a deliberately vulnerable VulnHub virtual machine. Testing stayed on my own machine, inside an isolated VirtualBox lab. Black-box boot-to-root on that VM: seven findings, from an unauthenticated start to root. The screenshot is the recon scan from the public write-up.</p>
-        <div class="t-tags">
-          <span class="tag">VulnHub</span>
-          <span class="tag">Educational lab</span>
-          <span class="tag">Reporting</span>
-        </div>
-        <div class="exhibit-links">
-          <a href="https://github.com/pro4501/writeups/tree/main/pwnlab-init" target="_blank" rel="noopener">Repository</a>
-        </div>
-      </div>
-
-      <div class="exhibit-card">
-        <figure class="exhibit-photo-frame">
-          <img class="exhibit-photo" src="images/forensicflow-ai.jpg" width="1280" height="800" alt="ForensicFlow AI running locally: the upload screen for ZIP archives and forensic files, with an empty timeline.">
-          <figcaption>App upload screen · forensicflow-ai</figcaption>
-        </figure>
-        <div class="exhibit-id"><span>EX‑014</span><span class="status">● UI</span></div>
-        <h3>ForensicFlow AI</h3>
-        <p>Browser tool for digital investigations. Upload forensic files or archives, read logs, captures and structured data, and build a timeline. The still is the app's own upload screen.</p>
-        <div class="t-tags">
-          <span class="tag">React</span>
-          <span class="tag">Digital forensics</span>
-          <span class="tag">Timeline</span>
-        </div>
-        <div class="exhibit-links">
-          <a href="https://github.com/pro4501/forensicflow-ai" target="_blank" rel="noopener">Repository</a>
-        </div>
-      </div>
-
     </div>
-    </div>
+  </section>
 
-    <article class="exhibit-card lab-exhibit" id="hooklink">
-      <div class="pushpin"><svg viewBox="0 0 20 20"><circle cx="10" cy="9" r="7" fill="#e8a33d"/><circle cx="8" cy="7" r="2" fill="#ffe3ad" opacity="0.7"/><rect x="9" y="14" width="2" height="5" fill="#8a5f1f"/></svg></div>
-      <span class="featured-badge">LAB RANGE</span>
-      <div class="exhibit-id"><span>EX‑006 · #7AF236B3</span><span class="status">● COMPLETE</span></div>
-      <div class="inner-grid">
-        <figure class="exhibit-photo-frame">
-          <img class="exhibit-photo" src="images/hooklink-certificate.jpg" width="936" height="662" loading="lazy" alt="WebVerse Pro certificate of completion for the HookLink web range, awarded to Pratham Brahmbhatt on 30 November 2026. Certificate ID 7AF236B3, signed by Leighlin Ramsay. The artwork is an illustrated anglerfish.">
-          <figcaption>Certificate of completion · Cert ID 7AF236B3</figcaption>
-        </figure>
-        <div>
+  <section class="block" id="achievements" aria-labelledby="achievements-heading">
+    <div class="wrap">
+      <h2 id="achievements-heading">Achievements</h2>
+      <article class="achievement">
+        <p class="when">Nov 2026 · OWASP London Chapter</p>
+        <h3>2nd Place – OWASP London CTF</h3>
+        <p>Placed 2nd, solo, in the OWASP London Chapter Capture the Flag, sponsored by Bugcrowd and TryHackMe. Prizes included a LEGO Star Wars set, a 6-month TryHackMe voucher and an OWASP badge from an OWASP San Francisco chapter.</p>
+      </article>
+      <article class="achievement">
+        <div class="achievement-layout">
+          <div>
+            <p class="when">Oct 2026 · Bugcrowd VDP</p>
+            <h3>Responsible disclosure: Settle (Bugcrowd VDP), October 2026</h3>
+            <p>Two valid security issues reported to Settle through their vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid.</p>
+            <blockquote>
+              <p>“This confirms that pratham4501 responsibly reported two valid security issues to Settle through our vulnerability disclosure program on Bugcrowd in October 2026, and we accepted both. The reports were clear and easy to act on.”</p>
+              <cite>— Shane, Settle</cite>
+            </blockquote>
+            <a class="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7523067947192406016/" target="_blank" rel="noopener">Read the LinkedIn post<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <figure class="shot">
+            <img src="images/settle-acknowledgement.jpg" width="640" height="681" loading="lazy" alt="Acknowledgement from Settle on Bugcrowd confirming two valid security reports">
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="certifications" aria-labelledby="certifications-heading">
+    <div class="wrap">
+      <h2 id="certifications-heading">Certifications</h2>
+      <div class="cert-grid">
+        <article class="cert">
+          <h3>AI Security for Everyone</h3>
+          <p class="issuer">AI Security University</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Dec 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>937791be-8159-4bfd-aa54-b9c9a099368e</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://aisec.university/verify/937791be-8159-4bfd-aa54-b9c9a099368e" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
+          <h3>Managing Your Agentic Employees</h3>
+          <p class="issuer">AI Security University</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Dec 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>137cec2c-483d-4509-864c-07d2b5c0862b</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://aisec.university/verify/137cec2c-483d-4509-864c-07d2b5c0862b" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
           <h3>HookLink Web Range</h3>
-          <p>An authorised WebVerse Labs Pro web-app range: a mock dating-app platform. All testing stayed inside that lab. Cleared 7/7 flags and the full chain in about an hour, from an anonymous visitor to root on the moderation server. The gaps were small access-control misses stacked together: sequential IDs exposing profiles, a forgot-password flow that returned the reset link, a profile update that allowed setting the role to moderator, and a staff export tool that ran the typed input.</p>
-          <p class="lesson">Authorization is a check on every object and every request, not one check at the front door.</p>
-          <div class="t-tags">
-            <span class="tag">Authorised Lab</span>
-            <span class="tag">Web App</span>
-            <span class="tag">Access Control</span>
-          </div>
-          <div class="exhibit-links">
-            <a href="files/HookLink-Security-Assessment-Report-Public.pdf" target="_blank" rel="noopener">Public report</a>
-            <a href="https://github.com/pro4501/writeups/tree/main/webverse-hooklink" target="_blank" rel="noopener">Write-up</a>
-            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7533319741835444224/" target="_blank" rel="noopener">LinkedIn post</a>
-          </div>
-        </div>
+          <p class="issuer">WebVerse Pro</p>
+          <p class="cert-extra">Certificate of Completion</p>
+          <p class="cert-extra">Signed · Leighlin Ramsay</p>
+          <dl>
+            <div><dt>Issued</dt><dd>30 Nov 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>7AF236B3</code></dd></div>
+          </dl>
+          <a class="text-link" href="#hooklink">View project</a>
+        </article>
+        <article class="cert">
+          <h3>LLM Security Fundamentals</h3>
+          <p class="issuer">AI Security University</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Oct 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>a288406f-b623-4b7f-9b22-6dd67968de29</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://aisec.university/verify/a288406f-b623-4b7f-9b22-6dd67968de29" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
+          <h3>Introduction to AI Security</h3>
+          <p class="issuer">AI Security University</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Oct 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>a301d21a-6505-40c9-90b5-e8231c23baed</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://aisec.university/verify/a301d21a-6505-40c9-90b5-e8231c23baed" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
+          <h3>Zero Touch API Governance</h3>
+          <p class="issuer">AI Security University</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Oct 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>f5623241-e124-40ea-a5bb-8ffc43da27f1</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://aisec.university/verify/f5623241-e124-40ea-a5bb-8ffc43da27f1" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
+          <h3>Virustotal Fundamentals</h3>
+          <p class="issuer">KC7 Foundation</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Jul 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>73769</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://kc7cyber.com/certificate/earned/73769" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
+          <h3>MCP Security Fundamentals</h3>
+          <p class="issuer">AI Security University</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Jul 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>ae0cbcf6-a355-4078-b98f-6a5d1fedb1b9</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://aisec.university/verify/ae0cbcf6-a355-4078-b98f-6a5d1fedb1b9" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
+          <h3>Jojo's Hospital</h3>
+          <p class="issuer">KC7 Foundation</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Jul 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>68430</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://kc7cyber.com/certificate/earned/68430" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
+          <h3>Valdorian Times</h3>
+          <p class="issuer">KC7 Foundation</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Jul 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>67455</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://kc7cyber.com/certificate/earned/67455" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
+          <h3>Rap Beef</h3>
+          <p class="issuer">KC7 Foundation</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Jun 2026</dd></div>
+            <div><dt>Credential ID</dt><dd><code>67263</code></dd></div>
+          </dl>
+          <a class="text-link" href="https://kc7cyber.com/certificate/earned/67263" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+        <article class="cert">
+          <h3>AI Testing</h3>
+          <p class="issuer">IT Talent Hub</p>
+          <dl>
+            <div><dt>Issued</dt><dd>Nov 2024</dd></div>
+            <div><dt>Credential ID</dt><dd>No credential ID on file</dd></div>
+          </dl>
+        </article>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <div class="further-exhibits">
-      <div class="exhibit-label">Coursework</div>
-      <h3 class="further-title">Further exhibits</h3>
-      <p class="further-lead">Coursework and smaller tools on file. No public repository for these.</p>
-      <div class="note-grid">
-        <article class="note-card wide">
-          <div class="note-id">EX‑007 · Sep 2022 — May 2023</div>
-          <h3>Digital Forensic Investigation (BSc)</h3>
-          <p>First full DFIR case for the Digital Incident Scene Investigation &amp; Analysis module. Collected and preserved evidence under chain-of-custody procedures; examined metadata, logs and artefacts in FTK Imager and FTK Toolkit; rebuilt the incident timeline; wrote the forensic report.</p>
-          <div class="note-org">Middlesex University</div>
+  <section class="block" id="education" aria-labelledby="education-heading">
+    <div class="wrap">
+      <h2 id="education-heading">Education</h2>
+      <div class="edu-grid">
+        <article class="edu">
+          <p class="when">Sep 2026 — Sep 2028 · Placement year</p>
+          <h3>MSc Cybersecurity &amp; Emerging Threats</h3>
+          <p class="school">Middlesex University</p>
+          <p>Postgraduate study in emerging cyber threats, including AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats. Includes a placement year.</p>
         </article>
-        <article class="note-card">
-          <div class="note-id">EX‑008</div>
-          <h3>Bash System Info Menu Tool</h3>
-          <p>Menu-driven Bash script for viewing system information, with a few extra utilities built in.</p>
-          <div class="note-org">Kali Linux</div>
-        </article>
-        <article class="note-card">
-          <div class="note-id">EX‑009</div>
-          <h3>GRC Report on a Hypothetical Organisation</h3>
-          <p>University coursework: a governance, risk and compliance (GRC) report for a hypothetical organisational scenario.</p>
-          <div class="note-org">Middlesex University</div>
-        </article>
-        <article class="note-card">
-          <div class="note-id">EX‑010</div>
-          <h3>MATLAB Encryption and Decryption Tool</h3>
-          <p>MATLAB program that encrypts or decrypts user input depending on the option chosen.</p>
-          <div class="note-org">MATLAB · Cryptography</div>
-        </article>
-        <article class="note-card">
-          <div class="note-id">EX‑011</div>
-          <h3>Python Game: Threading and OOP</h3>
-          <p>First-year university project in Python, focused on multithreading and object-oriented programming.</p>
-          <div class="note-org">Middlesex University</div>
+        <article class="edu">
+          <p class="when">2020 — 2024 · 2:1</p>
+          <h3>BSc Cybersecurity &amp; Digital Forensics</h3>
+          <p class="school">Middlesex University</p>
+          <p>Upper Second-Class Honours (2:1). Included a digital incident scene investigation module (FTK Imager, FTK Toolkit) with a formal forensic report.</p>
         </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- SKILLS / MANIFEST -->
-<section id="skills">
-  <div class="section-inner reveal">
-    <div class="exhibit-label">04 // SKILLS</div>
-    <h2 class="section-title">Skills</h2>
-    <div class="manifest-grid">
-      <div class="manifest">
-        <h4>SOC &amp; Threat Detection</h4>
-        <ul>
-          <li>Burp Suite</li>
-          <li>Kali Linux</li>
-          <li>Metasploit</li>
-          <li>Nmap</li>
-          <li>Wireshark</li>
-          <li>Maltego</li>
-          <li>Splunk</li>
-          <li>KQL</li>
-          <li>FTK Imager</li>
-        </ul>
-      </div>
-      <div class="manifest">
-        <h4>Governance &amp; Frameworks</h4>
-        <ul>
-          <li>ISO 27001</li>
-          <li>NIST CSF</li>
-          <li>NCSC CAF</li>
-          <li>DORA</li>
-          <li>IEC 62443</li>
-          <li>OWASP Top 10</li>
-          <li>OWASP API Security Top 10</li>
-          <li>OWASP Top 10 for LLMs</li>
-        </ul>
-      </div>
-      <div class="manifest">
-        <h4>Development &amp; Scripting</h4>
-        <ul>
-          <li>Python</li>
-          <li>Bash</li>
-          <li>SQL</li>
-          <li>JavaScript</li>
-          <li>HTML</li>
-          <li>Node.js</li>
-          <li>React.js</li>
-          <li>MongoDB</li>
-          <li>Solidity</li>
-        </ul>
-      </div>
-    </div>
-    <div class="training-panel">
-      <h4>Training on file</h4>
-      <div class="training-grid">
+  <section class="block" id="skills" aria-labelledby="skills-heading">
+    <div class="wrap">
+      <h2 id="skills-heading">Skills</h2>
+      <div class="skill-groups">
         <div>
-          <div class="k">Platforms</div>
-          <p><a href="https://tryhackme.com/p/08prathambarot" target="_blank" rel="noopener">TryHackMe — 08prathambarot</a></p>
-          <p>Ranked in the top 30% of TryHackMe users. Rooms include Dead Endpoint (Hard, DFIR and malware analysis), Offensive Security Intro, Web Application Basics, HTTP in Detail, and Linux Fundamentals 1–3.</p>
-          <p><a href="https://profile.hackthebox.com/profile/01a162d7-4b64-7167-b3c1-ba81b749f5f5" target="_blank" rel="noopener">Hack The Box Academy</a></p>
-          <p>Modules include Network Enumeration with Nmap (6 Academy badges).</p>
-        </div>
-        <div>
-          <div class="k">AI Security University</div>
-          <p>Completed courses:</p>
+          <h3>SOC &amp; Threat Detection</h3>
           <ul>
-            <li>Introduction to AI Security</li>
-            <li>LLM Security Fundamentals</li>
-            <li>MCP Security Fundamentals</li>
-            <li>Managing Your Agentic Employees</li>
-            <li>AI Security for Everyone</li>
-            <li>Zero Touch API Governance</li>
+            <li>Burp Suite</li>
+            <li>Kali Linux</li>
+            <li>Metasploit</li>
+            <li>Nmap</li>
+            <li>Wireshark</li>
+            <li>Maltego</li>
+            <li>Splunk</li>
+            <li>KQL</li>
+            <li>FTK Imager</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Governance &amp; Frameworks</h3>
+          <ul>
+            <li>ISO 27001</li>
+            <li>NIST CSF</li>
+            <li>NCSC CAF</li>
+            <li>DORA</li>
+            <li>IEC 62443</li>
+            <li>OWASP Top 10</li>
+            <li>OWASP API Security Top 10</li>
+            <li>OWASP Top 10 for LLMs</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Development &amp; Scripting</h3>
+          <ul>
+            <li>Python</li>
+            <li>Bash</li>
+            <li>SQL</li>
+            <li>JavaScript</li>
+            <li>HTML</li>
+            <li>Node.js</li>
+            <li>React.js</li>
+            <li>MongoDB</li>
+            <li>Solidity</li>
           </ul>
         </div>
       </div>
+      <div class="training">
+        <h3>Training</h3>
+        <div class="training-grid">
+          <div>
+            <h4>Platforms</h4>
+            <p><a href="https://tryhackme.com/p/08prathambarot" target="_blank" rel="noopener">TryHackMe — 08prathambarot<span class="sr-only"> (opens in a new tab)</span></a></p>
+            <p>Ranked in the top 30% of TryHackMe users. Rooms include Dead Endpoint (Hard, DFIR and malware analysis), Offensive Security Intro, Web Application Basics, HTTP in Detail, and Linux Fundamentals 1–3.</p>
+            <p><a href="https://profile.hackthebox.com/profile/01a162d7-4b64-7167-b3c1-ba81b749f5f5" target="_blank" rel="noopener">Hack The Box Academy<span class="sr-only"> (opens in a new tab)</span></a></p>
+            <p>Modules include Network Enumeration with Nmap (6 Academy badges).</p>
+          </div>
+          <div>
+            <h4>AI Security University</h4>
+            <p>Completed courses:</p>
+            <ul>
+              <li>Introduction to AI Security</li>
+              <li>LLM Security Fundamentals</li>
+              <li>MCP Security Fundamentals</li>
+              <li>Managing Your Agentic Employees</li>
+              <li>AI Security for Everyone</li>
+              <li>Zero Touch API Governance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- EDUCATION -->
-<section id="education">
-  <div class="section-inner reveal">
-    <div class="exhibit-label">05 // EDUCATION</div>
-    <h2 class="section-title">Education</h2>
-    <div class="edu-grid">
-      <div class="edu-card">
-        <div class="yr">SEP 2026 — SEP 2028 · PLACEMENT YEAR</div>
-        <h3>MSc Cybersecurity &amp; Emerging Threats</h3>
-        <div class="school">Middlesex University</div>
-        <p class="edu-note">Postgraduate study in emerging cyber threats, including AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats. Includes a placement year.</p>
-      </div>
-      <div class="edu-card">
-        <div class="yr">2020 — 2024 · 2:1</div>
-        <h3>BSc Cybersecurity &amp; Digital Forensics</h3>
-        <div class="school">Middlesex University</div>
-        <p class="edu-note">Upper Second-Class Honours (2:1). Included a digital incident scene investigation module (FTK Imager, FTK Toolkit) with a formal forensic report.</p>
+  <section class="block contact" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap">
+      <h2 id="contact-heading">Contact</h2>
+      <p>Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:08prathambarot@gmail.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/prathambrahmbhatt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn" href="https://github.com/pro4501" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CERTIFICATES -->
-<section id="certificates">
-  <div class="section-inner reveal">
-    <div class="exhibit-label">06 // CERTIFICATES</div>
-    <h2 class="section-title">Certificates</h2>
-    <div class="cert-grid">
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Dec 2026</div>
-        <h3>AI Security for Everyone</h3>
-        <div class="cert-meta">
-          <div>Issuer · AI Security University</div>
-          <div>Issued · Dec 2026</div>
-          <div class="id">Credential ID · 937791be-8159-4bfd-aa54-b9c9a099368e</div>
-        </div>
-        <a class="verify" href="https://aisec.university/verify/937791be-8159-4bfd-aa54-b9c9a099368e" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Dec 2026</div>
-        <h3>Managing Your Agentic Employees</h3>
-        <div class="cert-meta">
-          <div>Issuer · AI Security University</div>
-          <div>Issued · Dec 2026</div>
-          <div class="id">Credential ID · 137cec2c-483d-4509-864c-07d2b5c0862b</div>
-        </div>
-        <a class="verify" href="https://aisec.university/verify/137cec2c-483d-4509-864c-07d2b5c0862b" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Nov 2026</div>
-        <h3>HookLink Web Range</h3>
-        <div class="cert-meta">
-          <div>Issuer · WebVerse Pro</div>
-          <div>Certificate of Completion</div>
-          <div>Issued · 30 Nov 2026</div>
-          <div>Signed · Leighlin Ramsay</div>
-          <div class="id">Credential ID · 7AF236B3</div>
-        </div>
-        <a class="verify" href="#hooklink">See exhibit</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Oct 2026</div>
-        <h3>LLM Security Fundamentals</h3>
-        <div class="cert-meta">
-          <div>Issuer · AI Security University</div>
-          <div>Issued · Oct 2026</div>
-          <div class="id">Credential ID · a288406f-b623-4b7f-9b22-6dd67968de29</div>
-        </div>
-        <a class="verify" href="https://aisec.university/verify/a288406f-b623-4b7f-9b22-6dd67968de29" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Oct 2026</div>
-        <h3>Introduction to AI Security</h3>
-        <div class="cert-meta">
-          <div>Issuer · AI Security University</div>
-          <div>Issued · Oct 2026</div>
-          <div class="id">Credential ID · a301d21a-6505-40c9-90b5-e8231c23baed</div>
-        </div>
-        <a class="verify" href="https://aisec.university/verify/a301d21a-6505-40c9-90b5-e8231c23baed" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Oct 2026</div>
-        <h3>Zero Touch API Governance</h3>
-        <div class="cert-meta">
-          <div>Issuer · AI Security University</div>
-          <div>Issued · Oct 2026</div>
-          <div class="id">Credential ID · f5623241-e124-40ea-a5bb-8ffc43da27f1</div>
-        </div>
-        <a class="verify" href="https://aisec.university/verify/f5623241-e124-40ea-a5bb-8ffc43da27f1" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Jul 2026</div>
-        <h3>Virustotal Fundamentals</h3>
-        <div class="cert-meta">
-          <div>Issuer · KC7 Foundation</div>
-          <div>Issued · Jul 2026</div>
-          <div class="id">Credential ID · 73769</div>
-        </div>
-        <a class="verify" href="https://kc7cyber.com/certificate/earned/73769" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Jul 2026</div>
-        <h3>MCP Security Fundamentals</h3>
-        <div class="cert-meta">
-          <div>Issuer · AI Security University</div>
-          <div>Issued · Jul 2026</div>
-          <div class="id">Credential ID · ae0cbcf6-a355-4078-b98f-6a5d1fedb1b9</div>
-        </div>
-        <a class="verify" href="https://aisec.university/verify/ae0cbcf6-a355-4078-b98f-6a5d1fedb1b9" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Jul 2026</div>
-        <h3>Jojo's Hospital</h3>
-        <div class="cert-meta">
-          <div>Issuer · KC7 Foundation</div>
-          <div>Issued · Jul 2026</div>
-          <div class="id">Credential ID · 68430</div>
-        </div>
-        <a class="verify" href="https://kc7cyber.com/certificate/earned/68430" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Jul 2026</div>
-        <h3>Valdorian Times</h3>
-        <div class="cert-meta">
-          <div>Issuer · KC7 Foundation</div>
-          <div>Issued · Jul 2026</div>
-          <div class="id">Credential ID · 67455</div>
-        </div>
-        <a class="verify" href="https://kc7cyber.com/certificate/earned/67455" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Jun 2026</div>
-        <h3>Rap Beef</h3>
-        <div class="cert-meta">
-          <div>Issuer · KC7 Foundation</div>
-          <div>Issued · Jun 2026</div>
-          <div class="id">Credential ID · 67263</div>
-        </div>
-        <a class="verify" href="https://kc7cyber.com/certificate/earned/67263" target="_blank" rel="noopener">Verify</a>
-      </article>
-      <article class="cert-tag">
-        <div class="tag-hole" aria-hidden="true"></div>
-        <div class="tag-kicker">Evidence tag · Nov 2024</div>
-        <h3>AI Testing</h3>
-        <div class="cert-meta">
-          <div>Issuer · IT Talent Hub</div>
-          <div>Issued · Nov 2024</div>
-          <div>No credential ID on file</div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- COMMENDATIONS -->
-<section id="commendations">
-  <div class="section-inner reveal">
-    <div class="exhibit-label">07 // COMMENDATIONS</div>
-    <h2 class="section-title">Commendations</h2>
-    <div class="commend-stack">
-    <article class="commend-card">
-      <div>
-        <div class="yr">NOV 2026 · OWASP LONDON CHAPTER</div>
-        <h3>2nd Place – OWASP London CTF</h3>
-        <p>Placed 2nd, solo, in the OWASP London Chapter Capture the Flag, sponsored by Bugcrowd and TryHackMe. Prizes included a LEGO Star Wars set, a 6-month TryHackMe voucher and an OWASP badge from an OWASP San Francisco chapter.</p>
-      </div>
-      <div class="honor-stamp" aria-hidden="true">
-        <span class="place">2ND</span>
-        <span class="place-label">PLACE</span>
-        <span class="org">OWASP LONDON</span>
-      </div>
-    </article>
-    <article class="commend-card">
-      <div>
-        <div class="yr">OCT 2026 · BUGCROWD VDP</div>
-        <h3>Responsible disclosure: Settle (Bugcrowd VDP), October 2026</h3>
-        <p>Two valid security issues reported to Settle through their vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid.</p>
-        <blockquote class="commend-quote">
-          <p>&ldquo;This confirms that pratham4501 responsibly reported two valid security issues to Settle through our vulnerability disclosure program on Bugcrowd in October 2026, and we accepted both. The reports were clear and easy to act on.&rdquo;</p>
-          <cite>&mdash; Shane, Settle</cite>
-        </blockquote>
-        <a class="commend-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7523067947192406016/" target="_blank" rel="noopener">Read the LinkedIn post</a>
-      </div>
-      <figure class="commend-shot">
-        <img src="images/settle-acknowledgement.jpg" width="640" height="681" loading="lazy" alt="Acknowledgement from Settle on Bugcrowd confirming two valid security reports">
-      </figure>
-    </article>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-inner reveal">
-    <div class="exhibit-label">08 // CONTACT</div>
-    <h2>Contact</h2>
-    <p>Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK. The case is active.</p>
-    <div class="contact-links">
-      <a class="btn primary" href="mailto:08prathambarot@gmail.com" target="_blank" rel="noopener">Email Me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/prathambrahmbhatt/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/pro4501" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
-  <div>© 2026 PRATHAM — FILE CLOSED ON REQUEST ONLY</div>
-  <div>WEMBLEY, LONDON · OPEN TO JUNIOR PENTEST · SECURITY CONSULTANT · SOC · GRC · UK</div>
+  <div class="wrap footer-inner">
+    <p>© 2026 Pratham Brahmbhatt</p>
+    <p>Wembley, London</p>
+  </div>
 </footer>
-<a class="to-top" href="#top">Top</a>
 
 <script>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  var header = document.querySelector('.site-header');
+  function syncHeaderOffset() {
+    if (!header) return;
+    var h = Math.ceil(header.getBoundingClientRect().height) + 16;
+    document.documentElement.style.setProperty('--header-offset', h + 'px');
+  }
+  syncHeaderOffset();
+  window.addEventListener('resize', syncHeaderOffset);
 
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  if(reduceMotion){
-    revealEls.forEach(el=> el.classList.add('in'));
-  } else {
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
-    revealEls.forEach(el=> io.observe(el));
-  }
+  var nav = document.getElementById('site-nav');
+  if (!nav) return;
 
-  // Tab nav — click to scroll; close the mobile menu after a choice
-  const tabs = document.querySelectorAll('.tab');
-  const tabList = document.getElementById('tabs');
-  const navToggle = document.querySelector('.nav-toggle');
-  function closeMenu(){
-    if(!tabList || !navToggle) return;
-    tabList.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-  }
-  if(navToggle && tabList){
-    navToggle.addEventListener('click', ()=>{
-      const open = tabList.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  }
-  tabs.forEach(tab=>{
-    tab.addEventListener('click', ()=>{
-      const target = document.getElementById(tab.dataset.target);
-      if(target){
-        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-      }
-      closeMenu();
-    });
+  var links = nav.querySelectorAll('a[href^="#"]');
+  var sections = [];
+  links.forEach(function (link) {
+    var section = document.querySelector(link.getAttribute('href'));
+    if (section) sections.push(section);
   });
+  if (!('IntersectionObserver' in window)) return;
 
-  // Active tab tracking on scroll
-  const sections = ['profile','experience','projects','skills','education','certificates','commendations','contact']
-    .map(id=>document.getElementById(id)).filter(Boolean);
-  const navIO = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      const id = e.target.id;
-      const tab = document.querySelector('.tab[data-target="'+id+'"]');
-      if(!tab) return;
-      if(e.isIntersecting){
-        tabs.forEach(t=>t.classList.remove('active'));
-        tab.classList.add('active');
-      }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = '#' + entry.target.id;
+      links.forEach(function (link) {
+        var active = link.getAttribute('href') === id;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
     });
-  }, { threshold: 0.15, rootMargin: '-20% 0px -55% 0px' });
-  sections.forEach(s=> navIO.observe(s));
+  }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
 
-  const toTop = document.querySelector('.to-top');
-  if(toTop){
-    const onScroll = ()=> toTop.classList.toggle('show', window.scrollY > 480);
-    window.addEventListener('scroll', onScroll, { passive:true });
-    onScroll();
-  }
+  sections.forEach(function (section) { observer.observe(section); });
+})();
 </script>
-
 </body>
 </html>
