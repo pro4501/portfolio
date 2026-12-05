@@ -3,7 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Pratham Brahmbhatt is a London-based penetration tester and security analyst. BSc Cybersecurity & Digital Forensics (2:1); MSc Cybersecurity & Emerging Threats underway.">
+<meta name="description" content="London-based penetration tester and security analyst. 12 certifications, 4 red-team engagements, OWASP London CTF 2nd place. Open to penetration testing, SOC and AI/LLM security roles.">
+<link rel="canonical" href="https://pro4501.github.io/portfolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Pratham Brahmbhatt — Penetration Tester &amp; Security Analyst">
+<meta property="og:description" content="London-based penetration tester and security analyst. 12 certifications, 4 red-team engagements, OWASP London CTF 2nd place. Open to penetration testing, SOC and AI/LLM security roles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pro4501.github.io/portfolio/">
+<meta property="og:image" content="https://pro4501.github.io/portfolio/images/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Terminal card for Pratham Brahmbhatt, penetration tester and security analyst in London, open to roles.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pratham Brahmbhatt — Penetration Tester &amp; Security Analyst">
+<meta name="twitter:description" content="London-based penetration tester and security analyst. 12 certifications, 4 red-team engagements, OWASP London CTF 2nd place. Open to penetration testing, SOC and AI/LLM security roles.">
+<meta name="twitter:image" content="https://pro4501.github.io/portfolio/images/og.png">
+<meta name="twitter:image:alt" content="Terminal card for Pratham Brahmbhatt, penetration tester and security analyst in London, open to roles.">
 <meta name="theme-color" content="#0d1117">
 <meta name="color-scheme" content="dark">
 <title>Pratham Brahmbhatt — Penetration Tester &amp; Security Analyst</title>
@@ -396,7 +412,7 @@
     overflow: hidden;
     min-width: 0;
   }
-  .card:hover, .cert:hover, .note:hover, .edu:hover { border-color: rgba(63, 185, 80, 0.55); }
+  .card:hover, .cert:hover, .note:hover, .edu:hover, .write:hover, .platform:hover { border-color: rgba(63, 185, 80, 0.55); }
   .card figure { margin: 0; min-width: 0; }
   .media {
     background: var(--soft);
@@ -598,7 +614,8 @@
     line-height: 1.45;
     color: var(--muted);
   }
-  .cert-lightbox-close {
+  .cert-lightbox-close,
+  .dialog-close {
     appearance: none;
     flex: 0 0 auto;
     min-height: 2.75rem;
@@ -612,7 +629,8 @@
     line-height: 1;
     cursor: pointer;
   }
-  .cert-lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+  .cert-lightbox-close:hover,
+  .dialog-close:hover { border-color: var(--accent); color: var(--accent); }
   .cert-lightbox-dialog img {
     width: auto;
     height: auto;
@@ -626,7 +644,9 @@
     border-radius: 6px;
   }
   html.cert-lightbox-open,
-  html.cert-lightbox-open body { overflow: hidden; }
+  html.cert-lightbox-open body,
+  html.help-open,
+  html.help-open body { overflow: hidden; }
 
   .edu-grid { display: grid; gap: 0.75rem; }
   .edu {
@@ -684,8 +704,7 @@
   .training ul { margin-top: 0.45rem; }
   @media (min-width: 800px) { .training-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
 
-  .contact p { max-width: 52ch; margin-bottom: 1.25rem; }
-  .contact .actions { margin-top: 0; }
+  .contact p { max-width: 62ch; }
 
   footer {
     border-top: 1px solid var(--line);
@@ -700,6 +719,338 @@
     justify-content: space-between;
   }
 
+
+  .btn { font-family: inherit; cursor: pointer; }
+  button.btn { line-height: 1.2; }
+
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    z-index: 60;
+    pointer-events: none;
+    background: transparent;
+  }
+  .scroll-progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    padding: 0.28rem 0.65rem 0.28rem 0.5rem;
+    border: 1px solid rgba(63, 185, 80, 0.4);
+    border-radius: 999px;
+    background: rgba(63, 185, 80, 0.08);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .status-mark { color: var(--accent); }
+
+  .proof-wrap { margin-top: clamp(1.75rem, 4vw, 2.6rem); }
+  .proof {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+  .proof li {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.85rem 0.9rem 0.8rem;
+    min-width: 0;
+  }
+  .proof-value {
+    display: block;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .proof-label {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+  @media (max-width: 899px) {
+    .proof li:last-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 900px) {
+    .proof { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+
+  .case { display: grid; gap: 0.8rem; }
+  .case > div { min-width: 0; }
+  .case dt {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.18rem;
+  }
+  .case dd { font-size: 0.975rem; }
+  .case dd p + p { margin-top: 0.55rem; }
+  .case .steps { margin-top: 0.45rem; margin-bottom: 0; }
+  .case .tags { margin-top: 0.35rem; }
+  .case .lesson { margin-top: 0.65rem; }
+
+  .writes { list-style: none; display: grid; gap: 0.75rem; }
+  .write {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.1rem 1.05rem;
+    min-width: 0;
+  }
+  .write-path {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    overflow-wrap: anywhere;
+  }
+  .write h3 { font-size: 1.08rem; margin-bottom: 0.35rem; }
+  .write h3 a { color: var(--ink); }
+  .write h3 a:hover { color: var(--accent); }
+  .write > p { color: var(--muted); font-size: 0.975rem; max-width: var(--measure); }
+
+  .cert-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: -0.65rem 0 1.15rem;
+  }
+  .cert-tab {
+    appearance: none;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .cert-tab[aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .cert-tab .tab-count {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    margin-left: 0.3rem;
+  }
+  .cert[hidden] { display: none !important; }
+
+  .platform-grid { display: grid; gap: 0.75rem; }
+  .platform {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.05rem 1.1rem 1.15rem;
+    min-width: 0;
+  }
+  .platform h4 { font-size: 1.05rem; }
+  .handle {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .platform-stat {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin: 0.45rem 0 0.55rem;
+  }
+  .platform p { font-size: 0.975rem; max-width: 62ch; }
+  .platform .actions { margin-top: 0.95rem; }
+  .ai-courses { margin-top: 1.6rem; }
+  .ai-courses > p { margin-bottom: 0.35rem; }
+  @media (min-width: 800px) {
+    .platform-grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  }
+
+  .hire { display: grid; gap: 1.5rem; align-items: start; }
+  .role-list { list-style: none; margin: 0.9rem 0 0.85rem; }
+  .role-list li {
+    position: relative;
+    padding: 0.18rem 0 0.18rem 1.05rem;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+  }
+  .role-list li::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .contact .also { color: var(--muted); max-width: 62ch; margin-top: 0.75rem; }
+  .email-line {
+    margin-top: 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+  }
+  .contact h2 { margin-bottom: 0.85rem; }
+  .contact .actions { margin-top: 1rem; }
+  .platform p + p { margin-top: 0.45rem; }
+  @media (min-width: 900px) {
+    .hire { grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.9fr); gap: 2rem; align-items: center; }
+  }
+
+  kbd {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0.05rem 0.35rem;
+    color: var(--ink);
+    background: var(--soft);
+  }
+  .footer-help {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0.35rem 0;
+    min-height: 2.75rem;
+    color: var(--muted);
+    font: inherit;
+    font-size: inherit;
+    cursor: pointer;
+  }
+  .footer-help:hover { color: var(--accent); }
+  .footer-help kbd { margin-left: 0.35rem; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    z-index: 230;
+    max-width: min(28rem, calc(100% - 2rem));
+    transform: translateX(-50%);
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .toast.is-on { opacity: 1; }
+
+  .help {
+    position: fixed;
+    inset: 0;
+    z-index: 210;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+  }
+  .help[hidden] { display: none; }
+  .help-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 9, 13, 0.94);
+  }
+  .help-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(520px, 100%);
+    max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 0.9rem 1rem 1.1rem;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  }
+  .help-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+  .help-dialog h2 {
+    font-size: 1.15rem;
+    margin: 0 0 0.75rem;
+  }
+  .help-list {
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .help-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.95rem;
+  }
+  .help-list kbd { flex: 0 0 auto; min-width: 1.7rem; text-align: center; }
+  @media (min-width: 560px) {
+    .help-list { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media print {
+    :root {
+      --bg: #fff;
+      --surface: #fff;
+      --ink: #1a1a1a;
+      --muted: #333;
+      --line: #ccc;
+      --line-strong: #bbb;
+      --accent: #0d6b2c;
+      --amber: #8a5a00;
+      --soft: #fff;
+      --on-accent: #04210c;
+    }
+    body { background: #fff; color: #1a1a1a; }
+    body::before,
+    .scroll-progress,
+    .toast,
+    .help,
+    .cursor,
+    .term,
+    .cert-filters,
+    .site-nav { display: none !important; }
+    .site-header { position: static; background: #fff; }
+    .cert[hidden] { display: flex !important; }
+    a { color: #0d6b2c; }
+    .btn, .btn-primary { background: #fff; color: #1a1a1a; border-color: #333; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -711,6 +1062,7 @@
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -720,6 +1072,7 @@
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#writeups">Write-ups</a>
       <a href="#achievements">Achievements</a>
       <a href="#certifications">Certifications</a>
       <a href="#education">Education</a>
@@ -736,13 +1089,14 @@
         <p class="cmd" aria-hidden="true"><span class="ps1">$</span>whoami</p>
         <h1 id="name">Pratham Brahmbhatt</h1>
         <p class="role">Penetration Tester &amp; Security Analyst</p>
+        <p class="status"><span class="status-mark" aria-hidden="true">[+]</span> open to roles</p>
         <p class="summary">BSc Cybersecurity &amp; Digital Forensics (2:1), with an MSc in Cybersecurity &amp; Emerging Threats underway (Sep 2026 – Sep 2028, including a placement year), covering AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats. The work covers authorised testing, agentic SOC automation, and on-chain evidence integrity.</p>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:08prathambarot@gmail.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/prathambrahmbhatt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn" href="https://github.com/pro4501" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
-        <p class="availability">London, UK. Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK.</p>
+        <p class="availability">London-based. Open to penetration testing, SOC analyst and AI/LLM security roles, including a placement or internship, and full time from September 2027.</p>
       </div>
       <aside class="term" aria-hidden="true">
         <div class="term-bar">
@@ -756,9 +1110,43 @@
           <p class="line gap"></p>
           <p class="line"><span class="ps1">$</span> <span class="type" data-text="cat focus.txt">cat focus.txt</span></p>
           <p class="line out"><span class="type" data-text="Penetration Testing · SOC Analysis · GRC">Penetration Testing · SOC Analysis · GRC</span></p>
-          <p class="line out"><span class="type" data-text="London, UK">London, UK</span><span class="cursor"></span></p>
+          <p class="line out"><span class="type" data-text="London, UK">London, UK</span></p>
+          <p class="line gap"></p>
+          <p class="line"><span class="ps1">$</span> <span class="type" data-text="cat status.txt">cat status.txt</span></p>
+          <p class="line out"><span class="type" data-text="[+] open to roles">[+] open to roles</span><span class="cursor"></span></p>
         </div>
       </aside>
+    </div>
+
+    <div class="wrap proof-wrap">
+      <p class="cmd" aria-hidden="true"><span class="ps1">$</span>cat proof.txt</p>
+      <ul class="proof" aria-label="Selected results">
+        <li>
+          <span class="proof-value" data-count="12" aria-hidden="true">12</span>
+          <span class="proof-label" aria-hidden="true">certifications</span>
+          <span class="sr-only">12 certifications</span>
+        </li>
+        <li>
+          <span class="proof-value" data-count="4" aria-hidden="true">4</span>
+          <span class="proof-label" aria-hidden="true">red-team engagements</span>
+          <span class="sr-only">4 red-team engagements</span>
+        </li>
+        <li>
+          <span class="proof-value" data-count="2" data-format="ordinal" aria-hidden="true">2nd</span>
+          <span class="proof-label" aria-hidden="true">OWASP London CTF</span>
+          <span class="sr-only">2nd place, OWASP London CTF</span>
+        </li>
+        <li>
+          <span class="proof-value" data-count="2" aria-hidden="true">2</span>
+          <span class="proof-label" aria-hidden="true">valid bug bounty reports</span>
+          <span class="sr-only">2 valid bug bounty reports</span>
+        </li>
+        <li>
+          <span class="proof-value" aria-hidden="true">Top 30%</span>
+          <span class="proof-label" aria-hidden="true">TryHackMe</span>
+          <span class="sr-only">TryHackMe top 30%</span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -770,7 +1158,7 @@
         <div class="about-copy">
           <p>I'm a <strong>London-based cybersecurity graduate</strong> with a BSc (2:1) in Cybersecurity &amp; Digital Forensics and an MSc in Cybersecurity &amp; Emerging Threats at Middlesex University (Sep 2026 – Sep 2028, including a placement year). The postgraduate work covers emerging cyber threats, including AI-enabled attacks, LLM and agent security, supply-chain compromise and cloud-native threats. The degree work paired offensive and defensive fundamentals with forensic chain of custody, integrity, and audit trails — the same habits show up in the tools I build.</p>
           <p>I find the way in, then write the finding so the client's SOC knows how to catch it. Every finding is mapped to a detection and a fix.</p>
-          <p>I work with frameworks such as <strong>ISO 27001, NIST CSF, NCSC CAF, DORA and IEC 62443</strong> through labs, authorised engagements and coursework. Recent security work includes three authorised red-team engagements, triaged findings on a vulnerability disclosure programme, and AI-related project work. Four years leading a busy hospitality team also means I can explain a finding in plain language.</p>
+          <p>I work with frameworks such as <strong>ISO 27001, NIST CSF, NCSC CAF, DORA and IEC 62443</strong> through labs, authorised engagements and coursework. Recent security work includes four authorised red-team engagements, triaged findings on a vulnerability disclosure programme, and AI-related project work. Four years leading a busy hospitality team also means I can explain a finding in plain language.</p>
         </div>
         <dl class="facts">
           <div>
@@ -783,7 +1171,7 @@
           </div>
           <div>
             <dt>Currently</dt>
-            <dd>Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK</dd>
+            <dd>Penetration testing, SOC analyst and AI/LLM security. A placement or internship, and full time from September 2027. Also open to junior penetration tester, security consultant and GRC roles in the UK.</dd>
           </div>
         </dl>
       </div>
@@ -810,7 +1198,7 @@
           <p class="when">Jul 2026 — Aug 2026</p>
           <h3>Penetration Testing / Red Team Intern</h3>
           <p class="org">Rynex Security</p>
-          <p>Completed three authorised engagements within agreed scope: a public-facing website, a Metasploitable target, and an operating-system dump supplied by Rynex. Assessed the website for exploitable weaknesses, validated vulnerable services on the Metasploitable host in a controlled environment, and analysed the OS dump for post-exploitation and forensic artefacts.</p>
+          <p>Completed four authorised engagements within agreed scope, including a public-facing website, a Metasploitable target, and an operating-system dump supplied by Rynex. Assessed the website for exploitable weaknesses, validated vulnerable services on the Metasploitable host in a controlled environment, and analysed the OS dump for post-exploitation and forensic artefacts.</p>
           <ul class="tags">
             <li>Authorised Testing</li>
             <li>Metasploitable</li>
@@ -822,7 +1210,7 @@
           <p class="when">Ongoing · Settle VDP Oct 2026</p>
           <h3>Security Researcher</h3>
           <p class="org">Bugcrowd · handle pratham4501</p>
-          <p>On the Settle vulnerability disclosure programme, manually tested a live web application within the programme's scope and rules. Responsibly reported two valid security issues through Settle's vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid, with a written acknowledgement from Settle.</p>
+          <p>On the Settle vulnerability disclosure programme, manually tested a live web application within the programme's scope and rules. Responsibly reported two valid security issues through Settle's vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid (P4), with a written acknowledgement from Settle.</p>
           <ul class="tags">
             <li>Vulnerability Disclosure</li>
             <li>Responsible Disclosure</li>
@@ -863,19 +1251,39 @@
             </figure>
             <div class="card-body">
               <h3>Multi-Agent SOC Analyst Platform</h3>
-              <p>A desktop tool (Python, SQLite, PySide6) that routes each alert through four cooperating agents — Analyst, Threat Hunter, Risk Assessment and Incident Handler. Response actions run only after human approval, and every action is written to an audit log.</p>
-              <ol class="steps">
-                <li>SOC Analyst Agent — initial triage</li>
-                <li>Threat Hunter Agent</li>
-                <li>Risk Assessment Agent</li>
-                <li>Incident Handler Agent — response only after human approval</li>
-              </ol>
-              <ul class="tags">
-                <li>Python</li>
-                <li>PySide6</li>
-                <li>SQLite</li>
-                <li>Agentic AI</li>
-              </ul>
+              <dl class="case">
+                <div>
+                  <dt>Problem</dt>
+                  <dd>Response actions need human approval, and every action needs an audit log.</dd>
+                </div>
+                <div>
+                  <dt>Approach</dt>
+                  <dd>
+                    <p>A desktop tool routes each alert through four cooperating agents.</p>
+                    <ol class="steps">
+                      <li>SOC Analyst Agent — initial triage</li>
+                      <li>Threat Hunter Agent</li>
+                      <li>Risk Assessment Agent</li>
+                      <li>Incident Handler Agent — response only after human approval</li>
+                    </ol>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Tools</dt>
+                  <dd>
+                    <ul class="tags">
+                      <li>Python</li>
+                      <li>PySide6</li>
+                      <li>SQLite</li>
+                      <li>Agentic AI</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Outcome</dt>
+                  <dd>Response actions run only after human approval, and every action is written to an audit log. The still is <code>python main.py --demo</code>.</dd>
+                </div>
+              </dl>
               <p class="card-links"><a href="https://github.com/pro4501/soc-alert-triage" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
           </div>
@@ -890,12 +1298,30 @@
           </figure>
           <div class="card-body">
             <h3>Chain of Custody Management System</h3>
-            <p>An Ethereum DApp built in Solidity for tamper-evident evidence tracking — on-chain access control and cryptographic hashing bring forensic chain-of-custody principles on-chain.</p>
-            <ul class="tags">
-              <li>Solidity</li>
-              <li>Ethereum</li>
-              <li>Cryptographic Hashing</li>
-            </ul>
+            <dl class="case">
+              <div>
+                <dt>Problem</dt>
+                <dd>Evidence tracking that stays tamper-evident.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>An Ethereum DApp. On-chain access control and cryptographic hashing bring forensic chain-of-custody principles on-chain.</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  <ul class="tags">
+                    <li>Solidity</li>
+                    <li>Ethereum</li>
+                    <li>Cryptographic Hashing</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>Tamper-evident evidence tracking on Ethereum.</dd>
+              </div>
+            </dl>
             <p class="card-links"><a href="https://github.com/pro4501/chain-of-custody" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
           </div>
         </article>
@@ -909,12 +1335,30 @@
           </figure>
           <div class="card-body">
             <h3>KC7 Threat Hunting Investigations</h3>
-            <p>Completed the "Rap Beef" and "Valdorian Times" investigation scenarios — hunting through synthetic network and log data using KQL in Azure Data Explorer to trace attacker activity end to end.</p>
-            <ul class="tags">
-              <li>KQL</li>
-              <li>Azure Data Explorer</li>
-              <li>Threat Hunting</li>
-            </ul>
+            <dl class="case">
+              <div>
+                <dt>Problem</dt>
+                <dd>Trace attacker activity through synthetic network and log data.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Hunted the "Rap Beef" and "Valdorian Times" scenarios with KQL in Azure Data Explorer, end to end.</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  <ul class="tags">
+                    <li>KQL</li>
+                    <li>Azure Data Explorer</li>
+                    <li>Threat Hunting</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>Both investigation scenarios completed, with attacker activity traced end to end.</dd>
+              </div>
+            </dl>
           </div>
         </article>
 
@@ -927,12 +1371,30 @@
           </figure>
           <div class="card-body">
             <h3>Hospitality Staff Training Portal</h3>
-            <p>A full-stack web app supporting staff onboarding and training in a hospitality setting — proof that the same systems thinking applies well outside of pure security work.</p>
-            <ul class="tags">
-              <li>React.js</li>
-              <li>Node.js</li>
-              <li>MongoDB</li>
-            </ul>
+            <dl class="case">
+              <div>
+                <dt>Problem</dt>
+                <dd>Staff onboarding and training in a hospitality setting.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>A full-stack web app for that workflow.</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  <ul class="tags">
+                    <li>React.js</li>
+                    <li>Node.js</li>
+                    <li>MongoDB</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>A portal for onboarding and training. The same systems thinking, outside pure security work.</dd>
+              </div>
+            </dl>
           </div>
         </article>
 
@@ -945,12 +1407,30 @@
           </figure>
           <div class="card-body">
             <h3>Nmap Practice Range</h3>
-            <p>A browser-based simulated Kali terminal and network for safe Nmap practice. It models scan types, version and script scans, OS detection and firewall filtering, with 25 lab challenges and a quiz.</p>
-            <ul class="tags">
-              <li>HTML</li>
-              <li>JavaScript</li>
-              <li>Nmap</li>
-            </ul>
+            <dl class="case">
+              <div>
+                <dt>Problem</dt>
+                <dd>Nmap practice that does not send packets to a real network.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>A browser-based simulated Kali terminal and network. It models scan types, version and script scans, OS detection and firewall filtering.</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  <ul class="tags">
+                    <li>HTML</li>
+                    <li>JavaScript</li>
+                    <li>Nmap</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>25 lab challenges and a quiz.</dd>
+              </div>
+            </dl>
             <p class="card-links">
               <a href="https://github.com/pro4501/nmap-practice-range" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a>
               <a href="https://pro4501.github.io/nmap-practice-range/" target="_blank" rel="noopener">Live demo<span class="sr-only"> (opens in a new tab)</span></a>
@@ -967,12 +1447,30 @@
           </figure>
           <div class="card-body">
             <h3>Pro-Test</h3>
-            <p>Python web-application scanner. It crawls a target, reads responses, can run active checks, and writes a report. The still is the repository's own passive scan of its localhost demo. Active checks stay off unless you opt in. Only scan an application you own or have written permission to test.</p>
-            <ul class="tags">
-              <li>Python</li>
-              <li>Web testing</li>
-              <li>Authorised scanning</li>
-            </ul>
+            <dl class="case">
+              <div>
+                <dt>Problem</dt>
+                <dd>A web-application scanner for an application you own or have written permission to test.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>It crawls a target, reads responses, can run active checks, and writes a report. Active checks stay off unless you opt in.</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  <ul class="tags">
+                    <li>Python</li>
+                    <li>Web testing</li>
+                    <li>Authorised scanning</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>The still is the repository's own passive scan of its localhost demo.</dd>
+              </div>
+            </dl>
             <p class="card-links"><a href="https://github.com/pro4501/pro-test" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
           </div>
         </article>
@@ -986,12 +1484,30 @@
           </figure>
           <div class="card-body">
             <h3>PwnLab: Init</h3>
-            <p>Educational lab write-up for PwnLab: Init, a deliberately vulnerable VulnHub virtual machine. Testing stayed on my own machine, inside an isolated VirtualBox lab. Black-box boot-to-root on that VM: seven findings, from an unauthenticated start to root. The screenshot is the recon scan from the public write-up.</p>
-            <ul class="tags">
-              <li>VulnHub</li>
-              <li>Educational lab</li>
-              <li>Reporting</li>
-            </ul>
+            <dl class="case">
+              <div>
+                <dt>Problem</dt>
+                <dd>Write up a black-box boot-to-root on a deliberately vulnerable training VM.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Educational lab write-up for PwnLab: Init, a VulnHub virtual machine. Testing stayed on my own machine, inside an isolated VirtualBox lab.</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  <ul class="tags">
+                    <li>VulnHub</li>
+                    <li>Educational lab</li>
+                    <li>Reporting</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>Seven findings, from an unauthenticated start to root. The screenshot is the recon scan from the public write-up.</dd>
+              </div>
+            </dl>
             <p class="card-links"><a href="https://github.com/pro4501/writeups/tree/main/pwnlab-init" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
           </div>
         </article>
@@ -1005,12 +1521,30 @@
           </figure>
           <div class="card-body">
             <h3>ForensicFlow AI</h3>
-            <p>Browser tool for digital investigations. Upload forensic files or archives, read logs, captures and structured data, and build a timeline. The still is the app's own upload screen.</p>
-            <ul class="tags">
-              <li>React</li>
-              <li>Digital forensics</li>
-              <li>Timeline</li>
-            </ul>
+            <dl class="case">
+              <div>
+                <dt>Problem</dt>
+                <dd>Read forensic files in the browser and build a timeline.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Upload forensic files or archives, then read logs, captures and structured data.</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  <ul class="tags">
+                    <li>React</li>
+                    <li>Digital forensics</li>
+                    <li>Timeline</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>A timeline from the uploaded files. The still is the app's upload screen.</dd>
+              </div>
+            </dl>
             <p class="card-links"><a href="https://github.com/pro4501/forensicflow-ai" target="_blank" rel="noopener">Repository<span class="sr-only"> (opens in a new tab)</span></a></p>
           </div>
         </article>
@@ -1025,13 +1559,33 @@
             </figure>
             <div class="card-body">
               <h3>HookLink Web Range</h3>
-              <p>An authorised WebVerse Labs Pro web-app range: a mock dating-app platform. All testing stayed inside that lab. Cleared 7/7 flags and the full chain in about an hour, from an anonymous visitor to root on the moderation server. The gaps were small access-control misses stacked together: sequential IDs exposing profiles, a forgot-password flow that returned the reset link, a profile update that allowed setting the role to moderator, and a staff export tool that ran the typed input.</p>
-              <p class="lesson">Authorization is a check on every object and every request, not one check at the front door.</p>
-              <ul class="tags">
-                <li>Authorised Lab</li>
-                <li>Web App</li>
-                <li>Access Control</li>
-              </ul>
+              <dl class="case">
+                <div>
+                  <dt>Problem</dt>
+                  <dd>Small access-control misses on an authorised web-app range, stacked together.</dd>
+                </div>
+                <div>
+                  <dt>Approach</dt>
+                  <dd>All testing stayed inside the WebVerse Labs Pro lab, a mock dating-app platform. The gaps were sequential IDs exposing profiles, a forgot-password flow that returned the reset link, a profile update that allowed setting the role to moderator, and a staff export tool that ran the typed input.</dd>
+                </div>
+                <div>
+                  <dt>Tools</dt>
+                  <dd>
+                    <ul class="tags">
+                      <li>Authorised Lab</li>
+                      <li>Web App</li>
+                      <li>Access Control</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Outcome</dt>
+                  <dd>
+                    <p>Cleared 7/7 flags and the full chain in about an hour, from an anonymous visitor to root on the moderation server. Certificate ID 7AF236B3.</p>
+                    <p class="lesson">Authorization is a check on every object and every request, not one check at the front door.</p>
+                  </dd>
+                </div>
+              </dl>
               <p class="card-links">
                 <a href="files/HookLink-Security-Assessment-Report-Public.pdf" target="_blank" rel="noopener">Public report<span class="sr-only"> (opens in a new tab)</span></a>
                 <a href="https://github.com/pro4501/writeups/tree/main/webverse-hooklink" target="_blank" rel="noopener">Write-up<span class="sr-only"> (opens in a new tab)</span></a>
@@ -1078,6 +1632,31 @@
     </div>
   </section>
 
+
+  <section class="block" id="writeups" aria-labelledby="writeups-heading">
+    <div class="wrap">
+      <p class="cmd" aria-hidden="true"><span class="ps1">$</span>ls ./writeups</p>
+      <h2 id="writeups-heading">Write-ups</h2>
+      <p class="lede">Published reports and lab write-ups.</p>
+      <ul class="writes">
+        <li class="write">
+          <p class="write-path"><span class="ps1" aria-hidden="true">$</span> files/HookLink-Security-Assessment-Report-Public.pdf</p>
+          <h3><a href="files/HookLink-Security-Assessment-Report-Public.pdf" target="_blank" rel="noopener">HookLink public report<span class="sr-only"> (opens in a new tab)</span></a></h3>
+          <p>Sanitized public report for the authorised WebVerse Pro range. 7/7 flags and the full chain in about an hour. Certificate ID 7AF236B3.</p>
+          <p class="card-links">
+            <a href="https://github.com/pro4501/writeups/tree/main/webverse-hooklink" target="_blank" rel="noopener">Write-up<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7533319741835444224/" target="_blank" rel="noopener">LinkedIn post<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        </li>
+        <li class="write">
+          <p class="write-path"><span class="ps1" aria-hidden="true">$</span> writeups/pwnlab-init</p>
+          <h3><a href="https://github.com/pro4501/writeups/tree/main/pwnlab-init" target="_blank" rel="noopener">PwnLab: Init<span class="sr-only"> (opens in a new tab)</span></a></h3>
+          <p>Educational lab write-up. Testing stayed on an isolated VirtualBox VM. Seven findings, from an unauthenticated start to root.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="block" id="achievements" aria-labelledby="achievements-heading">
     <div class="wrap">
       <p class="cmd" aria-hidden="true"><span class="ps1">$</span>cat achievements.txt</p>
@@ -1092,7 +1671,7 @@
           <div>
             <p class="when">Oct 2026 · Bugcrowd VDP</p>
             <h3>Responsible disclosure: Settle (Bugcrowd VDP), October 2026</h3>
-            <p>Two valid security issues reported to Settle through their vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid.</p>
+            <p>Two valid security issues (P4) reported to Settle through their vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid.</p>
             <blockquote>
               <p>“This confirms that pratham4501 responsibly reported two valid security issues to Settle through our vulnerability disclosure program on Bugcrowd in October 2026, and we accepted both. The reports were clear and easy to act on.”</p>
               <cite>— Shane, Settle</cite>
@@ -1111,8 +1690,15 @@
     <div class="wrap">
       <p class="cmd" aria-hidden="true"><span class="ps1">$</span>cat certifications.txt</p>
       <h2 id="certifications-heading">Certifications</h2>
-      <div class="cert-grid">
-        <article class="cert">
+      <div class="cert-filters" role="tablist" aria-label="Filter certifications">
+        <button type="button" class="cert-tab" role="tab" id="cert-tab-all" aria-selected="true" aria-controls="cert-grid" tabindex="0" data-filter="all">All <span class="tab-count">12</span></button>
+        <button type="button" class="cert-tab" role="tab" id="cert-tab-ai" aria-selected="false" aria-controls="cert-grid" tabindex="-1" data-filter="ai">AI Security <span class="tab-count">7</span></button>
+        <button type="button" class="cert-tab" role="tab" id="cert-tab-hunt" aria-selected="false" aria-controls="cert-grid" tabindex="-1" data-filter="hunt">Threat Hunting <span class="tab-count">4</span></button>
+        <button type="button" class="cert-tab" role="tab" id="cert-tab-web" aria-selected="false" aria-controls="cert-grid" tabindex="-1" data-filter="web">Web Security <span class="tab-count">1</span></button>
+      </div>
+      <p id="cert-filter-status" class="sr-only" aria-live="polite"></p>
+      <div class="cert-grid" id="cert-grid" role="tabpanel" aria-labelledby="cert-tab-all">
+        <article class="cert" data-cat="ai">
           <a class="cert-shot" href="images/certs/cert-aisec-ai-security-for-everyone.jpg">
             <img src="images/certs/cert-aisec-ai-security-for-everyone.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="AI Security for Everyone certificate issued by AI Security University to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1127,7 +1713,7 @@
             <a class="text-link" href="https://aisec.university/verify/937791be-8159-4bfd-aa54-b9c9a099368e" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="ai">
           <a class="cert-shot" href="images/certs/cert-aisec-managing-your-agentic-employees.jpg">
             <img src="images/certs/cert-aisec-managing-your-agentic-employees.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="Managing Your Agentic Employees certificate issued by AI Security University to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1142,7 +1728,7 @@
             <a class="text-link" href="https://aisec.university/verify/137cec2c-483d-4509-864c-07d2b5c0862b" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="web">
           <a class="cert-shot" href="images/certs/cert-hooklink-web-range.jpg">
             <img src="images/certs/cert-hooklink-web-range.jpg" width="936" height="662" loading="lazy" decoding="async" alt="HookLink Web Range certificate of completion issued by WebVerse Pro to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1159,7 +1745,7 @@
             <a class="text-link" href="#hooklink">View project</a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="ai">
           <a class="cert-shot" href="images/certs/cert-aisec-llm-security-fundamentals.jpg">
             <img src="images/certs/cert-aisec-llm-security-fundamentals.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="LLM Security Fundamentals certificate issued by AI Security University to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1174,7 +1760,7 @@
             <a class="text-link" href="https://aisec.university/verify/a288406f-b623-4b7f-9b22-6dd67968de29" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="ai">
           <a class="cert-shot" href="images/certs/cert-aisec-introduction-to-ai-security.jpg">
             <img src="images/certs/cert-aisec-introduction-to-ai-security.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="Introduction to AI Security certificate issued by AI Security University to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1189,7 +1775,7 @@
             <a class="text-link" href="https://aisec.university/verify/a301d21a-6505-40c9-90b5-e8231c23baed" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="ai">
           <a class="cert-shot" href="images/certs/cert-aisec-zero-touch-api-governance.jpg">
             <img src="images/certs/cert-aisec-zero-touch-api-governance.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="Zero Touch API Governance certificate issued by AI Security University to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1204,7 +1790,7 @@
             <a class="text-link" href="https://aisec.university/verify/f5623241-e124-40ea-a5bb-8ffc43da27f1" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="hunt">
           <a class="cert-shot" href="images/certs/cert-kc7-73769.jpg">
             <img src="images/certs/cert-kc7-73769.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="Virustotal Fundamentals certificate issued by KC7 Foundation to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1219,7 +1805,7 @@
             <a class="text-link" href="https://kc7cyber.com/certificate/earned/73769" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="ai">
           <a class="cert-shot" href="images/certs/cert-aisec-mcp-security-fundamentals.jpg">
             <img src="images/certs/cert-aisec-mcp-security-fundamentals.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="MCP Security Fundamentals certificate issued by AI Security University to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1234,7 +1820,7 @@
             <a class="text-link" href="https://aisec.university/verify/ae0cbcf6-a355-4078-b98f-6a5d1fedb1b9" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="hunt">
           <a class="cert-shot" href="images/certs/cert-kc7-68430.jpg">
             <img src="images/certs/cert-kc7-68430.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="Jojo's Hospital certificate issued by KC7 Foundation to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1249,7 +1835,7 @@
             <a class="text-link" href="https://kc7cyber.com/certificate/earned/68430" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="hunt">
           <a class="cert-shot" href="images/certs/cert-kc7-67455.jpg">
             <img src="images/certs/cert-kc7-67455.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="Valdorian Times certificate issued by KC7 Foundation to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1264,7 +1850,7 @@
             <a class="text-link" href="https://kc7cyber.com/certificate/earned/67455" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="hunt">
           <a class="cert-shot" href="images/certs/cert-kc7-67263.jpg">
             <img src="images/certs/cert-kc7-67263.jpg" width="1400" height="1082" loading="lazy" decoding="async" alt="Rap Beef certificate issued by KC7 Foundation to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1279,7 +1865,7 @@
             <a class="text-link" href="https://kc7cyber.com/certificate/earned/67263" target="_blank" rel="noopener">Verify<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-        <article class="cert">
+        <article class="cert" data-cat="ai">
           <a class="cert-shot" href="images/certs/cert-it-talent-hub-ai-testing.jpg">
             <img src="images/certs/cert-it-talent-hub-ai-testing.jpg" width="1400" height="991" loading="lazy" decoding="async" alt="AI Testing certificate issued by IT Talent Hub to Pratham Brahmbhatt">
             <span class="sr-only">Enlarge</span>
@@ -1367,41 +1953,75 @@
       </div>
       <div class="training">
         <h3>Training</h3>
-        <div class="training-grid">
-          <div>
-            <h4>Platforms</h4>
-            <p><a href="https://tryhackme.com/p/08prathambarot" target="_blank" rel="noopener">TryHackMe — 08prathambarot<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <div class="platform-grid">
+          <article class="platform">
+            <h4>TryHackMe</h4>
+            <p class="handle">08prathambarot</p>
+            <p class="platform-stat">Top 30%</p>
             <p>Ranked in the top 30% of TryHackMe users. Rooms include Dead Endpoint (Hard, DFIR and malware analysis), Offensive Security Intro, Web Application Basics, HTTP in Detail, and Linux Fundamentals 1–3.</p>
-            <p><a href="https://profile.hackthebox.com/profile/01a162d7-4b64-7167-b3c1-ba81b749f5f5" target="_blank" rel="noopener">Hack The Box Academy<span class="sr-only"> (opens in a new tab)</span></a></p>
-            <p>Modules include Network Enumeration with Nmap (6 Academy badges).</p>
-          </div>
-          <div>
-            <h4>AI Security University</h4>
-            <p>Completed courses:</p>
-            <ul>
-              <li>Introduction to AI Security</li>
-              <li>LLM Security Fundamentals</li>
-              <li>MCP Security Fundamentals</li>
-              <li>Managing Your Agentic Employees</li>
-              <li>AI Security for Everyone</li>
-              <li>Zero Touch API Governance</li>
-            </ul>
-          </div>
+            <div class="actions"><a class="btn" href="https://tryhackme.com/p/08prathambarot" target="_blank" rel="noopener">View TryHackMe profile<span class="sr-only"> (opens in a new tab)</span></a></div>
+          </article>
+          <article class="platform">
+            <h4>Hack The Box Academy</h4>
+            <p class="platform-stat">6 Academy badges</p>
+            <p>Modules include Network Enumeration with Nmap.</p>
+            <div class="actions"><a class="btn" href="https://profile.hackthebox.com/profile/01a162d7-4b64-7167-b3c1-ba81b749f5f5" target="_blank" rel="noopener">View Hack The Box profile<span class="sr-only"> (opens in a new tab)</span></a></div>
+          </article>
+        </div>
+        <div class="ai-courses">
+          <h4>AI Security University</h4>
+          <p>Completed courses:</p>
+          <ul>
+            <li>Introduction to AI Security</li>
+            <li>LLM Security Fundamentals</li>
+            <li>MCP Security Fundamentals</li>
+            <li>Managing Your Agentic Employees</li>
+            <li>AI Security for Everyone</li>
+            <li>Zero Touch API Governance</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block contact" id="contact" aria-labelledby="contact-heading">
-    <div class="wrap">
-      <p class="cmd" aria-hidden="true"><span class="ps1">$</span>cat contact.txt</p>
-      <h2 id="contact-heading">Contact</h2>
-      <p>Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="mailto:08prathambarot@gmail.com">Email</a>
-        <a class="btn" href="https://www.linkedin.com/in/prathambrahmbhatt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-        <a class="btn" href="https://github.com/pro4501" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+<section class="block contact" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap hire">
+      <div>
+        <p class="cmd" aria-hidden="true"><span class="ps1">$</span>./contact</p>
+        <h2 id="contact-heading">Contact</h2>
+        <p class="status"><span class="status-mark" aria-hidden="true">[+]</span> open to roles</p>
+        <ul class="role-list">
+          <li>Penetration testing</li>
+          <li>SOC analyst</li>
+          <li>AI/LLM security</li>
+        </ul>
+        <p>Including a placement or internship, and full time from September 2027.</p>
+        <p>London-based (Wembley).</p>
+        <p class="also">Also open to junior penetration tester, security consultant and GRC roles in the UK.</p>
+        <p class="email-line"><a href="mailto:08prathambarot@gmail.com">08prathambarot@gmail.com</a></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:08prathambarot@gmail.com">Email</a>
+          <button type="button" class="btn" id="copy-email">Copy email</button>
+          <a class="btn" href="https://www.linkedin.com/in/prathambrahmbhatt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" href="https://github.com/pro4501" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
       </div>
+      <aside class="term" id="contact-term" aria-hidden="true">
+        <div class="term-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          pratham@london:~/contact
+        </div>
+        <div class="term-body">
+          <p class="line"><span class="ps1">$</span> <span class="type" data-text="./contact">./contact</span></p>
+          <p class="line out"><span class="type" data-text="[+] open to roles">[+] open to roles</span></p>
+          <p class="line out"><span class="type" data-text="penetration testing">penetration testing</span></p>
+          <p class="line out"><span class="type" data-text="SOC analyst">SOC analyst</span></p>
+          <p class="line out"><span class="type" data-text="AI/LLM security">AI/LLM security</span></p>
+          <p class="line out"><span class="type" data-text="placement or internship">placement or internship</span></p>
+          <p class="line out"><span class="type" data-text="full time from September 2027">full time from September 2027</span></p>
+          <p class="line out"><span class="type" data-text="London">London</span><span class="cursor"></span></p>
+        </div>
+      </aside>
     </div>
   </section>
 </main>
@@ -1410,6 +2030,7 @@
   <div class="wrap footer-inner">
     <p>© 2026 Pratham Brahmbhatt</p>
     <p>Wembley, London</p>
+    <p><button type="button" class="footer-help" id="open-help">Keyboard help <kbd>?</kbd></button></p>
   </div>
 </footer>
 
@@ -1591,5 +2212,356 @@
   }
 })();
 </script>
+
+<div id="toast" class="toast" role="status" aria-hidden="true"></div>
+<div id="help" class="help" hidden>
+  <div class="help-backdrop" data-help-close></div>
+  <div class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="help-bar">
+      <p class="cmd" aria-hidden="true"><span class="ps1">$</span>help</p>
+      <button type="button" class="dialog-close" data-help-close>Close</button>
+    </div>
+    <h2 id="help-title">Keyboard help</h2>
+    <ul class="help-list">
+      <li><kbd>?</kbd> Open or close this help</li>
+      <li><kbd>Esc</kbd> Close help or a certificate</li>
+      <li><kbd>c</kbd> Copy email</li>
+      <li><kbd>h</kbd> Hero</li>
+      <li><kbd>a</kbd> About</li>
+      <li><kbd>e</kbd> Experience</li>
+      <li><kbd>p</kbd> Projects</li>
+      <li><kbd>w</kbd> Write-ups</li>
+      <li><kbd>v</kbd> Achievements</li>
+      <li><kbd>f</kbd> Certifications</li>
+      <li><kbd>d</kbd> Education</li>
+      <li><kbd>s</kbd> Skills</li>
+      <li><kbd>t</kbd> Contact</li>
+    </ul>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.getElementById('scroll-bar');
+  function onScroll() {
+    if (!bar) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  function ordinal(n) {
+    var j = n % 10;
+    var k = n % 100;
+    if (j === 1 && k !== 11) return n + 'st';
+    if (j === 2 && k !== 12) return n + 'nd';
+    if (j === 3 && k !== 13) return n + 'rd';
+    return n + 'th';
+  }
+
+  var proof = document.querySelector('.proof');
+  var counters = document.querySelectorAll('.proof-value[data-count]');
+  if (!reduce && counters.length) {
+    counters.forEach(function (el) { el.textContent = '0'; });
+    var proofStarted = false;
+    function runCounts() {
+      if (proofStarted) return;
+      proofStarted = true;
+      var duration = 800;
+      var start = null;
+      function frame(now) {
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        counters.forEach(function (el) {
+          var target = Number(el.getAttribute('data-count'));
+          var value = t >= 1 ? target : Math.round(target * eased);
+          if (el.getAttribute('data-format') === 'ordinal') el.textContent = value === 0 ? '0' : ordinal(value);
+          else el.textContent = String(value);
+        });
+        if (t < 1) window.requestAnimationFrame(frame);
+      }
+      window.requestAnimationFrame(frame);
+    }
+    if (proof && 'IntersectionObserver' in window) {
+      var proofObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          runCounts();
+          proofObserver.disconnect();
+        });
+      }, { threshold: 0.01 });
+      proofObserver.observe(proof);
+    } else {
+      runCounts();
+    }
+  }
+
+  function typeNodes(nodes, done) {
+    var i = 0;
+    var pos = 0;
+    function step() {
+      if (i >= nodes.length) {
+        if (done) done();
+        return;
+      }
+      var node = nodes[i];
+      var text = node.getAttribute('data-text') || '';
+      pos += 1;
+      node.textContent = text.slice(0, pos);
+      if (pos >= text.length) {
+        i += 1;
+        pos = 0;
+        window.setTimeout(step, 180);
+      } else {
+        window.setTimeout(step, 16);
+      }
+    }
+    window.setTimeout(step, 200);
+  }
+
+  var contactTerm = document.getElementById('contact-term');
+  if (contactTerm && !reduce) {
+    var contactNodes = contactTerm.querySelectorAll('.type');
+    contactNodes.forEach(function (node) { node.textContent = ''; });
+    var contactStarted = false;
+    function startContact() {
+      if (contactStarted) return;
+      contactStarted = true;
+      typeNodes(contactNodes, function () {
+        contactTerm.setAttribute('data-typed', 'done');
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var contactObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          startContact();
+          contactObserver.disconnect();
+        });
+      }, { threshold: 0.01 });
+      contactObserver.observe(contactTerm);
+    } else {
+      startContact();
+    }
+  } else if (contactTerm) {
+    contactTerm.setAttribute('data-typed', 'done');
+  }
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.cert-tab'));
+  var certs = Array.prototype.slice.call(document.querySelectorAll('#cert-grid .cert'));
+  var certStatus = document.getElementById('cert-filter-status');
+  var certGrid = document.getElementById('cert-grid');
+  function applyFilter(filter, announce) {
+    var shown = 0;
+    certs.forEach(function (card) {
+      var on = filter === 'all' || card.getAttribute('data-cat') === filter;
+      card.hidden = !on;
+      if (on) shown += 1;
+    });
+    if (announce && certStatus) {
+      certStatus.textContent = shown === 1 ? '1 certification shown' : shown + ' certifications shown';
+    }
+  }
+  function selectTab(tab, announce) {
+    tabs.forEach(function (item) {
+      var on = item === tab;
+      item.setAttribute('aria-selected', on ? 'true' : 'false');
+      item.tabIndex = on ? 0 : -1;
+    });
+    if (certGrid) certGrid.setAttribute('aria-labelledby', tab.id);
+    applyFilter(tab.getAttribute('data-filter'), announce);
+  }
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { selectTab(tab, true); });
+    tab.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs[(index + 1) % tabs.length];
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs[(index - 1 + tabs.length) % tabs.length];
+      else if (event.key === 'Home') next = tabs[0];
+      else if (event.key === 'End') next = tabs[tabs.length - 1];
+      if (!next) return;
+      event.preventDefault();
+      selectTab(next, true);
+      next.focus();
+    });
+  });
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = 0;
+  function showToast(message) {
+    if (!toastEl) return;
+    window.clearTimeout(toastTimer);
+    toastEl.removeAttribute('aria-hidden');
+    toastEl.textContent = message;
+    toastEl.classList.add('is-on');
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove('is-on');
+      toastEl.setAttribute('aria-hidden', 'true');
+    }, 5000);
+  }
+  function copyEmail() {
+    var mail = document.querySelector('a[href^="mailto:"]');
+    var email = mail ? mail.getAttribute('href').replace(/^mailto:/i, '').split('?')[0] : '';
+    if (!email) {
+      showToast('Could not copy. Use the email link.');
+      return;
+    }
+    function ok() { showToast('Copied ' + email); }
+    function fail() { showToast('Could not copy. Use the email link.'); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(email).then(ok, function () { fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var area = document.createElement('textarea');
+      area.value = email;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.left = '-999px';
+      document.body.appendChild(area);
+      area.select();
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+      area.remove();
+      if (copied) ok();
+      else fail();
+    }
+  }
+  var copyBtn = document.getElementById('copy-email');
+  if (copyBtn) copyBtn.addEventListener('click', copyEmail);
+
+  var help = document.getElementById('help');
+  var helpDialog = help ? help.querySelector('.help-dialog') : null;
+  var helpClose = help ? help.querySelector('.dialog-close') : null;
+  var helpOpener = document.getElementById('open-help');
+  var helpLast = null;
+  var helpBackground = [];
+  ['.skip', '.site-header', 'main', 'footer'].forEach(function (sel) {
+    var el = document.querySelector(sel);
+    if (el) helpBackground.push(el);
+  });
+
+  function helpFocusables() {
+    if (!helpDialog) return [];
+    return Array.prototype.slice.call(helpDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'));
+  }
+  function openHelp() {
+    if (!help || help.hidden === false) return;
+    var lightbox = document.getElementById('cert-lightbox');
+    if (lightbox && !lightbox.hidden) return;
+    helpLast = document.activeElement;
+    helpBackground.forEach(function (el) { el.setAttribute('inert', ''); });
+    document.documentElement.classList.add('help-open');
+    help.hidden = false;
+    if (helpClose) helpClose.focus();
+  }
+  function closeHelp() {
+    if (!help || help.hidden) return;
+    help.hidden = true;
+    document.documentElement.classList.remove('help-open');
+    helpBackground.forEach(function (el) { el.removeAttribute('inert'); });
+    var back = helpLast;
+    helpLast = null;
+    if (back && typeof back.focus === 'function') {
+      window.setTimeout(function () { back.focus(); }, 0);
+    }
+  }
+  if (helpOpener) helpOpener.addEventListener('click', openHelp);
+  if (help) {
+    help.addEventListener('mousedown', function (event) {
+      if (event.target.closest('.help-backdrop')) event.preventDefault();
+    });
+    help.addEventListener('click', function (event) {
+      if (event.target.closest('[data-help-close]')) closeHelp();
+    });
+  }
+
+  var jumps = {
+    h: '#top',
+    a: '#about',
+    e: '#experience',
+    p: '#projects',
+    w: '#writeups',
+    v: '#achievements',
+    f: '#certifications',
+    d: '#education',
+    s: '#skills',
+    t: '#contact'
+  };
+  document.querySelectorAll('main h1, main h2').forEach(function (heading) {
+    if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+  });
+  function jumpTo(hash) {
+    var section = document.querySelector(hash);
+    if (!section) return;
+    var heading = section.querySelector('h1, h2') || section;
+    section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    heading.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    var tag = event.target && event.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    var lightbox = document.getElementById('cert-lightbox');
+    var lightboxOpen = lightbox && !lightbox.hidden;
+    var helpOpen = help && !help.hidden;
+
+    if (event.key === 'Escape' && helpOpen) {
+      event.preventDefault();
+      closeHelp();
+      return;
+    }
+    if (event.key === '?') {
+      event.preventDefault();
+      if (helpOpen) closeHelp();
+      else openHelp();
+      return;
+    }
+    if (event.key === 'c' && !lightboxOpen) {
+      event.preventDefault();
+      copyEmail();
+      return;
+    }
+    if (helpOpen || lightboxOpen || event.shiftKey) return;
+    if (jumps[event.key]) {
+      event.preventDefault();
+      jumpTo(jumps[event.key]);
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (!help || help.hidden || event.key !== 'Tab') return;
+    var nodes = helpFocusables();
+    if (!nodes.length) {
+      event.preventDefault();
+      return;
+    }
+    var first = nodes[0];
+    var last = nodes[nodes.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  document.addEventListener('focusin', function (event) {
+    if (!help || help.hidden || !helpDialog || helpDialog.contains(event.target)) return;
+    if (helpClose) helpClose.focus();
+  });
+})();
+</script>
+
 </body>
 </html>
