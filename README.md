@@ -1,6 +1,6 @@
 # Pratham Brahmbhatt — Cybersecurity Portfolio
 
-Portfolio for Pratham Brahmbhatt, served by GitHub Pages at [pro4501.github.io/portfolio](https://pro4501.github.io/portfolio/). The page is a light editorial layout: warm paper background, ink text, one deep navy accent, and a content column of about 1100px. Type is Inter, with a monospace face only for dates, credential IDs, and short technical captions.
+Portfolio for Pratham Brahmbhatt, served by GitHub Pages at [pro4501.github.io/portfolio](https://pro4501.github.io/portfolio/). The page keeps the editorial column (about 1100px, Inter for reading) on a graphite background close to GitHub dark. One muted terminal green is the accent. Amber is used only for the `$` prompt. JetBrains Mono is used for section commands, the hero terminal, dates, credential IDs, and tool tags.
 
 No photograph is used. The supplied illustrations (`images/pentester-avatar-illustrated.jpg`, `images/pentester-hero-illustrated.jpg`) stay in the repository and are not shown on the page.
 
@@ -143,24 +143,28 @@ CSS custom properties live at the top of the `<style>` block in `index.html`:
 
 ```css
 :root {
-  --bg: #f4f3ef;       /* Warm paper */
-  --ink: #1a1c1f;      /* Body text */
-  --accent: #1b3a4b;   /* Navy, used for links and the primary button */
+  --bg: #0d1117;       /* Graphite, not pure black */
+  --ink: #e6edf3;      /* Body text */
+  --accent: #3fb950;   /* Muted terminal green */
+  --amber: #d29922;    /* Prompt only */
 }
 ```
 
-The column is `min(1100px, 100%)`. Project images keep their aspect ratio inside a soft frame (`max-height`, `object-fit` is not used to crop). The HookLink certificate and other stills stay fully visible.
+The opening is the name, role, and summary beside a small terminal card. The card runs `whoami` and `cat focus.txt` once, using the name, role, focus areas, and London already on the page. `prefers-reduced-motion` shows that text immediately and leaves the cursor still. A faint dot grid sits behind the column. Section labels are shell commands (`ls ./projects`, `cat certifications.txt`) and the headings stay in Inter.
+
+The column is `min(1100px, 100%)`. Project images keep their aspect ratio inside a dark frame (`max-height`, `object-fit` is not used to crop). The HookLink certificate and other stills stay fully visible.
 
 ## Accessibility
 
-- `prefers-reduced-motion` turns off smooth scrolling. The page has no decorative animation.
+- `prefers-reduced-motion` turns off smooth scrolling and the terminal typewriter. The cursor stays visible and does not blink.
 - Sticky header. Section links stay visible and wrap onto a second line on narrow screens. A short script marks the section in view.
-- Headings sit below the bar via `scroll-padding` / `scroll-margin`
-- Visible focus styles on links, the menu, and buttons
-- One `h1`. Section titles are `h2`. Cards and entries use `h3`; coursework titles and training groups use `h4`
+- Headings sit below the bar via `scroll-padding` set from the header height
+- Visible focus styles on links and buttons
+- One `h1`. Section titles are `h2`. The shell commands above them are `aria-hidden`. Cards and entries use `h3`; coursework titles and training groups use `h4`
+- The hero terminal repeats facts already in the introduction and is hidden from assistive tech
 - Project images have descriptive alt text and scale with the viewport
-- Body text and the muted secondary colour meet WCAG AA on the paper background
+- Body text, muted text, green links, and the amber prompt meet WCAG AA on the graphite background
 
 ## Browser support
 
-Current Chrome, Firefox, Safari, and Edge. The page uses CSS custom properties, Grid, Flexbox, and Intersection Observer. There is no framework and no animation library.
+Current Chrome, Firefox, Safari, and Edge. The page uses CSS custom properties, Grid, Flexbox, one cursor blink, and Intersection Observer. There is no framework and no animation library.
