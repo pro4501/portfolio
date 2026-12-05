@@ -64,6 +64,8 @@ Newest first. Each tag shows the issuer, issue date, and credential ID. A Verify
 
 | Certificate | Issuer | Issued | Credential ID | Verify |
 |-------------|--------|--------|---------------|--------|
+| AI Security for Everyone | AI Security University | Dec 2026 | 937791be-8159-4bfd-aa54-b9c9a099368e | [Verify](https://aisec.university/verify/937791be-8159-4bfd-aa54-b9c9a099368e) |
+| Managing Your Agentic Employees | AI Security University | Dec 2026 | 137cec2c-483d-4509-864c-07d2b5c0862b | [Verify](https://aisec.university/verify/137cec2c-483d-4509-864c-07d2b5c0862b) |
 | HookLink Web Range (Certificate of Completion, signed Leighlin Ramsay) | WebVerse Pro | 30 Nov 2026 | 7AF236B3 | No external verify link. The tag jumps to the HookLink exhibit on the page. |
 | LLM Security Fundamentals | AI Security University | Oct 2026 | a288406f-b623-4b7f-9b22-6dd67968de29 | [Verify](https://aisec.university/verify/a288406f-b623-4b7f-9b22-6dd67968de29) |
 | Introduction to AI Security | AI Security University | Oct 2026 | a301d21a-6505-40c9-90b5-e8231c23baed | [Verify](https://aisec.university/verify/a301d21a-6505-40c9-90b5-e8231c23baed) |
