@@ -11,10 +11,13 @@ Facts on the page follow confirmed CV and LinkedIn notes. Nothing here is a plac
 ```text
 portfolio/
 ├── index.html
+├── favicon.svg
 ├── README.md
 ├── files/
 │   └── HookLink-Security-Assessment-Report-Public.pdf
 └── images/
+    ├── og.png
+    ├── certs/                         # one thumbnail per certification
     ├── pentester-avatar-illustrated.jpg
     ├── pentester-hero-illustrated.jpg
     ├── soc-alert-triage-demo.jpg
@@ -29,27 +32,29 @@ portfolio/
     └── settle-acknowledgement.jpg
 ```
 
-Image paths are relative (`images/...`) so they resolve under `/portfolio/` on GitHub Pages. The two illustrated portraits are unused by the page.
+Image paths are relative (`images/...`) so they resolve under `/portfolio/` on GitHub Pages. The two illustrated portraits are unused by the page. `images/og.png` is a text-only terminal card for link previews. `favicon.svg` is a `>_` mark. Neither uses a photograph.
 
 ## Sections
 
 | Section | ID | What it shows |
 |---------|-----|----------------|
+| Opening | `#top` | Name, role, `[+] open to roles`, the hero terminal, and a proof bar |
 | About | `#about` | London (Wembley) background, focus areas, and current status |
 | Experience | `#experience` | Work history, newest first |
-| Projects | `#projects` | Security projects with real repo images, the HookLink lab, and coursework notes |
+| Projects | `#projects` | Case studies (problem, approach, tools, outcome) and coursework notes |
+| Write-ups | `#writeups` | The HookLink public report and the PwnLab: Init lab write-up |
 | Achievements | `#achievements` | OWASP London CTF placement, then the Settle disclosure |
-| Certifications | `#certifications` | Twelve credentials, newest first |
+| Certifications | `#certifications` | Twelve credentials with All / AI Security / Threat Hunting / Web Security filters |
 | Education | `#education` | MSc and BSc at Middlesex University |
-| Skills | `#skills` | Tools, frameworks, and training profiles |
-| Contact | `#contact` | Email, LinkedIn, and GitHub |
+| Skills | `#skills` | Tools, frameworks, and TryHackMe / Hack The Box cards |
+| Contact | `#contact` | Roles, timing, London, email, LinkedIn, and GitHub |
 
 ## Experience
 
 Newest first:
 
 - **Mercor** — Generalist Expert (Contractor), remote, Aug–Oct 2026. AI-related project work.
-- **Rynex Security** — Penetration Testing / Red Team Intern, Jul–Aug 2026. Three authorised engagements: a public-facing website, a Metasploitable target, and an OS dump supplied by Rynex.
+- **Rynex Security** — Penetration Testing / Red Team Intern, Jul–Aug 2026. Four authorised engagements, including a public-facing website, a Metasploitable target, and an OS dump supplied by Rynex. The page does not name a fourth target.
 - **Bugcrowd** — Security Researcher (handle `pratham4501`). Responsibly reported two valid security issues through Settle's vulnerability disclosure programme on Bugcrowd; both triaged and accepted as valid, with a written acknowledgement from Settle.
 - **Yatri India** — General Manager, Wembley, Dec 2024–May 2026 (previously Assistant Manager, Sep 2022–Nov 2024). The title and the December 2024 start are unchanged. LinkedIn still shows a longer General Manager range; that conflict is not copied here.
 
@@ -107,9 +112,11 @@ HookLink copy on the page stays at the public level: an authorised WebVerse Labs
 Newest first:
 
 - **2nd Place – OWASP London CTF**, OWASP London Chapter, Nov 2026. Placed 2nd, solo, in the chapter Capture the Flag sponsored by Bugcrowd and TryHackMe. No photograph is used.
-- **Settle (Bugcrowd VDP)**, October 2026. Two valid reports, with the written acknowledgement. Unchanged.
+- **Settle (Bugcrowd VDP)**, October 2026. Two valid reports, accepted as P4, with the written acknowledgement. The page stays at that severity label. It does not add endpoints, steps, or payloads.
 
 ## Training
+
+Styled profile cards. They repeat only the stats already published on the page: TryHackMe top 30% (handle `08prathambarot`), and 6 Hack The Box Academy badges. Modules include Network Enumeration with Nmap. The public TryHackMe badge URL was not used, because the profile id could not be resolved. No rank, points, or machine count is invented.
 
 - [TryHackMe — 08prathambarot](https://tryhackme.com/p/08prathambarot)
 - [Hack The Box Academy](https://profile.hackthebox.com/profile/01a162d7-4b64-7167-b3c1-ba81b749f5f5)
@@ -117,7 +124,9 @@ Newest first:
 
 ## Contact
 
-Open to junior penetration tester, security consultant, SOC analyst and GRC roles in the UK.
+Open to penetration testing, SOC analyst, and AI/LLM security roles, including a placement or internship, and full time from September 2027. London-based (Wembley). Also open to junior penetration tester, security consultant, and GRC roles in the UK.
+
+There is no CV file in the repository, so the page has no download button. Copy email uses the address already on the page.
 
 The subject profile also notes that he finds the way in, then writes the finding so the client's SOC knows how to catch it, with every finding mapped to a detection and a fix.
 
@@ -150,18 +159,23 @@ CSS custom properties live at the top of the `<style>` block in `index.html`:
 }
 ```
 
-The opening is the name, role, and summary beside a small terminal card. The card runs `whoami` and `cat focus.txt` once, using the name, role, focus areas, and London already on the page. `prefers-reduced-motion` shows that text immediately and leaves the cursor still. A faint dot grid sits behind the column. Section labels are shell commands (`ls ./projects`, `cat certifications.txt`) and the headings stay in Inter.
+The opening is the name, role, `[+] open to roles`, and summary beside a small terminal card. The card runs `whoami`, `cat focus.txt`, and `cat status.txt` once. A proof bar under the hero counts up to 12 certifications, 4 red-team engagements, 2nd at OWASP London CTF, and 2 valid bug bounty reports, and shows TryHackMe top 30% as a fixed label. The contact terminal types the same roles once when it scrolls into view. A 2px line tracks scroll position. `?` opens a keyboard help dialog, and the footer has the same control. `prefers-reduced-motion` shows the terminal text and the proof numbers immediately, leaves the cursor still, and does not run the count-up or the contact type-on. A faint dot grid sits behind the column. Section labels are shell commands (`ls ./projects`, `ls ./writeups`, `./contact`) and the headings stay in Inter.
+
+Certificate filters are tabs: All (12), AI Security (7), Threat Hunting (4), and Web Security (1). Filtering hides cards with the `hidden` attribute and leaves the lightbox bindings in place. Arrow keys move the selected tab.
 
 The column is `min(1100px, 100%)`. Project images keep their aspect ratio inside a dark frame (`max-height`, `object-fit` is not used to crop). The HookLink certificate and other stills stay fully visible.
 
 ## Accessibility
 
-- `prefers-reduced-motion` turns off smooth scrolling and the terminal typewriter. The cursor stays visible and does not blink.
-- Sticky header. Section links stay visible and wrap onto a second line on narrow screens. A short script marks the section in view.
+- `prefers-reduced-motion` turns off smooth scrolling, the hero and contact typewriters, and the proof-bar count-up. The cursor stays visible and does not blink. Final text and numbers are in the HTML.
+- Sticky header. Section links stay visible and wrap onto extra lines on narrow screens. A short script marks the section in view.
+- Certification filters are a tablist. The certificate lightbox and the keyboard help dialog trap focus, close on Escape, and return focus to the control that opened them.
+- Copy email announces the result in a status message.
+- Single-key jumps (`h`, `a`, `e`, `p`, `w`, `v`, `f`, `d`, `s`, `t`) and `c` to copy email are ignored while a dialog is open, and while Ctrl, Alt, or Meta is held.
 - Headings sit below the bar via `scroll-padding` set from the header height
 - Visible focus styles on links and buttons
 - One `h1`. Section titles are `h2`. The shell commands above them are `aria-hidden`. Cards and entries use `h3`; coursework titles and training groups use `h4`
-- The hero terminal repeats facts already in the introduction and is hidden from assistive tech
+- The hero terminal and the contact terminal repeat facts already in the page and are hidden from assistive tech
 - Project images have descriptive alt text and scale with the viewport
 - Body text, muted text, green links, and the amber prompt meet WCAG AA on the graphite background
 
