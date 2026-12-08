@@ -947,6 +947,14 @@
   .write h3 a { color: var(--ink); }
   .write h3 a:hover { color: var(--accent); }
   .write > p { color: var(--muted); font-size: 0.975rem; max-width: var(--measure); }
+  .write .case { margin-top: 0.9rem; }
+  .write .case dd { color: var(--ink); }
+  .write-findings {
+    margin: 0.35rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.9375rem;
+  }
+  .write-findings li + li { margin-top: 0.35rem; }
 
   .cert-filters {
     display: flex;
@@ -1214,6 +1222,8 @@
           <a class="btn btn-primary" href="mailto:08prathambarot@gmail.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/prathambrahmbhatt/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn" href="https://github.com/pro4501" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" href="https://tryhackme.com/p/08prathambarot" target="_blank" rel="noopener">TryHackMe<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" href="https://profile.hackthebox.com/profile/01a162d7-4b64-7167-b3c1-ba81b749f5f5" target="_blank" rel="noopener">Hack The Box<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
         <p class="availability">London-based. Open to penetration testing, SOC analyst and AI/LLM security roles, including a placement or internship, and full time from September 2027.</p>
       </div>
@@ -1261,9 +1271,9 @@
           <span class="sr-only">2 valid bug bounty reports</span>
         </li>
         <li>
-          <span class="proof-value" aria-hidden="true">Top 30%</span>
+          <span class="proof-value" aria-hidden="true">Top 20%</span>
           <span class="proof-label" aria-hidden="true">TryHackMe</span>
-          <span class="sr-only">TryHackMe top 30%</span>
+          <span class="sr-only">TryHackMe top 20%</span>
         </li>
       </ul>
     </div>
@@ -1772,6 +1782,137 @@
           <h3><a href="https://github.com/pro4501/writeups/tree/main/pwnlab-init" target="_blank" rel="noopener">PwnLab: Init<span class="sr-only"> (opens in a new tab)</span></a></h3>
           <p>Educational lab write-up. Testing stayed on an isolated VirtualBox VM. Seven findings, from an unauthenticated start to root.</p>
         </li>
+        <li class="write" id="novatrack">
+          <p class="write-path"><span class="ps1" aria-hidden="true">$</span> writeups/novatrack</p>
+          <h3><a href="https://github.com/pro4501/writeups/tree/main/novatrack" target="_blank" rel="noopener">NovaTrack<span class="sr-only"> (opens in a new tab)</span></a></h3>
+          <p>Self-built web range, an IT portal on Debian with a Flask app, attacked on 3 December 2026 in an isolated VirtualBox lab. Four flags across four classes of flaw. Flag values are not published.</p>
+          <dl class="case">
+            <div>
+              <dt>Attack chain</dt>
+              <dd>
+                <ol class="steps">
+                  <li>After a normal login, the ticket API returns any ticket by ID, with no check that the caller owns it. Another user's ticket holds the first flag, a hint about the admin's password habit, and a note on a privileged maintenance job.</li>
+                  <li>UNION-based SQL injection in the signed-in inventory search reads a secrets table (second flag) and the users table of MD5 password hashes.</li>
+                  <li>The admin hash is unsalted MD5. Cracking it offline opens the admin area.</li>
+                  <li>Server-side template injection in the admin notification preview runs code as the web app user (third flag).</li>
+                  <li>A sudo-allowed Python script imports a module from a directory the web user can write, which runs code as root (fourth flag).</li>
+                </ol>
+              </dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>
+                <ul class="tags">
+                  <li>Nmap</li>
+                  <li>sqlmap</li>
+                  <li>John</li>
+                  <li>Hashcat</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Findings</dt>
+              <dd>
+                <ul class="write-findings">
+                  <li>IDOR on the ticket API. High. Check authorisation on each object.</li>
+                  <li>UNION SQL injection in inventory search. Critical. Use parameterised queries.</li>
+                  <li>Unsalted MD5, and a password-policy exemption for the admin. High. Use a slow salted hash and apply the policy to every account.</li>
+                  <li>Template injection in the admin preview. Critical. Do not render user input as a template.</li>
+                  <li>Root through a writable directory on a privileged Python import path. Critical. A root script must not import from a directory a lower-privileged user can write.</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+          <p class="card-links">
+            <a href="https://github.com/pro4501/writeups/tree/main/novatrack" target="_blank" rel="noopener">Full write-up<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://github.com/pro4501/novatrack-lab" target="_blank" rel="noopener">Lab repository<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        </li>
+        <li class="write" id="tr0ll-1">
+          <p class="write-path"><span class="ps1" aria-hidden="true">$</span> writeups/tr0ll-1</p>
+          <h3><a href="https://github.com/pro4501/writeups/tree/main/tr0ll-1" target="_blank" rel="noopener">Tr0ll 1<span class="sr-only"> (opens in a new tab)</span></a></h3>
+          <p>VulnHub boot-to-root on Ubuntu 14.04, 2 December 2026, in an isolated VirtualBox lab. The flag is not included.</p>
+          <dl class="case">
+            <div>
+              <dt>Attack chain</dt>
+              <dd>
+                <ol class="steps">
+                  <li>A service scan finds FTP, SSH, and HTTP.</li>
+                  <li>Anonymous FTP serves a packet capture. The capture names a hidden web directory.</li>
+                  <li>A binary in that directory points to a web path that holds a username list and a file whose name is the password.</li>
+                  <li>SSH with that account.</li>
+                  <li>Root through the overlayfs vulnerability CVE-2015-1328. A world-writable script run by root's cron is a second path to root.</li>
+                </ol>
+              </dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>
+                <ul class="tags">
+                  <li>Nmap</li>
+                  <li>Wireshark</li>
+                  <li>Hydra</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Findings</dt>
+              <dd>
+                <ul class="write-findings">
+                  <li>Anonymous FTP and the packet capture lead to the hidden web content.</li>
+                  <li>The password is the file's name, not the text inside the file.</li>
+                  <li>The old kernel is vulnerable to overlayfs (CVE-2015-1328).</li>
+                  <li>A world-writable script that root's cron runs is a quieter path to root.</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+          <p class="card-links">
+            <a href="https://github.com/pro4501/writeups/tree/main/tr0ll-1" target="_blank" rel="noopener">Full write-up<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        </li>
+        <li class="write" id="kioptrix-4">
+          <p class="write-path"><span class="ps1" aria-hidden="true">$</span> writeups/kioptrix-4</p>
+          <h3><a href="https://github.com/pro4501/writeups/tree/main/kioptrix-4" target="_blank" rel="noopener">Kioptrix Level 1.3<span class="sr-only"> (opens in a new tab)</span></a></h3>
+          <p>Kioptrix Level 1.3 (#4) on VulnHub, Ubuntu 8.04, 2 December 2026, in an isolated VirtualBox lab.</p>
+          <dl class="case">
+            <div>
+              <dt>Attack chain</dt>
+              <dd>
+                <ol class="steps">
+                  <li>A service scan finds SSH, HTTP, and Samba.</li>
+                  <li>The login page is vulnerable to SQL injection, which returns user credentials.</li>
+                  <li>SSH lands in a restricted shell.</li>
+                  <li>An allowed echo command reaches the operating system and leaves that restricted shell.</li>
+                  <li>MySQL runs as root with an empty password and a sys_exec function, which runs commands as root.</li>
+                </ol>
+              </dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>
+                <ul class="tags">
+                  <li>Nmap</li>
+                  <li>dirb</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Findings</dt>
+              <dd>
+                <ul class="write-findings">
+                  <li>The login form on this old PHP stack is injectable and shows a password after login.</li>
+                  <li>The restricted shell is only as strong as the echo command it still allows.</li>
+                  <li>The database runs as root, with a sys_exec function loaded, so a database query can run commands as root.</li>
+                  <li>Database credentials are hard-coded in the web code.</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+          <p class="card-links">
+            <a href="https://github.com/pro4501/writeups/tree/main/kioptrix-4" target="_blank" rel="noopener">Full write-up<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        </li>
       </ul>
     </div>
   </section>
@@ -2076,15 +2217,15 @@
           <article class="platform">
             <h4>TryHackMe</h4>
             <p class="handle">08prathambarot</p>
-            <p class="platform-stat">Top 30%</p>
-            <p>Ranked in the top 30% of TryHackMe users. Rooms include Dead Endpoint (Hard, DFIR and malware analysis), Offensive Security Intro, Web Application Basics, HTTP in Detail, and Linux Fundamentals 1–3.</p>
-            <div class="actions"><a class="btn" href="https://tryhackme.com/p/08prathambarot" target="_blank" rel="noopener">View TryHackMe profile<span class="sr-only"> (opens in a new tab)</span></a></div>
+            <p class="platform-stat">Top 20%</p>
+            <p>Ranked in the top 20% of TryHackMe users. Rooms include Dead Endpoint (Hard, DFIR and malware analysis), Offensive Security Intro, Web Application Basics, HTTP in Detail, and Linux Fundamentals 1–3.</p>
+            <div class="actions"><a class="btn btn-primary" href="https://tryhackme.com/p/08prathambarot" target="_blank" rel="noopener">TryHackMe profile<span class="sr-only"> (opens in a new tab)</span></a></div>
           </article>
           <article class="platform">
             <h4>Hack The Box Academy</h4>
             <p class="platform-stat">6 Academy badges</p>
             <p>Modules include Network Enumeration with Nmap.</p>
-            <div class="actions"><a class="btn" href="https://profile.hackthebox.com/profile/01a162d7-4b64-7167-b3c1-ba81b749f5f5" target="_blank" rel="noopener">View Hack The Box profile<span class="sr-only"> (opens in a new tab)</span></a></div>
+            <div class="actions"><a class="btn btn-primary" href="https://profile.hackthebox.com/profile/01a162d7-4b64-7167-b3c1-ba81b749f5f5" target="_blank" rel="noopener">Hack The Box profile<span class="sr-only"> (opens in a new tab)</span></a></div>
           </article>
         </div>
         <div class="ai-courses">
