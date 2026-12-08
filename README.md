@@ -107,6 +107,8 @@ Project cards use an image that actually exists in the public repo, on the live 
 
 HookLink copy on the page stays at the public level: an authorised WebVerse Labs Pro web-app range (a mock dating-app platform), 7/7 flags, the full chain in about an hour from an anonymous visitor to root on the moderation server, and the access-control lesson. It does not include flags, request paths, payloads, or secrets. The hosted PDF is the sanitized public report. PwnLab copy stays at the educational-lab level and does not repeat credentials or exploit steps.
 
+The write-ups repo also has NovaTrack, Tr0ll 1, and Kioptrix Level 1.3. Those three are on the page as write-up entries: a summary, the attack chain, the tools, and the findings, plus a link to the GitHub write-up. NovaTrack also links to the lab repository named in that write-up. None of the three directories contains an image. The entries do not include payloads, credentials, or exploit commands. No other write-up directory is in that repo.
+
 ## Achievements
 
 Newest first:
@@ -116,7 +118,7 @@ Newest first:
 
 ## Training
 
-Styled profile cards. They repeat only the stats already published on the page: TryHackMe top 30% (handle `08prathambarot`), and 6 Hack The Box Academy badges. Modules include Network Enumeration with Nmap. The public TryHackMe badge URL was not used, because the profile id could not be resolved. No rank, points, or machine count is invented.
+Styled profile cards. They repeat only the stats already published on the page: TryHackMe top 20% (handle `08prathambarot`, from the public profile field `rank` / `topPercentage` on 8 December 2026), and 6 Hack The Box Academy badges. Modules include Network Enumeration with Nmap. The public badge image is not shown. No points or room count is added.
 
 - [TryHackMe — 08prathambarot](https://tryhackme.com/p/08prathambarot)
 - [Hack The Box Academy](https://profile.hackthebox.com/profile/01a162d7-4b64-7167-b3c1-ba81b749f5f5)
@@ -159,7 +161,7 @@ CSS custom properties live at the top of the `<style>` block in `index.html`:
 }
 ```
 
-The opening is the name, role, `[+] open to roles`, and summary beside a small terminal card. The card runs `whoami`, `cat focus.txt`, and `cat status.txt` once. A proof bar under the hero counts up to 12 certifications, 4 red-team engagements, 2nd at OWASP London CTF, and 2 valid bug bounty reports, and shows TryHackMe top 30% as a fixed label. The contact terminal types the same roles once when it scrolls into view. A 2px line tracks scroll position. `?` opens a keyboard help dialog, and the footer has the same control. `prefers-reduced-motion` shows the terminal text and the proof numbers immediately, leaves the cursor still, and does not run the count-up or the contact type-on. A faint dot grid sits behind the column. Section labels are shell commands (`ls ./projects`, `ls ./writeups`, `./contact`) and the headings stay in Inter.
+The opening is the name, role, `[+] open to roles`, and summary beside a small terminal card. The card runs `whoami`, `cat focus.txt`, and `cat status.txt` once. A proof bar under the hero counts up to 12 certifications, 4 red-team engagements, 2nd at OWASP London CTF, and 2 valid bug bounty reports, and shows TryHackMe top 20% as a fixed label. The contact terminal types the same roles once when it scrolls into view. A 2px line tracks scroll position. `?` opens a keyboard help dialog, and the footer has the same control. `prefers-reduced-motion` shows the terminal text and the proof numbers immediately, leaves the cursor still, and does not run the count-up or the contact type-on. A faint dot grid sits behind the column. Section labels are shell commands (`ls ./projects`, `ls ./writeups`, `./contact`) and the headings stay in Inter.
 
 Certificate filters are tabs: All (12), AI Security (7), Threat Hunting (4), and Web Security (1). Filtering hides cards with the `hidden` attribute and leaves the lightbox bindings in place. Arrow keys move the selected tab.
 
