@@ -404,29 +404,76 @@
     background: var(--surface);
   }
 
-  .project-grid { display: grid; gap: 1.25rem; align-items: start; }
+  .project-grid {
+    display: grid;
+    gap: 1.25rem;
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 720px) {
+    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1080px) {
+    .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
     min-width: 0;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   }
+  .project-grid > .card,
+  .card-feature-grid,
+  .project-grid .card-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .project-grid > .card { height: 100%; cursor: pointer; }
+  .card-feature-grid,
+  .project-grid .card-body { flex: 1 1 auto; }
   .card:hover, .cert:hover, .note:hover, .edu:hover, .write:hover, .platform:hover { border-color: rgba(63, 185, 80, 0.55); }
-  .card figure { margin: 0; min-width: 0; }
+  .project-grid > .card:hover,
+  .project-grid > .card:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    z-index: 2;
+  }
+  .card figure { margin: 0; min-width: 0; flex: 0 0 auto; }
   .media {
     background: var(--soft);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0.85rem;
+    padding: 0.75rem;
     min-height: 9rem;
+  }
+  .project-grid .media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    flex: 0 0 auto;
   }
   .media img {
     width: auto;
     height: auto;
     max-width: 100%;
     max-height: 380px;
+  }
+  .project-grid .media img {
+    position: absolute;
+    inset: 0.75rem;
+    width: calc(100% - 1.5rem);
+    height: calc(100% - 1.5rem);
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
   }
   .card figcaption {
     font-family: var(--mono);
@@ -438,6 +485,11 @@
     background: var(--surface);
     overflow-wrap: anywhere;
   }
+  .project-grid > .card figcaption {
+    min-height: 3.15rem;
+    display: flex;
+    align-items: center;
+  }
   .card-body { padding: 1.1rem 1.15rem 1.2rem; min-width: 0; }
   .card-body h3 { margin-bottom: 0.45rem; }
   .card-body p { font-size: 0.975rem; }
@@ -445,11 +497,29 @@
   .card-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.45rem 1rem;
-    margin-top: 0.95rem;
+    margin-top: auto;
+    padding-top: 0.95rem;
     font-size: 0.875rem;
     font-weight: 500;
   }
+  .card-details {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+  .card-details:hover { color: var(--accent-hover); }
   .steps {
     margin: 0.85rem 0 0.15rem;
     padding-left: 1.15rem;
@@ -463,18 +533,8 @@
     border-left: 2px solid var(--accent);
   }
 
-  @media (min-width: 800px) {
-    .project-grid { grid-template-columns: 1fr 1fr; }
-    .card-feature { grid-column: 1 / -1; }
-    .card-feature-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
-    }
-    .card-feature figure { display: flex; flex-direction: column; height: 100%; }
-    .card-feature .media { flex: 1; min-height: 16rem; }
-    .card-feature .media img { max-height: 460px; }
-    .card-feature .card-body { padding: 1.35rem 1.4rem 1.45rem; }
-  }
+  .card-feature { grid-column: auto; }
+  .card-feature-grid { height: 100%; }
 
   .coursework { margin-top: 2.75rem; }
   .coursework > h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
@@ -646,7 +706,63 @@
   html.cert-lightbox-open,
   html.cert-lightbox-open body,
   html.help-open,
-  html.help-open body { overflow: hidden; }
+  html.help-open body,
+  html.project-open,
+  html.project-open body { overflow: hidden; }
+
+  .project-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+  }
+  .project-dialog[hidden] { display: none; }
+  .project-dialog-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 9, 13, 0.94);
+  }
+  .project-dialog-panel {
+    position: relative;
+    z-index: 1;
+    width: min(760px, 100%);
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 0.9rem 1rem 1.15rem;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  }
+  .project-dialog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .project-dialog-bar .cmd { margin: 0; }
+  .project-dialog .media {
+    min-height: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .project-dialog .media img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(46vh, 420px);
+    margin-inline: auto;
+    object-fit: contain;
+  }
+  .project-dialog .card-body { padding: 1rem 0.1rem 0.1rem; }
+  .project-dialog .card-links { margin-top: 0.95rem; padding-top: 0; }
 
   .edu-grid { display: grid; gap: 0.75rem; }
   .edu {
@@ -1041,6 +1157,7 @@
     .scroll-progress,
     .toast,
     .help,
+    .project-dialog,
     .cursor,
     .term,
     .cert-filters,
@@ -1057,7 +1174,9 @@
       animation: none !important;
       transition: none !important;
     }
-    .cert:hover { transform: none; }
+    .cert:hover,
+    .project-grid > .card:hover,
+    .project-grid > .card:focus-within { transform: none; }
   }
 </style>
 </head>
@@ -2045,6 +2164,17 @@
   </div>
 </div>
 
+<div id="project-dialog" class="project-dialog" hidden>
+  <div class="project-dialog-backdrop" data-project-close aria-hidden="true"></div>
+  <div class="project-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
+    <div class="project-dialog-bar">
+      <p class="cmd" aria-hidden="true"><span class="ps1">$</span>cat ./project</p>
+      <button type="button" class="dialog-close" data-project-close>Close</button>
+    </div>
+    <div id="project-dialog-body"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2224,7 +2354,7 @@
     <h2 id="help-title">Keyboard help</h2>
     <ul class="help-list">
       <li><kbd>?</kbd> Open or close this help</li>
-      <li><kbd>Esc</kbd> Close help or a certificate</li>
+      <li><kbd>Esc</kbd> Close help, a project, or a certificate</li>
       <li><kbd>c</kbd> Copy email</li>
       <li><kbd>h</kbd> Hero</li>
       <li><kbd>a</kbd> About</li>
@@ -2454,10 +2584,13 @@
     if (!helpDialog) return [];
     return Array.prototype.slice.call(helpDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'));
   }
+  function dialogOpen(id) {
+    var el = document.getElementById(id);
+    return !!(el && !el.hidden);
+  }
   function openHelp() {
     if (!help || help.hidden === false) return;
-    var lightbox = document.getElementById('cert-lightbox');
-    if (lightbox && !lightbox.hidden) return;
+    if (dialogOpen('cert-lightbox') || dialogOpen('project-dialog')) return;
     helpLast = document.activeElement;
     helpBackground.forEach(function (el) { el.setAttribute('inert', ''); });
     document.documentElement.classList.add('help-open');
@@ -2512,8 +2645,8 @@
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     var tag = event.target && event.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    var lightbox = document.getElementById('cert-lightbox');
-    var lightboxOpen = lightbox && !lightbox.hidden;
+    var lightboxOpen = dialogOpen('cert-lightbox');
+    var projectOpen = dialogOpen('project-dialog');
     var helpOpen = help && !help.hidden;
 
     if (event.key === 'Escape' && helpOpen) {
@@ -2522,17 +2655,18 @@
       return;
     }
     if (event.key === '?') {
+      if (lightboxOpen || projectOpen) return;
       event.preventDefault();
       if (helpOpen) closeHelp();
       else openHelp();
       return;
     }
-    if (event.key === 'c' && !lightboxOpen) {
+    if (event.key === 'c' && !lightboxOpen && !projectOpen && !helpOpen) {
       event.preventDefault();
       copyEmail();
       return;
     }
-    if (helpOpen || lightboxOpen || event.shiftKey) return;
+    if (helpOpen || lightboxOpen || projectOpen || event.shiftKey) return;
     if (jumps[event.key]) {
       event.preventDefault();
       jumpTo(jumps[event.key]);
@@ -2560,6 +2694,159 @@
     if (!help || help.hidden || !helpDialog || helpDialog.contains(event.target)) return;
     if (helpClose) helpClose.focus();
   });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('project-dialog');
+  var grid = document.querySelector('#projects .project-grid');
+  if (!root || !grid) return;
+
+  var panel = root.querySelector('.project-dialog-panel');
+  var closeBtn = root.querySelector('.dialog-close');
+  var body = document.getElementById('project-dialog-body');
+  var cards = Array.prototype.filter.call(grid.children, function (el) {
+    return el.classList && el.classList.contains('card');
+  });
+  var lastFocus = null;
+  var background = [];
+
+  ['.skip', '.site-header', 'main', 'footer'].forEach(function (sel) {
+    var el = document.querySelector(sel);
+    if (el) background.push(el);
+  });
+
+  cards.forEach(function (card) {
+    var titleEl = card.querySelector('h3');
+    var title = titleEl ? titleEl.textContent.trim() : 'Project';
+    var cardBody = card.querySelector('.card-body');
+    if (!cardBody) return;
+    var links = cardBody.querySelector('.card-links');
+    if (!links) {
+      links = document.createElement('p');
+      links.className = 'card-links';
+      cardBody.appendChild(links);
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'card-details';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-controls', 'project-dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.appendChild(document.createTextNode('Details'));
+    var extra = document.createElement('span');
+    extra.className = 'sr-only';
+    extra.textContent = ': ' + title;
+    btn.appendChild(extra);
+    links.appendChild(btn);
+    btn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      openProject(card, btn);
+    });
+    btn.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      openProject(card, btn);
+    });
+    card.addEventListener('click', function (event) {
+      var el = event.target && event.target.nodeType === 1 ? event.target : event.target && event.target.parentElement;
+      if (el && el.closest('a, button')) return;
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (sel && !sel.isCollapsed && card.contains(sel.anchorNode)) return;
+      openProject(card, btn);
+    });
+  });
+
+  root.addEventListener('mousedown', function (event) {
+    if (event.target.closest('.project-dialog-backdrop')) event.preventDefault();
+  });
+  root.addEventListener('click', function (event) {
+    if (event.target.closest('[data-project-close]')) closeProject();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (root.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      closeProject();
+      return;
+    }
+    if (event.key !== 'Tab' || !panel) return;
+    var nodes = focusables();
+    if (!nodes.length) {
+      event.preventDefault();
+      return;
+    }
+    var first = nodes[0];
+    var last = nodes[nodes.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  document.addEventListener('focusin', function (event) {
+    if (root.hidden || panel.contains(event.target)) return;
+    if (closeBtn) closeBtn.focus();
+  });
+
+  function focusables() {
+    return Array.prototype.slice.call(panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'));
+  }
+
+  function openProject(card, opener) {
+    if (!root.hidden) return;
+    var figure = card.querySelector('figure');
+    var cardBody = card.querySelector('.card-body');
+    body.textContent = '';
+    if (figure) body.appendChild(figure.cloneNode(true));
+    if (cardBody) {
+      var clone = cardBody.cloneNode(true);
+      var details = clone.querySelector('.card-details');
+      if (details) details.remove();
+      var heading = clone.querySelector('h3');
+      if (heading) heading.id = 'project-dialog-title';
+      body.appendChild(clone);
+    }
+    if (!body.querySelector('#project-dialog-title')) {
+      var fallback = document.createElement('h3');
+      fallback.id = 'project-dialog-title';
+      fallback.textContent = opener && opener.textContent ? opener.textContent.trim() : 'Project';
+      body.insertBefore(fallback, body.firstChild);
+    }
+    cards.forEach(function (item) {
+      var control = item.querySelector('.card-details');
+      if (control) control.setAttribute('aria-expanded', 'false');
+    });
+    if (opener) opener.setAttribute('aria-expanded', 'true');
+    lastFocus = opener || document.activeElement;
+    background.forEach(function (el) { el.setAttribute('inert', ''); });
+    document.documentElement.classList.add('project-open');
+    root.hidden = false;
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeProject() {
+    if (root.hidden) return;
+    root.hidden = true;
+    document.documentElement.classList.remove('project-open');
+    background.forEach(function (el) { el.removeAttribute('inert'); });
+    body.textContent = '';
+    var back = lastFocus;
+    lastFocus = null;
+    cards.forEach(function (item) {
+      var control = item.querySelector('.card-details');
+      if (control) control.setAttribute('aria-expanded', 'false');
+    });
+    if (back && typeof back.focus === 'function') {
+      window.setTimeout(function () { back.focus(); }, 0);
+    }
+  }
 })();
 </script>
 
